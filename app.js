@@ -276,7 +276,7 @@ let trying;async function connect(){
   joinDm();goPush();pushCheck();conta();spIni();fimAbre(1700)}
 /* ---------- Spotify ---------- */
 // O Client ID é público. A autorização de cada pessoa fica só no aparelho dela.
-const SPID='',spR=location.origin+'/';
+const SPID='78b9228365cd4d79b8f4b0a2315b2287',spR=location.origin+'/';
 let spT,spBusy=false,spUlt='',spMsg='',spVem=null;
 {const q=new URLSearchParams(location.search);if(q.has('state')&&(q.has('code')||q.has('error'))){spVem={c:q.get('code'),s:q.get('state')};history.replaceState(null,'',location.pathname)}}
 const spK=()=>{const k=store.get('spotify',null);return k&&k.u===me&&k.r?k:null};
