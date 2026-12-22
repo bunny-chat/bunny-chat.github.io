@@ -31,9 +31,9 @@ sleep 15; foto 2-site; adb shell dumpsys activity activities | grep -E 'topResum
 adb forward tcp:9222 localabstract:chrome_devtools_remote
 python3 aviso.py c-1 "oiee, tá aí? bora marcar o cinema de sábado" 4000 2>&1 | tee -a /tmp/t/saida.txt
 adb shell input keyevent HOME
-sleep 3; for i in 1 2 3; do foto 3-de-verdade$i; sleep 1; done
-adb shell dumpsys notification --noredact | grep -E "pkg=(io.github|com.android.chrome)|channel=" | head -8 | tee -a /tmp/t/saida.txt
-adb shell input tap 800 2150
+sleep 3; for i in 1 2 3 4; do foto 3-de-verdade$i; sleep 1; done
+adb shell dumpsys notification --noredact | grep -E "NotificationRecord.*(bunnychat|chrome)" | head -8 | tee -a /tmp/t/saida.txt
+toca Vitor
 sleep 4; foto 4-tocou
 python3 aviso.py ligada "Voce continua online" 3000 2>&1 | tail -1 | tee -a /tmp/t/saida.txt
 adb shell input keyevent HOME

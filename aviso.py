@@ -25,5 +25,6 @@ def roda(js):
 
 
 print(roda("JSON.stringify([document.referrer,matchMedia('(display-mode:standalone)').matches,Notification.permission,navigator.userAgent])"))
+print('permissao:', roda("Notification.requestPermission()"))
 tag, corpo, espera = sys.argv[1], sys.argv[2], int(sys.argv[3])
 print(roda("""navigator.serviceWorker.ready.then(r=>{setTimeout(()=>r.showNotification('Vitor',{body:%s,icon:'cromo-192.png',badge:'selo.png',tag:%s,data:{conversa:'x'}}),%d);return 'ok'})""" % (json.dumps(corpo), json.dumps(tag), espera)))
