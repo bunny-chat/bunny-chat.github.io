@@ -648,7 +648,7 @@ $('meNick').onclick=$('meMsg').onclick=()=>{$('mePic').click();$('pMsg').scrollI
 $('lst').onchange=e=>{mini1=e.target.value==='1';store.set('compacta',mini1);drawList()};
 /* menu dos tres pontinhos e configuracoes */
 const TWA=(()=>{try{if(document.referrer.startsWith('android-app://io.github.bunnychat.app'))sessionStorage.setItem('twa','1');return sessionStorage.getItem('twa')==='1'}catch{return false}})();
-const mnu=on=>{$('mnP').hidden=!on;$('mnB').setAttribute('aria-expanded',on)};$('mnB').onclick=()=>mnu($('mnP').hidden);
+const mnu=on=>{const era=!$('mnP').hidden;$('mnP').hidden=!on;$('mnB').setAttribute('aria-expanded',on);if(!on&&era&&$('mnP').contains(document.activeElement))$('mnB').focus({preventScroll:true})};$('mnB').onclick=()=>mnu($('mnP').hidden);$('mnF').onclick=()=>mnu(false);
 document.addEventListener('click',e=>{if(!$('mnP').hidden&&!e.target.closest('#mnB'))mnu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')mnu(false)});
 $('cfgB').onclick=()=>{$('lst').value=mini1?'1':'0';$('snd').value=P.snd?'1':'0';$('ntfM').textContent='';$('mzW').hidden=!MOB;$('jnl').value=store.get('janelinha',true)?'1':'0';$('mz').value=store.get('minz',true)?'1':'0';$('ntf').value=store.get('push',null)&&canPush&&Notification.permission==='granted'?'1':'0';
   const A=/Android/.test(navigator.userAgent);$('apkW').hidden=!A;if(A){$('apkI').textContent=TWA?'A janelinha rosa que sobe por cima dos outros apps.':'Tem a janelinha rosa que sobe por cima dos outros apps, como no MSN.';$('apkB').textContent=TWA?'Ajustar a janelinha':'Baixar o app Android';$('apkB').href=TWA?'intent://janelinha#Intent;scheme=bunnychat;package=io.github.bunnychat.app;end':'bunny.apk'}
