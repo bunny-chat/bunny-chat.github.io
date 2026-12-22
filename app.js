@@ -366,9 +366,9 @@ async function pushCheck(){const want=store.get('push',null);
 $('pushB').onclick=async()=>{$('pushB').disabled=true;const m=await pushOn();$('pushB').disabled=false;$('push').hidden=!m;if(m)$('pushT').textContent=m;else toast(BOT,'<b>Avisos ligados!</b><br>Agora dá para fechar o app tranquila.')};
 $('pushN').onclick=()=>{store.set('pushAdiado',Date.now());$('push').hidden=true};
 $('ntfT').onclick=async()=>{const {data,error}=await sb.rpc('testar_aviso');$('ntfM').textContent=error?'Não consegui agora. Tente de novo.':data==='sem_avisos'?'Ligue os avisos primeiro.':data==='espere'?'Espere uns segundos e toque de novo.':'Bloqueie o celular agora. O aviso chega em 10 segundos. Se não aparecer, libere as notificações do /bunny na tela de bloqueio, nas configurações do celular.'};
-$('jnl').onchange=e=>store.set('janelinha',e.target.value==='1');
-$('mz').onchange=e=>store.set('minz',e.target.value==='1');
-$('ntf').onchange=async e=>{const on=e.target.value==='1';$('ntfM').textContent=on?'Ativando…':'';if(on){const m=await pushOn();$('ntfM').textContent=m||'Avisos ligados neste aparelho.';if(m)e.target.value='0';else $('push').hidden=true}else await pushOff()};
+$('jnl').onchange=e=>store.set('janelinha',e.target.checked);
+$('mz').onchange=e=>store.set('minz',e.target.checked);
+$('ntf').onchange=async e=>{const on=e.target.checked;$('ntfT').hidden=!on;$('ntfM').textContent=on?'Ativando…':'';if(on){const m=await pushOn();$('ntfM').textContent=m||'Avisos ligados neste aparelho.';if(m){e.target.checked=false;$('ntfT').hidden=true}else $('push').hidden=true}else await pushOff()};
 let goTo=location.hash.startsWith('#c-')?decodeURIComponent(location.hash.slice(3)):'';
 const goPush=()=>{if(goTo&&db&&(goTo===ALL&&naSala()||goTo===BOT||grs.has(goTo)||friend(goTo)))go(goTo);if(db)goTo=''};
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.abrir==='string'){goTo=e.data.abrir;goPush()}});
@@ -675,7 +675,7 @@ function encolhe(v){$('me').classList.toggle('rec',v);$('jMin').setAttribute('ar
 $('jMin').onclick=()=>{const v=!$('me').classList.contains('rec');store.set('cartao',v);encolhe(v)};$('jMax').onclick=()=>$('mePic').click();
 $('jX').onclick=()=>{const m=$('me');m.classList.remove('nao');void m.offsetWidth;m.classList.add('nao');setTimeout(()=>m.classList.remove('nao'),450)};
 $('meNick').onclick=$('meMsg').onclick=()=>{$('mePic').click();$('pMsg').scrollIntoView({block:'center'})};
-$('lst').onchange=e=>{mini1=e.target.value==='1';store.set('compacta',mini1);drawList()};
+$('lst').onchange=e=>{mini1=e.target.checked;store.set('compacta',mini1);drawList()};
 /* menu dos tres pontinhos e configuracoes */
 const TWA=(()=>{try{if(document.referrer.startsWith('android-app://io.github.bunnychat.app'))sessionStorage.setItem('twa','1');return sessionStorage.getItem('twa')==='1'}catch{return false}})();
 /* capsulas de vidro: alem de tocar, da para deslizar o dedo e soltar em cima da opcao */
@@ -692,10 +692,10 @@ function desliza(cx,eixoY,gat,abre,fecha){let g=null;const L=cx.querySelector('.
 const mnu=on=>{const era=!$('mnP').hidden;$('mnP').hidden=!on;$('mnB').setAttribute('aria-expanded',on);if(!on&&era&&$('mnP').contains(document.activeElement))$('mnB').focus({preventScroll:true})};$('mnB').onclick=()=>mnu($('mnP').hidden);$('mnF').onclick=()=>mnu(false);desliza($('mnP').querySelector('.mnV'),true,$('mnB'),()=>mnu(true),()=>mnu(false));desliza($('mais'),true,$('bMais'),()=>{pop();mais(true)},()=>mais(false));
 document.addEventListener('click',e=>{if(!$('mnP').hidden&&!e.target.closest('#mnB'))mnu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')mnu(false)});
 $('mnP').addEventListener('click',e=>{if(!e.isTrusted&&e.target.closest('[data-z]'))mnu(false)});
-$('cfgB').onclick=()=>{$('lst').value=mini1?'1':'0';$('snd').value=P.snd?'1':'0';$('ntfM').textContent='';$('mzW').hidden=!MOB;$('jnl').value=store.get('janelinha',true)?'1':'0';$('mz').value=store.get('minz',true)?'1':'0';$('ntf').value=store.get('push',null)&&canPush&&Notification.permission==='granted'?'1':'0';
+$('cfgB').onclick=()=>{$('lst').checked=mini1;$('snd').checked=!!P.snd;$('ntfM').textContent='';$('mzW').hidden=!MOB;$('jnl').checked=store.get('janelinha',true);$('mz').checked=store.get('minz',true);$('ntf').checked=!!(store.get('push',null)&&canPush&&Notification.permission==='granted');$('ntfT').hidden=!$('ntf').checked;
   const A=/Android/.test(navigator.userAgent);$('apkW').hidden=!A;if(A){$('apkI').textContent=TWA?'A janelinha rosa que sobe por cima dos outros apps.':'Tem a janelinha rosa que sobe por cima dos outros apps, como no MSN.';$('apkB').textContent=TWA?'Ajustar a janelinha':'Baixar o app Android';$('apkB').href=TWA?'intent://janelinha#Intent;scheme=bunnychat;package=io.github.bunnychat.app;end':'bunny.apk'}
   $('cfg').showModal()};
-$('cfgX').onclick=()=>$('cfg').close();$('snd').onchange=e=>{P.snd=e.target.value==='1';store.set('som',{snd:P.snd});if(P.snd)snd.msg()};
+$('cfgX').onclick=()=>$('cfg').close();$('snd').onchange=e=>{P.snd=e.target.checked;store.set('som',{snd:P.snd});if(P.snd)snd.msg()};
 $('per').onclick=()=>{drawW();$('jan').showModal()};
 /* codigo de recuperacao da senha */
 let cuida=false;async function conta(){const {data,error}=await sb.rpc('minha_conta');if(error||!data)return;cuida=!!data.cuida;$('rcB').textContent=data.recuperacao?'Gerar um código novo':'Criar código';$('rcI').textContent=data.recuperacao?'Você já tem um código. Se perdeu, gere outro: o antigo deixa de valer.':'Sem ele, não dá para trocar a senha se você esquecer.';

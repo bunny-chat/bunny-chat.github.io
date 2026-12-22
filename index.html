@@ -313,11 +313,12 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
   <label for="wS">Tamanho das mensagens</label><input type="range" id="wS" min="14" max="22" step="1">
   <div class="row"><button type="button" id="wR">Voltar ao original</button></div></div></dialog>
 <dialog id="cfg" class="win"><div class="bar"><span style="flex:1">Configurações</span><button type="button" id="cfgX" style="min-height:36px">Fechar</button></div><div class="in">
-  <label for="lst">Lista de contatos</label><select id="lst"><option value="0">Com foto e detalhes</option><option value="1">Compacta, em uma linha</option></select>
-  <label for="snd">Sons</label><select id="snd"><option value="1">Ligados</option><option value="0">Desligados</option></select>
-  <label for="jnl">Janelinhas subindo dentro do app</label><select id="jnl"><option value="1">Ligadas</option><option value="0">Desligadas</option></select>
-  <label for="ntf">Avisos com o app fechado</label><select id="ntf"><option value="0">Desligados</option><option value="1">Ligados</option></select><p id="ntfM" style="font-size:13px;color:var(--soft);margin:6px 0 0"></p><button type="button" id="ntfT" style="width:100%;margin-top:6px">Testar com a tela bloqueada</button>
-  <div id="mzW" hidden><label for="mz">Ao minimizar o app</label><select id="mz"><option value="1">Continuar online</option><option value="0">Ficar offline</option></select><p style="font-size:13px;color:var(--soft);margin:6px 0 0">Precisa dos avisos ligados. Vale por até 8 horas sem abrir o app.</p></div>
+  <label class="lig" for="lst"><span>Lista compacta<small>Um contato por linha, sem foto e detalhes</small></span><input type="checkbox" role="switch" id="lst"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label>
+  <label class="lig" for="snd"><span>Sons<small>Mensagens, chegadas e chamar a atenção</small></span><input type="checkbox" role="switch" id="snd"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label>
+  <label class="lig" for="jnl"><span>Janelinhas dentro do app<small>Sobem quando alguém escreve ou entra</small></span><input type="checkbox" role="switch" id="jnl"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label>
+  <label class="lig" for="ntf"><span>Avisos com o app fechado<small>Notificação no celular quando chega mensagem</small></span><input type="checkbox" role="switch" id="ntf"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label>
+  <p id="ntfM" role="status"></p><button type="button" id="ntfT" style="width:100%" hidden>Testar com a tela bloqueada</button>
+  <div id="mzW" hidden><label class="lig" for="mz"><span>Continuar online ao minimizar<small>Por até 8 horas. Precisa dos avisos ligados</small></span><input type="checkbox" role="switch" id="mz"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label></div>
   <label>Código de recuperação da senha</label><p id="rcI" style="font-size:13px;color:var(--soft);margin:0 0 7px"></p><button type="button" id="rcB" style="width:100%">Criar código</button>
   <div id="apkW" hidden><label>App Android</label><p id="apkI" style="font-size:13px;color:var(--soft);margin:0 0 7px"></p><a id="apkB" class="btn"></a></div>
   <div class="row"><button type="button" id="out">Sair da conta</button></div>
