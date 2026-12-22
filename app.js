@@ -527,7 +527,6 @@ $('txt').oninput=()=>{drafts[open]=$('txt').value;typing(!!$('txt').value)};
 $('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();$('send').requestSubmit()}};
 const pops=[['bEmo','emos'],['bFx','fxs'],['opt','opts'],['bGif','gifs'],['bFig','figsP']],pop=(id)=>pops.forEach(([b,p])=>{const on=p===id&&$(p).hidden;$(p).hidden=!on;$(b).setAttribute('aria-expanded',on)});
 pops.slice(0,2).forEach(([b,p])=>$(b).onclick=()=>pop(p));
-$('bEmo').innerHTML=EM[':)'];
 let ricos=store.get('recentes',[]),eAba=Array.isArray(ricos)&&ricos.length?'Recentes':'/bunny';if(!Array.isArray(ricos))ricos=[];
 function drawEmo(){const T=['Recentes','/bunny',...Object.keys(EMJ)],l=eAba==='Recentes'?ricos:eAba==='/bunny'?EK:EMJ[eAba];
   $('emT').innerHTML=T.map(k=>`<button type="button" data-ab="${k}" aria-pressed="${k===eAba}">${k==='/bunny'?EM['(coelha)']:k==='Recentes'?'🕘':EMJ[k][k==='Amor'?1:0]}<span class="vh">${k}</span></button>`).join('');
@@ -648,8 +647,20 @@ $('meNick').onclick=$('meMsg').onclick=()=>{$('mePic').click();$('pMsg').scrollI
 $('lst').onchange=e=>{mini1=e.target.value==='1';store.set('compacta',mini1);drawList()};
 /* menu dos tres pontinhos e configuracoes */
 const TWA=(()=>{try{if(document.referrer.startsWith('android-app://io.github.bunnychat.app'))sessionStorage.setItem('twa','1');return sessionStorage.getItem('twa')==='1'}catch{return false}})();
-const mnu=on=>{const era=!$('mnP').hidden;$('mnP').hidden=!on;$('mnB').setAttribute('aria-expanded',on);if(!on&&era&&$('mnP').contains(document.activeElement))$('mnB').focus({preventScroll:true})};$('mnB').onclick=()=>mnu($('mnP').hidden);$('mnF').onclick=()=>mnu(false);
+/* capsulas de vidro: alem de tocar, da para deslizar o dedo e soltar em cima da opcao */
+let semClique=0;document.addEventListener('pointerdown',()=>{semClique=0},true);document.addEventListener('click',e=>{if(e.isTrusted&&Date.now()<semClique){e.stopImmediatePropagation();e.preventDefault()}},true);
+function desliza(cx,eixoY,gat,abre){let g=null;const L=cx.querySelector('.lente'),Z=()=>[...cx.querySelectorAll('[data-z]')].filter(b=>!b.disabled&&b.offsetWidth);
+  const marca=b=>{if(g.b===b)return;g.b?.classList.remove('on');g.b=b;if(!b){cx.classList.remove('desl');return}b.classList.add('on');L.style.width=b.offsetWidth+'px';L.style.height=b.offsetHeight+'px';L.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;if(!cx.classList.contains('desl')){L.style.transition='none';void L.offsetWidth;L.style.transition='';cx.classList.add('desl')}navigator.vibrate?.(8)};
+  const ini=e=>{if(e.button||!e.isPrimary||!e.target.closest('[data-z]')&&e.currentTarget===cx)return;g={x:e.clientX,y:e.clientY,on:false,b:null}};
+  const fim=ok=>{if(!g)return;const {on,b}=g;b?.classList.remove('on');cx.classList.remove('desl');g=null;if(!on)return;semClique=Date.now()+400;if(ok&&b)b.click();else if(eixoY)mnu(false)};
+  cx.addEventListener('pointerdown',ini);gat?.addEventListener('pointerdown',ini);
+  addEventListener('pointermove',e=>{if(!g||!e.isPrimary)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.on){if(Math.abs(eixoY?dy:dx)<10)return;if(cx.closest('[hidden]'))abre?.();g.on=true}
+    let m=null,d=1e9;for(const b of Z()){const q=b.getBoundingClientRect(),k=eixoY?Math.abs(e.clientY-q.top-q.height/2):Math.abs(e.clientX-q.left-q.width/2);if(k<d){d=k;m=b}}
+    const q=cx.getBoundingClientRect(),fora=eixoY?e.clientX<q.left-70||e.clientY>q.bottom+50:e.clientY<q.top-60||e.clientY>q.bottom+60;marca(fora?null:m)});
+  addEventListener('pointerup',()=>fim(true));addEventListener('pointercancel',()=>fim(false))}
+const mnu=on=>{const era=!$('mnP').hidden;$('mnP').hidden=!on;$('mnB').setAttribute('aria-expanded',on);if(!on&&era&&$('mnP').contains(document.activeElement))$('mnB').focus({preventScroll:true})};$('mnB').onclick=()=>mnu($('mnP').hidden);$('mnF').onclick=()=>mnu(false);desliza($('mnP').querySelector('.mnV'),true,$('mnB'),()=>mnu(true));desliza($('tools'),false);
 document.addEventListener('click',e=>{if(!$('mnP').hidden&&!e.target.closest('#mnB'))mnu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')mnu(false)});
+$('mnP').addEventListener('click',e=>{if(!e.isTrusted&&e.target.closest('[data-z]'))mnu(false)});
 $('cfgB').onclick=()=>{$('lst').value=mini1?'1':'0';$('snd').value=P.snd?'1':'0';$('ntfM').textContent='';$('mzW').hidden=!MOB;$('jnl').value=store.get('janelinha',true)?'1':'0';$('mz').value=store.get('minz',true)?'1':'0';$('ntf').value=store.get('push',null)&&canPush&&Notification.permission==='granted'?'1':'0';
   const A=/Android/.test(navigator.userAgent);$('apkW').hidden=!A;if(A){$('apkI').textContent=TWA?'A janelinha rosa que sobe por cima dos outros apps.':'Tem a janelinha rosa que sobe por cima dos outros apps, como no MSN.';$('apkB').textContent=TWA?'Ajustar a janelinha':'Baixar o app Android';$('apkB').href=TWA?'intent://janelinha#Intent;scheme=bunnychat;package=io.github.bunnychat.app;end':'bunny.apk'}
   $('cfg').showModal()};
