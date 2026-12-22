@@ -144,7 +144,7 @@ function drawList(){
     if(org.modo==='categoria'){org.cats.forEach(k=>{const l=re.filter(i=>org.cat[i]===k.id);h+=sec('c:'+k.id,k.n,GCOR[k.cor],l,`${l.filter(i=>stat(i)!=='off').length}/${l.length}`)});
       const l=re.filter(i=>!org.cats.some(k=>k.id===org.cat[i]));h+=sec('sem',org.cats.length?'Sem categoria':'Amigos','var(--off)',l,`${l.filter(i=>stat(i)!=='off').length}/${l.length}`)}
     else{const f=k=>re.filter(i=>stat(i)===k);h+=sec('on','Online','var(--on)',f('on'))+sec('aw','Ausentes','var(--aw)',f('aw'))+sec('bz','Ocupados','var(--bz)',f('bz'))+sec('off','Offline','var(--off)',f('off'))}
-    if(db&&!am.length&&!q.length)h+='<p class="tip">Sua lista ainda está vazia. Toque em Amigo para começar.</p>'}
+    if(db&&!am.length&&!q.length)h+='<p class="tip">Sua lista ainda está vazia. Toque nos três pontinhos lá em cima e em Adicionar amigo.</p>'}
   $('ordW').hidden=!db;if($('list')._h!==h){$('list').innerHTML=h;$('list')._h=h}
 }
 function drawTabs(){const ok=c=>special(c)||friend(c);const l=tabs.filter(ok);
@@ -617,7 +617,7 @@ $('gifQ').oninput=()=>{clearTimeout(gT);gT=setTimeout(()=>gifs($('gifQ').value.t
 $('gifL').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||!open)return;pop();emit('t','https://giphy.com/gifs/'+b.dataset.g)};
 let nT=0;$('bNud').onclick=()=>{if(Date.now()-nT<5000)return;if(open!==BOT&&!db)return emit('n');nT=Date.now();$('bNud').disabled=true;setTimeout(()=>$('bNud').disabled=false,5000);shake();emit('n')};
 let ed;const drawEd=()=>{$('pics').innerHTML=(ed.img?`<button type="button" class="pic sel" aria-label="Sua foto">${pic(ed)}</button>`:'')+AV.map((a,i)=>`<button type="button" class="pic ${!ed.img&&ed.av===i?'sel':''}" data-n="${i}" aria-label="Imagem ${i+1}">${S(64,a)}</button>`).join('');$('cols').innerHTML=COL.map((c,i)=>`<button type="button" class="${ed.col===i?'sel':''}" style="background:${c}" data-n="${i}" aria-label="Cor ${i+1}"></button>`).join('')};
-$('mePic').onclick=()=>{ed={...P};$('pNick').value=P.nr||P.nick;$('pMsg').value=P.sr||P.msg;$('pE').textContent='';prevN();$('pSong').value=P.song;$('snd').value=P.snd?'1':'0';$('file').value='';$('ntfM').textContent='';$('mzW').hidden=!MOB;$('jnl').value=store.get('janelinha',true)?'1':'0';$('mz').value=store.get('minz',true)?'1':'0';$('ntf').value=store.get('push',null)&&canPush&&Notification.permission==='granted'?'1':'0';drawEd();$('prof').showModal()};
+$('mePic').onclick=()=>{ed={...P};$('pNick').value=P.nr||P.nick;$('pMsg').value=P.sr||P.msg;$('pE').textContent='';prevN();$('pSong').value=P.song;$('file').value='';drawEd();$('prof').showModal()};
 $('pics').onclick=e=>{const b=e.target.closest('[data-n]');if(b){ed.av=+b.dataset.n;ed.img='';drawEd()}};
 $('cols').onclick=e=>{const b=e.target.closest('[data-n]');if(b){ed.col=+b.dataset.n;drawEd()}};
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=112;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,112,112);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,112,112);ed.img=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(im.src);drawEd()};im.src=URL.createObjectURL(f)};
@@ -645,20 +645,28 @@ const painel=k=>{$('fmtT').querySelectorAll('[data-p]').forEach(b=>b.setAttribut
   if(d.p)painel(d.p);else if(d.l!==undefined)letra(d.l);else if(d.t){const f=alvo;f.setRangeText(d.t,f.selectionStart,f.selectionEnd,'end');f.focus();prevN()}else if(d.f)wrapF(d.f,d.v)}});
 painel('cor');
 $('meNick').onclick=$('meMsg').onclick=()=>{$('mePic').click();$('pMsg').scrollIntoView({block:'center'})};
-$('lst').onclick=()=>{mini1=!mini1;store.set('compacta',mini1);$('lst').setAttribute('aria-pressed',mini1);drawList()};$('lst').setAttribute('aria-pressed',mini1);
+$('lst').onchange=e=>{mini1=e.target.value==='1';store.set('compacta',mini1);drawList()};
+/* menu dos tres pontinhos e configuracoes */
+const TWA=(()=>{try{if(document.referrer.startsWith('android-app://io.github.bunnychat.app'))sessionStorage.setItem('twa','1');return sessionStorage.getItem('twa')==='1'}catch{return false}})();
+const mnu=on=>{$('mnP').hidden=!on;$('mnB').setAttribute('aria-expanded',on)};$('mnB').onclick=()=>mnu($('mnP').hidden);
+document.addEventListener('click',e=>{if(!$('mnP').hidden&&!e.target.closest('#mnB'))mnu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')mnu(false)});
+$('cfgB').onclick=()=>{$('lst').value=mini1?'1':'0';$('snd').value=P.snd?'1':'0';$('ntfM').textContent='';$('mzW').hidden=!MOB;$('jnl').value=store.get('janelinha',true)?'1':'0';$('mz').value=store.get('minz',true)?'1':'0';$('ntf').value=store.get('push',null)&&canPush&&Notification.permission==='granted'?'1':'0';
+  const A=/Android/.test(navigator.userAgent);$('apkW').hidden=!A;if(A){$('apkI').textContent=TWA?'A janelinha rosa que sobe por cima dos outros apps.':'Tem a janelinha rosa que sobe por cima dos outros apps, como no MSN.';$('apkB').textContent=TWA?'Ajustar a janelinha':'Baixar o app Android';$('apkB').href=TWA?'intent://janelinha#Intent;scheme=bunnychat;package=io.github.bunnychat.app;end':'bunny.apk'}
+  $('cfg').showModal()};
+$('cfgX').onclick=()=>$('cfg').close();$('snd').onchange=e=>{P.snd=e.target.value==='1';store.set('som',{snd:P.snd});if(P.snd)snd.msg()};
 $('per').onclick=()=>{drawW();$('jan').showModal()};
 /* codigo de recuperacao da senha */
 let cuida=false;async function conta(){const {data,error}=await sb.rpc('minha_conta');if(error||!data)return;cuida=!!data.cuida;$('rcB').textContent=data.recuperacao?'Gerar um código novo':'Criar código';$('rcI').textContent=data.recuperacao?'Você já tem um código. Se perdeu, gere outro: o antigo deixa de valer.':'Sem ele, não dá para trocar a senha se você esquecer.';
   $('recW').hidden=data.recuperacao||store.get('recAdiado',0)>Date.now()-2592e5}
 function mostraCod(t,c){$('codT').textContent=t;$('codV').textContent=c;$('codM').textContent='';$('cod').showModal()}
 async function criaCod(){const {data,error}=await sb.rpc('gerar_recuperacao');if(error)return say('Não consegui criar o código agora. Tente de novo.');$('recW').hidden=true;mostraCod('Guarde este código em um lugar seguro, fora do /bunny. Com ele e o seu e-mail, você cria uma senha nova se esquecer a atual. Ele só aparece agora e vale uma vez.',data);conta()}
-$('recY').onclick=criaCod;$('recN').onclick=()=>{store.set('recAdiado',Date.now());$('recW').hidden=true};$('rcB').onclick=()=>{$('prof').close();criaCod()};
+$('recY').onclick=criaCod;$('recN').onclick=()=>{store.set('recAdiado',Date.now());$('recW').hidden=true};$('rcB').onclick=()=>{$('cfg').close();criaCod()};
 $('codC').onclick=async()=>{try{await navigator.clipboard.writeText($('codV').textContent);$('codM').textContent='Copiado! Cole nas suas notas.'}catch{$('codM').textContent='Não consegui copiar. Anote o código ou tire um print.'}};$('codX').onclick=()=>$('cod').close();
 $('oSen').onclick=()=>{pop();const c=cur();confirmar(`Gerar um código para ${who(c).nick} criar uma senha nova? Confirme antes, por ligação ou pessoalmente, que o pedido é mesmo dessa pessoa.`,'Gerar',async()=>{const {data,error}=await sb.rpc('ajudar_com_senha',{p_id:c});if(error)return say('Não consegui gerar agora. Tente de novo.');mostraCod(`Mande este código para ${who(c).nick} por fora do /bunny. Vale por 24 horas e uma vez só. A pessoa usa em "Esqueci minha senha".`,data)})};
 $('pX').onclick=()=>$('prof').close();
 $('pf').onsubmit=e=>{e.preventDefault();const nr=$('pNick').value.trim(),sr=$('pMsg').value.trim(),nk=bare(nr),ms=bare(sr),big=[...nk].length>60?'O apelido passou de 60 letras.':[...ms].length>140?'O subnick passou de 140 letras.':[...nr].length>500||[...sr].length>800?'Tem enfeite demais. Tire algumas cores.':!nk?'Escreva um apelido.':'';
   if(big){$('pE').textContent=big;$('pNick').scrollIntoView({block:'center'});return}
-  P={...ed,nick:nk,msg:ms,nr:nr===nk?'':nr,sr:sr===ms?'':sr,song:$('pSong').value.trim(),snd:$('snd').value==='1'};$('prof').close();saveP();drawMe();drawLog()};
+  P={...ed,nick:nk,msg:ms,nr:nr===nk?'':nr,sr:sr===ms?'':sr,song:$('pSong').value.trim()};$('prof').close();saveP();drawMe();drawLog()};
 /* teclado do celular: a conversa encolhe junto, sem perder o topo nem a ultima mensagem */
 let atEnd=true;$('log').addEventListener('scroll',()=>{const L=$('log');atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<90},{passive:true});
 new ResizeObserver(()=>{if(atEnd)$('log').scrollTop=$('log').scrollHeight}).observe($('log'));
