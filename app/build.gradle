@@ -1,0 +1,10 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.github.bunnychat.app'
+    compileSdk 35
+    defaultConfig { applicationId 'io.github.bunnychat.app'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+    buildTypes { release { minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true; textReport true; disable 'OldTargetApi', 'GradleDependency', 'AndroidGradlePluginVersion' }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }

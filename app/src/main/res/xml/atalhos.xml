@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="janelinha" android:enabled="true" android:icon="@mipmap/icone" android:shortcutShortLabel="@string/janelinha_curto" android:shortcutLongLabel="@string/janelinha">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.bunnychat.app" android:targetClass="io.github.bunnychat.app.AjustesActivity" />
+    </shortcut>
+</shortcuts>

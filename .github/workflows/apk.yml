@@ -1,0 +1,24 @@
+name: apk
+on:
+  push:
+    branches: [android]
+permissions:
+  contents: write
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - run: gradle --no-daemon lintRelease assembleRelease
+      - name: guarda o apk sem assinatura
+        run: |
+          cp app/build/outputs/apk/release/app-release-unsigned.apk /tmp/bunny.apk
+          cp app/build/reports/lint-results-release.txt /tmp/lint.txt || true
+          git config user.name bunny && git config user.email bunny@users.noreply.github.com
+          git checkout --orphan pronto && git rm -rfq . && cp /tmp/bunny.apk sem-assinatura.apk && cp /tmp/lint.txt . || true
+          echo "$GITHUB_SHA" > origem.txt
+          git add -f sem-assinatura.apk origem.txt lint.txt && git commit -qm "apk de $GITHUB_SHA" && git push -f origin pronto:android-pronto
