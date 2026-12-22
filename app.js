@@ -339,6 +339,7 @@ $('ntf').onchange=async e=>{const on=e.target.value==='1';$('ntfM').textContent=
 let goTo=location.hash.startsWith('#c-')?decodeURIComponent(location.hash.slice(3)):'';
 const goPush=()=>{if(goTo&&db&&(goTo===ALL&&naSala()||goTo===BOT||grs.has(goTo)||friend(goTo)))go(goTo);if(db)goTo=''};
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.abrir==='string'){goTo=e.data.abrir;goPush()}});
+const cvL=location.hash.match(/^#convite-([A-Za-z0-9]{10})$/)?.[1]||'';
 if(location.hash)history.replaceState(null,'',location.pathname);
 
 /* abertura: a coelhinha no fundo cromado enquanto a lista carrega */
@@ -406,7 +407,12 @@ $('mcX').onclick=()=>$('mc').close();$('mc').onclick=e=>{if(e.target===$('mc')&&
 $('list').onclick=async e=>{if(segurou){segurou=false;return}const z=e.target.closest('[data-sec]');if(z){const k=z.dataset.sec;org.fech=org.fech.includes(k)?org.fech.filter(x=>x!==k):[...org.fech,k];return saveOrg()}if(await act(e))return;const b=e.target.closest('[data-c]');if(b)b.dataset.c===ALL&&!naSala()?salaP(true):go(b.dataset.c)};
 /* amigos, bloqueio e silencio */
 const openAdd=()=>{$('addM').textContent='';if(!$('add').open)$('add').showModal();drawAdd()};
-$('addB').onclick=openAdd;$('addX').onclick=()=>$('add').close();
+let cvC='';async function convite(){$('cvM').textContent='';const {data,error}=await sb.rpc('meu_convite');if(error||!data)return $('cvM').textContent='Não consegui buscar o seu código agora. Feche e abra de novo.';cvC=data.restam>0?data.codigo:'';$('cvB').disabled=!cvC;$('cvV').textContent=cvC||'—';
+  $('cvT').textContent=cvC?`Quem criar a conta com o seu código entra direto na sua lista. Ainda vale para ${data.restam} ${data.restam===1?'pessoa':'pessoas'}.`:'Seu código já foi todo usado. Um novo aparece aqui em alguns dias.'}
+$('cvB').onclick=async()=>{const t=`Vem conversar comigo no /bunny, tipo um MSN só nosso 🐰\n\nAbre este link e cria sua conta:\n${location.origin}/#convite-${cvC}\n\nSe pedir, o código é ${cvC}`;
+  if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);$('cvM').textContent='Convite copiado! Cole na conversa com a pessoa.'}catch{$('cvM').textContent='Não consegui copiar. Mande o código acima.'}};
+$('addB').onclick=()=>{openAdd();if(db)convite()};$('addX').onclick=()=>$('add').close();
 const RES={pedido:'Pedido enviado! Quando a pessoa aceitar, ela entra na sua lista.',aceita:'Pronto, vocês já são amigos!',ja:'Essa pessoa já está na sua lista.',voce:'Esse e-mail é o seu. :)',bloqueada:'Você bloqueou essa pessoa. Desbloqueie antes de adicionar.',nao_achei:'Não achei ninguém com esse e-mail no /bunny. Mande o link e o código de convite para ela.'};
 async function ask(b){const {data,error}=await sb.rpc('pedir_amizade',b);$('addM').textContent=error?'Não consegui enviar agora. Tente de novo.':RES[data]||'';await syncSoc();paint();return data}
 $('addF').onsubmit=async e=>{e.preventDefault();if(!db)return;const r=await ask({p_email:$('addE').value.trim()});if(r==='pedido'||r==='aceita')$('addE').value=''};
@@ -573,5 +579,6 @@ let idle;const wake=()=>{clearTimeout(idle);if(auto){auto=false;st='on';setSt();
 document.addEventListener('visibilitychange',paint);
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&db){beat();if(await sync()){drawLog();paint()}}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(cvL){mode(true);$('inv').value=cvL.toUpperCase()}
 enter().catch(()=>fimAbre(0));
 }

@@ -117,6 +117,7 @@ label{display:block;font-size:14px;margin:12px 0 4px}
 .ct.new b{color:var(--hot)}
 #invite{font-size:13px;color:var(--soft);padding:10px 14px;border-top:1px solid var(--line);margin:0;background:var(--pale)}
 #chat .bar span{flex:1}#back{display:none;min-height:36px;padding:0 10px}
+#cvV{font:700 22px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;padding:10px;margin:0 0 10px;border:1px dashed var(--line);border-radius:12px;min-height:50px;user-select:all}#cvM{font-size:14px;color:var(--hot);min-height:20px;margin:6px 0 0}
 #np{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--pale);border-bottom:1px solid var(--line);font-size:13px}#np[hidden]{display:none}#np img{border-radius:4px;flex:none;display:block}#np .npt{flex:1;min-width:0;max-height:52px;overflow:auto;overflow-wrap:anywhere}#np .npt b,#np .npt span{display:block}#np .npt span{color:var(--soft)}#np a{flex:none;color:var(--ink);font-weight:700;padding:12px 0;font-size:13px}
 #who{display:flex;gap:12px;padding:12px;align-items:center;background:var(--pale);border-bottom:1px solid var(--line)}
 #who{position:relative}#who .pop{bottom:auto;top:100%;left:auto}#who .pop button{flex:1 1 100%}#opt{font-size:14px;min-height:38px;padding:0 13px}#who #wPic+div{flex:1;font-size:13px;color:var(--soft)}#who b{display:block;font-size:16px;color:var(--ink)}
@@ -228,7 +229,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
     <div id="addW"><button type="button" id="addB" aria-label="Adicionar amigo">+ Amigo</button><button type="button" id="gruB" aria-label="Criar grupo">+ Grupo</button><button type="button" id="lst" aria-label="Lista em uma linha" title="Lista em uma linha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><circle cx="4" cy="6" r="1.900" fill="currentColor"/><circle cx="4" cy="12" r="1.900" fill="currentColor"/><circle cx="4" cy="18" r="1.900" fill="currentColor"/></svg></button><button type="button" id="per" aria-label="Personalizar janela" title="Personalizar janela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500c-4 1-8.500 5.500-10.500 9l2.500 2.500c3.500-2 8-6.500 9-10.500Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13.500c-2.500 0-4 1.500-4 4 0 1.500-1 2.500-2 3 4 1 8.500 0 8.500-4.500Z" fill="currentColor"/></svg></button></div>
     <div id="ordW" hidden><input id="bus" type="search" placeholder="Buscar" aria-label="Buscar na lista" autocomplete="off"><select id="ord" aria-label="Organizar a lista"><option value="status">Por status</option><option value="categoria">Por categoria</option></select></div>
     <div id="list"></div>
-    <p id="invite">Para chamar alguém, mande o link do app e o código de convite. Depois, adicione como amigo. Segure o dedo em um contato para ver as opções.</p>
+    <p id="invite">Para chamar alguém, toque em + Amigo e envie o seu convite. Segure o dedo em um contato para ver as opções.</p>
   </section>
   <section class="win" id="chat">
     <div class="bar"><button id="back">Voltar</button><span id="ttl" class="cut"></span></div>
@@ -256,6 +257,8 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
 <div id="toasts"></div>
 
 <dialog id="add" class="win"><div class="bar"><span style="flex:1">Adicionar amigo</span><button type="button" id="addX" style="min-height:36px">Fechar</button></div><div class="in">
+  <h2 style="margin-top:0">Convidar para o /bunny</h2><p id="cvT" style="margin:0 0 8px">Quem criar a conta com o seu código entra direto na sua lista.</p><div id="cvV"></div><button type="button" class="go" id="cvB" style="width:100%" disabled>Enviar convite</button><p id="cvM" role="status"></p>
+  <h2>Quem já tem conta</h2>
   <form id="addF"><label for="addE">E-mail que a pessoa usa no /bunny</label><input id="addE" type="email" required autocomplete="off"><button class="go" style="width:100%;margin-top:10px">Enviar pedido</button></form>
   <p id="addM" role="status"></p><div id="addL"></div></div></dialog>
 <dialog id="corte" class="win"><div class="bar"><span style="flex:1">Criar figurinha</span><button type="button" id="cX" style="min-height:36px">Fechar</button></div><div class="in">
