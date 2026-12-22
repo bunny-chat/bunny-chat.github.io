@@ -1,0 +1,231 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:2:1-49:12
+INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:2:1-49:12
+INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:2:1-49:12
+INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:2:1-49:12
+MERGED from [com.google.androidbrowserhelper:androidbrowserhelper:2.5.0] /home/runner/.gradle/caches/8.11.1/transforms/93c1c3f025f967fed7b79951647965e0/transformed/androidbrowserhelper-2.5.0/AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.browser:browser:1.4.0] /home/runner/.gradle/caches/8.11.1/transforms/f2c3db6fb3f3d175be693526b4bc0513/transformed/browser-1.4.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/b208fc1fa734e0528687ea61bd7ccbb7/transformed/core-1.1.0/AndroidManifest.xml:17:1-26:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/bce69b476ae81bfe7a2cc3a94c9ad064/transformed/versionedparcelable-1.1.0/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/runner/.gradle/caches/8.11.1/transforms/2f00b0316b3ea715f1122055364c04a2/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.0.0] /home/runner/.gradle/caches/8.11.1/transforms/3c434beacdbd2260e4cb33f61aae08b8/transformed/lifecycle-runtime-2.0.0/AndroidManifest.xml:17:1-22:12
+	package
+		INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:3:5-77
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:3:22-74
+uses-permission#android.permission.SYSTEM_ALERT_WINDOW
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:4:5-78
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:4:22-75
+uses-permission#android.permission.VIBRATE
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:5:5-66
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:5:22-63
+application
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:5-48:19
+INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:5-48:19
+MERGED from [androidx.core:core:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/b208fc1fa734e0528687ea61bd7ccbb7/transformed/core-1.1.0/AndroidManifest.xml:24:5-89
+MERGED from [androidx.core:core:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/b208fc1fa734e0528687ea61bd7ccbb7/transformed/core-1.1.0/AndroidManifest.xml:24:5-89
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/bce69b476ae81bfe7a2cc3a94c9ad064/transformed/versionedparcelable-1.1.0/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/bce69b476ae81bfe7a2cc3a94c9ad064/transformed/versionedparcelable-1.1.0/AndroidManifest.xml:24:5-25:19
+	android:extractNativeLibs
+		INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/b208fc1fa734e0528687ea61bd7ccbb7/transformed/core-1.1.0/AndroidManifest.xml:24:18-86
+	android:supportsRtl
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:133-159
+	android:label
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:46-74
+	android:icon
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:75-103
+	android:allowBackup
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:18-45
+	android:theme
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:104-132
+meta-data#asset_statements
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:7:9-98
+	android:resource
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:7:52-95
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:7:20-51
+activity#io.github.bunnychat.app.MainActivity
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:8:9-28:20
+	android:exported
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:8:48-71
+	android:theme
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:8:72-100
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:8:19-47
+meta-data#android.support.customtabs.trusted.DEFAULT_URL
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:9:13-134
+	android:value
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:9:86-131
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:9:24-85
+meta-data#android.support.customtabs.trusted.STATUS_BAR_COLOR
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:10:13-125
+	android:resource
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:10:91-122
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:10:24-90
+meta-data#android.support.customtabs.trusted.NAVIGATION_BAR_COLOR
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:11:13-129
+	android:resource
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:11:95-126
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:11:24-94
+meta-data#android.support.customtabs.trusted.SPLASH_IMAGE_DRAWABLE
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:12:13-136
+	android:resource
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:12:96-133
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:12:24-95
+meta-data#android.support.customtabs.trusted.SPLASH_SCREEN_BACKGROUND_COLOR
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:13:13-139
+	android:resource
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:13:105-136
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:13:24-104
+meta-data#android.support.customtabs.trusted.SPLASH_SCREEN_FADE_OUT_DURATION
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:14:13-128
+	android:value
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:14:106-125
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:14:24-105
+meta-data#android.support.customtabs.trusted.FILE_PROVIDER_AUTHORITY
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:15:13-149
+	android:value
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:15:98-146
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:15:24-97
+meta-data#android.support.customtabs.trusted.FALLBACK_STRATEGY
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:16:13-121
+	android:value
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:16:92-118
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:16:24-91
+meta-data#android.app.shortcuts
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:17:13-95
+	android:resource
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:17:61-92
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:17:24-60
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:18:13-21:29
+action#android.intent.action.MAIN
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:19:17-69
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:19:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:20:17-77
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:20:27-74
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:bunny-chat.github.io+data:scheme:https
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:22:13-27:29
+	android:autoVerify
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:22:28-53
+action#android.intent.action.VIEW
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:23:17-69
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:23:25-66
+category#android.intent.category.DEFAULT
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:24:17-76
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:24:27-73
+category#android.intent.category.BROWSABLE
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:25:17-78
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:25:27-75
+data
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:17-84
+	android:host
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:46-81
+	android:scheme
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:23-45
+activity#io.github.bunnychat.app.AjustesActivity
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:9-36:20
+	android:label
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:75-108
+	android:launchMode
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:109-140
+	android:exported
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:51-74
+	android:taskAffinity
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:141-164
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:19-50
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:janelinha+data:scheme:bunnychat
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:30:13-35:29
+activity#com.google.androidbrowserhelper.trusted.NotificationPermissionRequestActivity
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:37:9-114
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:37:19-111
+service#io.github.bunnychat.app.AvisosService
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:38:9-44:19
+	android:enabled
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:38:48-70
+	android:exported
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:38:71-94
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:38:18-47
+meta-data#android.support.customtabs.trusted.SMALL_ICON
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:39:13-121
+	android:resource
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:39:85-118
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:39:24-84
+intent-filter#action:name:android.support.customtabs.trusted.TRUSTED_WEB_ACTIVITY_SERVICE+category:name:android.intent.category.DEFAULT
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:40:13-43:29
+action#android.support.customtabs.trusted.TRUSTED_WEB_ACTIVITY_SERVICE
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:41:17-106
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:41:25-103
+provider#androidx.core.content.FileProvider
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:9-47:20
+	android:grantUriPermissions
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:124-158
+	android:authorities
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:69-123
+	android:exported
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:159-183
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:19-68
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:46:13-110
+	android:resource
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:46:75-107
+	android:name
+		ADDED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:46:24-74
+uses-sdk
+INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml
+INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml
+MERGED from [com.google.androidbrowserhelper:androidbrowserhelper:2.5.0] /home/runner/.gradle/caches/8.11.1/transforms/93c1c3f025f967fed7b79951647965e0/transformed/androidbrowserhelper-2.5.0/AndroidManifest.xml:22:5-24:41
+MERGED from [com.google.androidbrowserhelper:androidbrowserhelper:2.5.0] /home/runner/.gradle/caches/8.11.1/transforms/93c1c3f025f967fed7b79951647965e0/transformed/androidbrowserhelper-2.5.0/AndroidManifest.xml:22:5-24:41
+MERGED from [androidx.browser:browser:1.4.0] /home/runner/.gradle/caches/8.11.1/transforms/f2c3db6fb3f3d175be693526b4bc0513/transformed/browser-1.4.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.browser:browser:1.4.0] /home/runner/.gradle/caches/8.11.1/transforms/f2c3db6fb3f3d175be693526b4bc0513/transformed/browser-1.4.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/b208fc1fa734e0528687ea61bd7ccbb7/transformed/core-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/b208fc1fa734e0528687ea61bd7ccbb7/transformed/core-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/bce69b476ae81bfe7a2cc3a94c9ad064/transformed/versionedparcelable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/bce69b476ae81bfe7a2cc3a94c9ad064/transformed/versionedparcelable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/runner/.gradle/caches/8.11.1/transforms/2f00b0316b3ea715f1122055364c04a2/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/runner/.gradle/caches/8.11.1/transforms/2f00b0316b3ea715f1122055364c04a2/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.0.0] /home/runner/.gradle/caches/8.11.1/transforms/3c434beacdbd2260e4cb33f61aae08b8/transformed/lifecycle-runtime-2.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.0.0] /home/runner/.gradle/caches/8.11.1/transforms/3c434beacdbd2260e4cb33f61aae08b8/transformed/lifecycle-runtime-2.0.0/AndroidManifest.xml:20:5-44
+	android:targetSdkVersion
+		INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml
+queries
+ADDED from [com.google.androidbrowserhelper:androidbrowserhelper:2.5.0] /home/runner/.gradle/caches/8.11.1/transforms/93c1c3f025f967fed7b79951647965e0/transformed/androidbrowserhelper-2.5.0/AndroidManifest.xml:26:5-34:15
+intent#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+data:scheme:https
+ADDED from [com.google.androidbrowserhelper:androidbrowserhelper:2.5.0] /home/runner/.gradle/caches/8.11.1/transforms/93c1c3f025f967fed7b79951647965e0/transformed/androidbrowserhelper-2.5.0/AndroidManifest.xml:27:9-33:18

@@ -1,0 +1,36 @@
+{
+    "logs": [
+        {
+            "outputFile": "io.github.bunnychat.app-mergeReleaseResources-5:/values-sl/values-sl.xml",
+            "map": [
+                {
+                    "source": "/home/runner/.gradle/caches/8.11.1/transforms/f2c3db6fb3f3d175be693526b4bc0513/transformed/browser-1.4.0/res/values-sl/values-sl.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,161,265,377",
+                        "endColumns": "105,103,111,101",
+                        "endOffsets": "156,260,372,474"
+                    }
+                },
+                {
+                    "source": "/home/runner/.gradle/caches/8.11.1/transforms/b208fc1fa734e0528687ea61bd7ccbb7/transformed/core-1.1.0/res/values-sl/values-sl.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    },
+                    "to": {
+                        "startLines": "6",
+                        "startColumns": "4",
+                        "startOffsets": "479",
+                        "endColumns": "100",
+                        "endOffsets": "575"
+                    }
+                }
+            ]
+        }
+    ]
+}

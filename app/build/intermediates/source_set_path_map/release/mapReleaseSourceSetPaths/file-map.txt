@@ -1,0 +1,10 @@
+io.github.bunnychat.app-androidbrowserhelper-2.5.0-0 /home/runner/.gradle/caches/8.11.1/transforms/93c1c3f025f967fed7b79951647965e0/transformed/androidbrowserhelper-2.5.0/res
+io.github.bunnychat.app-core-1.1.0-1 /home/runner/.gradle/caches/8.11.1/transforms/b208fc1fa734e0528687ea61bd7ccbb7/transformed/core-1.1.0/res
+io.github.bunnychat.app-browser-1.4.0-2 /home/runner/.gradle/caches/8.11.1/transforms/f2c3db6fb3f3d175be693526b4bc0513/transformed/browser-1.4.0/res
+io.github.bunnychat.app-pngs-3 /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/build/generated/res/pngs/release
+io.github.bunnychat.app-resValues-4 /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/build/generated/res/resValues/release
+io.github.bunnychat.app-packageReleaseResources-5 /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+io.github.bunnychat.app-packageReleaseResources-6 /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+io.github.bunnychat.app-release-7 /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/build/intermediates/merged_res/release/mergeReleaseResources
+io.github.bunnychat.app-main-8 /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/res
+io.github.bunnychat.app-release-9 /home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/release/res

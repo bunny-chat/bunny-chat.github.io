@@ -1,0 +1,19 @@
+    versionName=113.0.5672.136
+    versionName=113.0.5672.136
+achou Allow 2
+achou Testar a janelinha 1
+    topResumedActivity=ActivityRecord{cfef99c u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity t10}
+0000000000000000: 00000002 00000000 00010000 0001 01 66598 @chrome_devtools_remote
+['https://bunny-chat.github.io/', 'https://bunny-chat.github.io/sw.js']
+{'result': {'type': 'string', 'value': '["android-app://io.github.bunnychat.app/",true,"granted","Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Mobile Safari/537.36"]'}}
+permissao: {'result': {'type': 'string', 'value': 'granted'}}
+{'result': {'type': 'string', 'value': 'ok'}}
+    topResumedActivity=ActivityRecord{cfef99c u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity t10}
+12-22 23:26:37.379   334   371 I netd    : bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-22 23:26:40.350   516   536 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-22 23:26:43.262  5575  5620 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-22 23:26:43.280  5575  5575 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-22 23:26:43.290  5575  5620 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-22 23:26:47.253   516  1990 I ActivityTaskManager: START u0 {act=notifications.NotificationIntentInterceptor.INTENT_ACTION flg=0x40000 cmp=com.android.chrome/org.chromium.chrome.browser.notifications.NotificationIntentInterceptor$TrampolineActivity (has extras)} with LAUNCH_MULTIPLE from uid 1015
+{'result': {'type': 'string', 'value': 'ok'}}
+{'result': {'type': 'string', 'value': 'ok'}}

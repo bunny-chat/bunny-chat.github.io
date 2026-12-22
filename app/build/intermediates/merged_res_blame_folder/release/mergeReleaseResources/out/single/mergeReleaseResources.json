@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "io.github.bunnychat.app-release-7:/xml_atalhos.xml.flat",
+        "source": "io.github.bunnychat.app-main-8:/xml/atalhos.xml"
+    },
+    {
+        "merged": "io.github.bunnychat.app-release-7:/raw_aviso.wav.flat",
+        "source": "io.github.bunnychat.app-main-8:/raw/aviso.wav"
+    },
+    {
+        "merged": "io.github.bunnychat.app-release-7:/drawable-nodpi_icone_fundo.png.flat",
+        "source": "io.github.bunnychat.app-main-8:/drawable-nodpi/icone_fundo.png"
+    },
+    {
+        "merged": "io.github.bunnychat.app-release-7:/drawable-nodpi_abertura.png.flat",
+        "source": "io.github.bunnychat.app-main-8:/drawable-nodpi/abertura.png"
+    },
+    {
+        "merged": "io.github.bunnychat.app-release-7:/xml_arquivos.xml.flat",
+        "source": "io.github.bunnychat.app-main-8:/xml/arquivos.xml"
+    },
+    {
+        "merged": "io.github.bunnychat.app-release-7:/mipmap-anydpi-v26_icone.xml.flat",
+        "source": "io.github.bunnychat.app-main-8:/mipmap-anydpi-v26/icone.xml"
+    },
+    {
+        "merged": "io.github.bunnychat.app-release-7:/drawable-nodpi_selo.png.flat",
+        "source": "io.github.bunnychat.app-main-8:/drawable-nodpi/selo.png"
+    }
+]

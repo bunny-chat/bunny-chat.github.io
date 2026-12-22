@@ -1,0 +1,15 @@
+R_DEF: Internal format may change without notice
+local
+color fundo
+drawable abertura
+drawable icone_fundo
+drawable selo
+mipmap icone
+raw aviso
+string asset_statements
+string janelinha
+string janelinha_curto
+string nome
+style Bunny
+xml arquivos
+xml atalhos

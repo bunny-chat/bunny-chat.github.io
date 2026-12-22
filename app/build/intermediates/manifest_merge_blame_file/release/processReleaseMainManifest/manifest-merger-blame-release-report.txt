@@ -1,0 +1,239 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="io.github.bunnychat.app"
+4    android:versionCode="2"
+5    android:versionName="1.1" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+11-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:3:5-77
+11-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:3:22-74
+12    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+12-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:4:5-78
+12-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:4:22-75
+13    <uses-permission android:name="android.permission.VIBRATE" />
+13-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:5:5-66
+13-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:5:22-63
+14
+15    <queries>
+15-->[com.google.androidbrowserhelper:androidbrowserhelper:2.5.0] /home/runner/.gradle/caches/8.11.1/transforms/93c1c3f025f967fed7b79951647965e0/transformed/androidbrowserhelper-2.5.0/AndroidManifest.xml:26:5-34:15
+16        <intent>
+16-->[com.google.androidbrowserhelper:androidbrowserhelper:2.5.0] /home/runner/.gradle/caches/8.11.1/transforms/93c1c3f025f967fed7b79951647965e0/transformed/androidbrowserhelper-2.5.0/AndroidManifest.xml:27:9-33:18
+17            <action android:name="android.intent.action.VIEW" />
+17-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:23:17-69
+17-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:23:25-66
+18
+19            <category android:name="android.intent.category.BROWSABLE" />
+19-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:25:17-78
+19-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:25:27-75
+20
+21            <data android:scheme="https" />
+21-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:17-84
+21-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:23-45
+22        </intent>
+23    </queries>
+24
+25    <application
+25-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:5-48:19
+26        android:allowBackup="false"
+26-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:18-45
+27        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+27-->[androidx.core:core:1.1.0] /home/runner/.gradle/caches/8.11.1/transforms/b208fc1fa734e0528687ea61bd7ccbb7/transformed/core-1.1.0/AndroidManifest.xml:24:18-86
+28        android:extractNativeLibs="false"
+29        android:icon="@mipmap/icone"
+29-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:75-103
+30        android:label="@string/nome"
+30-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:46-74
+31        android:supportsRtl="true"
+31-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:133-159
+32        android:theme="@style/Bunny" >
+32-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:6:104-132
+33        <meta-data
+33-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:7:9-98
+34            android:name="asset_statements"
+34-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:7:20-51
+35            android:resource="@string/asset_statements" />
+35-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:7:52-95
+36
+37        <activity
+37-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:8:9-28:20
+38            android:name="io.github.bunnychat.app.MainActivity"
+38-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:8:19-47
+39            android:exported="true"
+39-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:8:48-71
+40            android:theme="@style/Bunny" >
+40-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:8:72-100
+41            <meta-data
+41-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:9:13-134
+42                android:name="android.support.customtabs.trusted.DEFAULT_URL"
+42-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:9:24-85
+43                android:value="https://bunny-chat.github.io/" />
+43-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:9:86-131
+44            <meta-data
+44-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:10:13-125
+45                android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR"
+45-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:10:24-90
+46                android:resource="@color/fundo" />
+46-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:10:91-122
+47            <meta-data
+47-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:11:13-129
+48                android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR"
+48-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:11:24-94
+49                android:resource="@color/fundo" />
+49-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:11:95-126
+50            <meta-data
+50-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:12:13-136
+51                android:name="android.support.customtabs.trusted.SPLASH_IMAGE_DRAWABLE"
+51-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:12:24-95
+52                android:resource="@drawable/abertura" />
+52-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:12:96-133
+53            <meta-data
+53-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:13:13-139
+54                android:name="android.support.customtabs.trusted.SPLASH_SCREEN_BACKGROUND_COLOR"
+54-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:13:24-104
+55                android:resource="@color/fundo" />
+55-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:13:105-136
+56            <meta-data
+56-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:14:13-128
+57                android:name="android.support.customtabs.trusted.SPLASH_SCREEN_FADE_OUT_DURATION"
+57-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:14:24-105
+58                android:value="250" />
+58-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:14:106-125
+59            <meta-data
+59-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:15:13-149
+60                android:name="android.support.customtabs.trusted.FILE_PROVIDER_AUTHORITY"
+60-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:15:24-97
+61                android:value="io.github.bunnychat.app.arquivos" />
+61-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:15:98-146
+62            <meta-data
+62-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:16:13-121
+63                android:name="android.support.customtabs.trusted.FALLBACK_STRATEGY"
+63-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:16:24-91
+64                android:value="customtabs" />
+64-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:16:92-118
+65            <meta-data
+65-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:17:13-95
+66                android:name="android.app.shortcuts"
+66-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:17:24-60
+67                android:resource="@xml/atalhos" />
+67-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:17:61-92
+68
+69            <intent-filter>
+69-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:18:13-21:29
+70                <action android:name="android.intent.action.MAIN" />
+70-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:19:17-69
+70-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:19:25-66
+71
+72                <category android:name="android.intent.category.LAUNCHER" />
+72-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:20:17-77
+72-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:20:27-74
+73            </intent-filter>
+74            <intent-filter android:autoVerify="true" >
+74-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:22:13-27:29
+74-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:22:28-53
+75                <action android:name="android.intent.action.VIEW" />
+75-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:23:17-69
+75-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:23:25-66
+76
+77                <category android:name="android.intent.category.DEFAULT" />
+77-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:24:17-76
+77-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:24:27-73
+78                <category android:name="android.intent.category.BROWSABLE" />
+78-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:25:17-78
+78-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:25:27-75
+79
+80                <data
+80-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:17-84
+81                    android:host="bunny-chat.github.io"
+81-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:46-81
+82                    android:scheme="https" />
+82-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:23-45
+83            </intent-filter>
+84        </activity>
+85        <activity
+85-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:9-36:20
+86            android:name="io.github.bunnychat.app.AjustesActivity"
+86-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:19-50
+87            android:exported="true"
+87-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:51-74
+88            android:label="@string/janelinha"
+88-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:75-108
+89            android:launchMode="singleTask"
+89-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:109-140
+90            android:taskAffinity="" >
+90-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:29:141-164
+91            <intent-filter>
+91-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:30:13-35:29
+92                <action android:name="android.intent.action.VIEW" />
+92-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:23:17-69
+92-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:23:25-66
+93
+94                <category android:name="android.intent.category.DEFAULT" />
+94-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:24:17-76
+94-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:24:27-73
+95                <category android:name="android.intent.category.BROWSABLE" />
+95-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:25:17-78
+95-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:25:27-75
+96
+97                <data
+97-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:17-84
+98                    android:host="janelinha"
+98-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:46-81
+99                    android:scheme="bunnychat" />
+99-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:26:23-45
+100            </intent-filter>
+101        </activity>
+102        <activity android:name="com.google.androidbrowserhelper.trusted.NotificationPermissionRequestActivity" />
+102-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:37:9-114
+102-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:37:19-111
+103
+104        <service
+104-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:38:9-44:19
+105            android:name="io.github.bunnychat.app.AvisosService"
+105-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:38:18-47
+106            android:enabled="true"
+106-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:38:48-70
+107            android:exported="true" >
+107-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:38:71-94
+108            <meta-data
+108-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:39:13-121
+109                android:name="android.support.customtabs.trusted.SMALL_ICON"
+109-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:39:24-84
+110                android:resource="@drawable/selo" />
+110-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:39:85-118
+111
+112            <intent-filter>
+112-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:40:13-43:29
+113                <action android:name="android.support.customtabs.trusted.TRUSTED_WEB_ACTIVITY_SERVICE" />
+113-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:41:17-106
+113-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:41:25-103
+114
+115                <category android:name="android.intent.category.DEFAULT" />
+115-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:24:17-76
+115-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:24:27-73
+116            </intent-filter>
+117        </service>
+118
+119        <provider
+119-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:9-47:20
+120            android:name="androidx.core.content.FileProvider"
+120-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:19-68
+121            android:authorities="io.github.bunnychat.app.arquivos"
+121-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:69-123
+122            android:exported="false"
+122-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:159-183
+123            android:grantUriPermissions="true" >
+123-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:45:124-158
+124            <meta-data
+124-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:46:13-110
+125                android:name="android.support.FILE_PROVIDER_PATHS"
+125-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:46:24-74
+126                android:resource="@xml/arquivos" />
+126-->/home/runner/work/bunny-chat.github.io/bunny-chat.github.io/app/src/main/AndroidManifest.xml:46:75-107
+127        </provider>
+128    </application>
+129
+130</manifest>
