@@ -130,16 +130,16 @@ const RK={on:0,aw:1,bz:2,off:3},norm=t=>bare(t).normalize('NFKD').replace(/\p{M}
 const porSt=(a,b)=>(unread(b)>0)-(unread(a)>0)||RK[stat(a)]-RK[stat(b)]||byNick(a,b);
 const sec=(k,t,cor,l,n=l.length)=>{if(!l.length)return '';const f=org.fech.includes(k),nov=f?l.reduce((q,c)=>q+unread(c),0):0;return `<button type="button" class="sec" data-sec="${esc(k)}" aria-expanded="${!f}" style="--g:${cor}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(t)}</span><small>${n}</small>${nov?`<i>${nov}</i>`:''}</button>${f?'':l.map(row).join('')}`};
 function drawList(){
-  const ids=[...people.keys()].filter(friend),q=asks(),gs=[...grs.keys()].sort((a,b)=>(unread(b)>0)-(unread(a)>0)||byNick(a,b));let h='';
-  if(busca){const b=norm(busca),l=[...(db?[ALL]:[]),...gs,...ids,BOT].filter(c=>norm(who(c).nick+' '+(isG(c)?'':who(c).msg||'')+' '+(org.cats.find(k=>k.id===org.cat[c])?.n||'')).includes(b)).sort(porSt);h=l.map(row).join('')||'<p class="tip">Ninguém com esse nome na sua lista.</p>'}
+  const am=[...people.keys()].filter(friend),ids=[...am,BOT],q=asks(),gs=[...grs.keys()].sort((a,b)=>(unread(b)>0)-(unread(a)>0)||byNick(a,b));let h='';
+  if(busca){const b=norm(busca),l=[...(db?[ALL]:[]),...gs,...ids].filter(c=>norm(who(c).nick+' '+(isG(c)?'':who(c).msg||'')+' '+(org.cats.find(k=>k.id===org.cat[c])?.n||'')).includes(b)).sort(porSt);h=l.map(row).join('')||'<p class="tip">Ninguém com esse nome na sua lista.</p>'}
   else{
     h=(q.length?`<h2>Querem ser seus amigos (${q.length})</h2>`+q.map(i=>mini(i,[['sim','Aceitar',1],['nao','Recusar']])).join(''):'');
     const fav=[...gs,...ids].filter(eFav).sort(porSt),re=ids.filter(i=>!eFav(i)).sort(porSt);
     h+=sec('fav','Favoritos','#ffc21a',fav)+sec('gru','Conversas em grupo','var(--hot)',[...(db?[ALL]:[]),...gs.filter(g=>!eFav(g))]);
-    if(org.modo==='categoria'){org.cats.forEach(k=>{const l=re.filter(i=>org.cat[i]===k.id);h+=sec('c:'+k.id,k.n,GCOR[k.cor],l,`${l.filter(i=>live.has(i)).length}/${l.length}`)});
-      const l=re.filter(i=>!org.cats.some(k=>k.id===org.cat[i]));h+=sec('sem',org.cats.length?'Sem categoria':'Amigos','var(--off)',[...l,BOT],`${l.filter(i=>live.has(i)).length+1}/${l.length+1}`)}
-    else{const f=k=>re.filter(i=>stat(i)===k);h+=sec('on','Online','var(--on)',[...f('on'),BOT])+sec('aw','Ausentes','var(--aw)',f('aw'))+sec('bz','Ocupados','var(--bz)',f('bz'))+sec('off','Offline','var(--off)',f('off'))}
-    if(db&&!ids.length&&!q.length)h+='<p class="tip">Sua lista ainda está vazia. Toque em Amigo para começar.</p>'}
+    if(org.modo==='categoria'){org.cats.forEach(k=>{const l=re.filter(i=>org.cat[i]===k.id);h+=sec('c:'+k.id,k.n,GCOR[k.cor],l,`${l.filter(i=>stat(i)!=='off').length}/${l.length}`)});
+      const l=re.filter(i=>!org.cats.some(k=>k.id===org.cat[i]));h+=sec('sem',org.cats.length?'Sem categoria':'Amigos','var(--off)',l,`${l.filter(i=>stat(i)!=='off').length}/${l.length}`)}
+    else{const f=k=>re.filter(i=>stat(i)===k);h+=sec('on','Online','var(--on)',f('on'))+sec('aw','Ausentes','var(--aw)',f('aw'))+sec('bz','Ocupados','var(--bz)',f('bz'))+sec('off','Offline','var(--off)',f('off'))}
+    if(db&&!am.length&&!q.length)h+='<p class="tip">Sua lista ainda está vazia. Toque em Amigo para começar.</p>'}
   $('ordW').hidden=!db;if($('list')._h!==h){$('list').innerHTML=h;$('list')._h=h}
 }
 function drawTabs(){const ok=c=>special(c)||friend(c);const l=tabs.filter(ok);
@@ -150,10 +150,10 @@ function drawAdd(){if(!$('add').open)return;const o=[...people.keys()].filter(i=
     +(sent.length?'<h2>Pedidos enviados</h2>'+sent.map(i=>mini(i,[['nao','Cancelar']])).join(''):'')
     +(rest.length?'<h2>Gente da turma</h2>'+rest.map(i=>mini(i,[['mais','Adicionar',1],['bloq','Bloquear']])).join(''):'')
     +(b.length?'<h2>Bloqueados</h2>'+b.map(i=>mini(i,[['desb','Desbloquear']])).join(''):'')}
-function rotulos(c){const g=isG(c),t=c===ALL;$('oBlo').hidden=$('oRem').hidden=$('oCat').hidden=t||g;$('oFav').hidden=t;$('oGru').hidden=$('oSai').hidden=!g;$('oSen').hidden=g||special(c)||!cuida;
+function rotulos(c){const g=isG(c),t=c===ALL;$('oBlo').hidden=$('oCat').hidden=t||g;$('oRem').hidden=t||g||c===BOT;$('oFav').hidden=t;$('oGru').hidden=$('oSai').hidden=!g;$('oSen').hidden=g||special(c)||!cuida;
   $('oFav').textContent=eFav(c)?'Tirar dos favoritos':'Favoritar';$('oSil').textContent=mut.has(c)?'Reativar avisos':'Silenciar';$('oBlo').textContent=blk.has(c)?'Desbloquear':'Bloquear'}
 function drawHead(){if(!open)return;const p=who(open),s=stat(open);$('ttl').innerHTML=rich(p.nick);$('wNick').innerHTML=N(p);$('wPic').innerHTML=pic(p);$('wPic').className='pic '+s;
-  $('opt').hidden=open===BOT||!db;const g=isG(open);rotulos(open);
+  $('opt').hidden=!db;const g=isG(open);rotulos(open);
   $('wMsg').innerHTML=(blk.has(open)?'Bloqueado · ':mut.has(open)?'Silenciado · ':'')+(open===ALL?'':(g?`${gente(open).length} pessoas, ${gOn(open)} online`:LBL[s])+(p.msg?' · ':''))+M(p)+(p.song?`<br>Ouvindo: ${esc(p.song)}`:'')}
 const FX={coracoes:'Chuva de corações',confete:'Confete',ovni:'Disco voador',beijos:'Beijos',coelhos:'Coelhinhas',borboletas:'Borboletas',flores:'Chuva de flores',estrelas:'Estrelas cadentes',fogos:'Fogos de artifício',bolhas:'Bolhas',neve:'Neve',notas:'Notas musicais',globo:'Globo de luz',risada:'Risada',partido:'Coração partido',fantasma:'Fantasminha',foguete:'Foguete',emojis:'Chuva de emojis'};
 const hm=t=>new Date(t).toLocaleString('pt-BR',new Date(t).toDateString()===new Date().toDateString()?{hour:'2-digit',minute:'2-digit'}:{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -202,7 +202,7 @@ function toast(c,html){const b=document.createElement('div'),f=()=>{clearTimeout
   b.innerHTML=`<div class="ph"><img src="icone-192.png" alt=""><span>/bunny</span><button type="button" class="px" aria-label="Fechar aviso">${S(12,'<path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')}</button></div><button type="button" class="pb"><span class="pic ${stat(c)}">${pic(who(c))}</span><span>${html}</span></button>${c===BOT||!friend(c)&&c!==ALL&&!isG(c)?'':'<button type="button" class="po">Opções</button>'}`;
   b.querySelector('.px').onclick=f;b.querySelector('.pb').onclick=abre;const o=b.querySelector('.po');if(o)o.onclick=()=>{if(abre()&&$('opts').hidden)setTimeout(()=>pop('opts'),60)};
   $('toasts').append(b);const l=[...$('toasts').children].filter(x=>!x.classList.contains('bye'));if(l.length>(innerWidth>719?5:2))l[0].remove();let t=setTimeout(f,innerWidth>719?7000:4500);b.onpointerenter=()=>clearTimeout(t);b.onpointerleave=()=>{clearTimeout(t);t=setTimeout(f,3000)}}
-function arrive(c,m){if(mine(m)||!vis(c,m)||(c!==BOT&&quiet(c)))return;const n=N(who(m.a));
+function arrive(c,m){if(mine(m)||!vis(c,m)||quiet(c))return;const n=N(who(m.a));
   if(m.k==='n'){if(!seen(c)&&c!==open)go(c);shake()}
   else if(m.k==='w'){if(open===c)scene(m.x);else{snd.msg();toast(c,`${n} mandou uma cena`)}}
   else{snd.msg();if(!seen(c))toast(c,(isG(c)?`<small>${esc(who(c).nick)}</small><br>`:'')+(gid(m.x)?`${n} mandou um GIF`:fid(m.x)?`${n} mandou uma figurinha`:`<b>${n} diz:</b><br>${rich(m.x.slice(0,80))}`))}}
@@ -214,7 +214,7 @@ async function push(c,m){delete m.bad;
   if(error?.code==='42501'){m.bad=true;say(isG(c)?'Você não faz mais parte desse grupo.':'Vocês precisam ser amigos para conversar. Mande um pedido de amizade.')}else if(error&&error.code!=='23505'){m.bad=true;say('Sem conexão com a turma. Sua mensagem ficou guardada para tentar de novo.')}else say('');drawLog()}
 function emit(k,x=''){if(!open)return;if(open!==BOT&&!db)return say('Ainda sem conexão com a turma. Tente em instantes.');
   put(open,{i:uid(),t:Date.now(),k,x,a:open===BOT?'eu':me});typing(false);drawLog(true);paint()}
-function botReply(m){const r=m.k==='n'?['n','']:m.k==='w'?['w',Object.keys(FX)[Math.random()*Object.keys(FX).length|0]]:['t',/oi|olá|ola/i.test(m.x)?'Oi! Tenta me chamar a atenção :P':`Recebi "${m.x.slice(0,120)}" ;) Agora me manda uma cena!`];if(gid(m.x))r[1]='Adorei esse GIF :D';if(fid(m.x))r[1]='Que figurinha linda! <3';
+function botReply(m){if(blk.has(BOT))return;const r=m.k==='n'?['n','']:m.k==='w'?['w',Object.keys(FX)[Math.random()*Object.keys(FX).length|0]]:['t',/oi|olá|ola/i.test(m.x)?'Oi! Tenta me chamar a atenção :P':`Recebi "${m.x.slice(0,120)}" ;) Agora me manda uma cena!`];if(gid(m.x))r[1]='Adorei esse GIF :D';if(fid(m.x))r[1]='Que figurinha linda! <3';
   botTy=true;paint();setTimeout(()=>{botTy=false;const g={i:'b'+Date.now(),t:Date.now(),k:r[0],x:r[1],a:BOT};get(BOT).set(g.i,g);arrive(BOT,g);drawLog();paint()},1300)}
 let tt,isTy=false;function typing(on){clearTimeout(tt);const w=!!on&&st!=='off'&&!!open&&open!==BOT;if(w!==isTy){isTy=w;if(open===ALL)room?.send({type:'broadcast',event:'ty',payload:{id:me,on:w}});else dm?.send({type:'broadcast',event:'ty',payload:{id:me,on:w}})}if(w)tt=setTimeout(()=>typing(false),3500)}
 let dT;const dita=(c,x)=>{if(typeof x?.id!=='string')return;clearTimeout(grpTy.get(x.id)?.t);if(x.on===true)grpTy.set(x.id,{c,t:setTimeout(()=>{grpTy.delete(x.id);drawTy()},5000)});else grpTy.delete(x.id);drawTy()};
@@ -237,7 +237,7 @@ let grT;const reGr=()=>{clearTimeout(grT);grT=setTimeout(async()=>{const tinha=n
 let orgT;const saveOrg=()=>{store.set('org',org);paint();if(!db)return;clearTimeout(orgT);orgT=setTimeout(async()=>{const {error}=await sb.from('organizacao').upsert({quem:me,dados:org});if(error)say('A organização da lista não foi salva. Tente de novo.')},500)};
 const okOrg=d=>({fav:Array.isArray(d?.fav)?d.fav.filter(x=>typeof x==='string').slice(0,300):[],cats:Array.isArray(d?.cats)?d.cats.filter(k=>k&&typeof k.id==='string'&&typeof k.n==='string').map(k=>({id:k.id,n:k.n.slice(0,24),cor:(k.cor|0)%12})).slice(0,20):[],cat:d?.cat&&typeof d.cat==='object'?Object.fromEntries(Object.entries(d.cat).filter(([,v])=>typeof v==='string')):{},modo:d?.modo==='categoria'?'categoria':'status',fech:Array.isArray(d?.fech)?d.fech.filter(x=>typeof x==='string').slice(0,40):[]});
 async function syncSoc(){const R=await Promise.all(['amizades','bloqueios','silenciados','presenca','grupos','grupo_membros','organizacao'].map(t=>sb.from(t).select('*').limit(1000)));if(R.some(x=>x.error))return false;
-  amz.clear();R[0].data.forEach(setAmz);blk.clear();R[1].data.forEach(d=>blk.add(d.alvo));mut.clear();R[2].data.forEach(d=>mut.add(d.alvo));live.clear();R[3].data.forEach(d=>setPres(d.id,d.status));grs.clear();R[4].data.forEach(g=>grs.set('g:'+g.id,{nome:String(g.nome),cor:g.cor|0,dona:g.dona,m:new Set()}));R[5].data.forEach(x=>{if(x.ativo)grs.get('g:'+x.grupo)?.m.add(x.pessoa)});if(R[6].data[0]&&!orgT){org=okOrg(R[6].data[0].dados);$('ord').value=org.modo}return true}
+  amz.clear();R[0].data.forEach(setAmz);blk.clear();R[1].data.forEach(d=>blk.add(d.alvo));mut.clear();R[2].data.forEach(d=>mut.add(d.alvo));{const q=store.get('robo',{});if(q.b)blk.add(BOT);if(q.m)mut.add(BOT)}live.clear();R[3].data.forEach(d=>setPres(d.id,d.status));grs.clear();R[4].data.forEach(g=>grs.set('g:'+g.id,{nome:String(g.nome),cor:g.cor|0,dona:g.dona,m:new Set()}));R[5].data.forEach(x=>{if(x.ativo)grs.get('g:'+x.grupo)?.m.add(x.pessoa)});if(R[6].data[0]&&!orgT){org=okOrg(R[6].data[0].dados);$('ord').value=org.modo}return true}
 const place=d=>d.grupo?'g:'+d.grupo:d.para===null?ALL:d.de===me?d.para:d.de;
 const toM=d=>({i:d.id,t:Date.parse(d.criado_em)||Date.now(),k:String(d.tipo),x:String(d.texto),a:d.de});
 async function sync(){
@@ -267,7 +267,7 @@ let trying;async function connect(){
    .on('postgres_changes',{event:'*',schema:'public',table:'grupo_membros'},()=>reGr())
    .subscribe(async s=>{ready=s==='SUBSCRIBED';if(ready){say('');setSt();if(!first&&await sync()){drawLog();paint()}first=false}else if(s!=='CLOSED')say('Reconectando…')});
   setInterval(()=>{beat();syncPres()},60000);
-  joinDm();goPush();pushCheck();conta()}
+  joinDm();goPush();pushCheck();conta();fimAbre(1700)}
 /* ---------- avisos com o app fechado ---------- */
 const canPush='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),inst=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
@@ -298,8 +298,11 @@ const goPush=()=>{if(goTo&&db&&(goTo===ALL||grs.has(goTo)||friend(goTo)))go(goTo
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.abrir==='string'){goTo=e.data.abrir;goPush()}});
 if(location.hash)history.replaceState(null,'',location.pathname);
 
+/* abertura: a coelhinha no fundo cromado enquanto a lista carrega */
+const t0=performance.now();let abriu=false;function fimAbre(min){if(abriu)return;abriu=true;setTimeout(()=>{const a=$('abre');a.classList.add('vai');setTimeout(()=>a.remove(),still?0:480)},Math.max(0,min-(performance.now()-t0)))}
+$('abre').onclick=()=>fimAbre(0);setTimeout(()=>fimAbre(0),5000);
 function start(){if(started)return;started=true;$('login').hidden=true;$('app').hidden=false;drawMe();if(innerWidth>719)go(tabs.at(-1)&&special(tabs.at(-1))?tabs.at(-1):BOT);drawList();connect()}
-async function enter(){const {data}=await sb.auth.getSession();if(!data.session)return false;me=data.session.user.id;start();return true}
+async function enter(){const {data}=await sb.auth.getSession();if(!data.session){fimAbre(1100);return false}me=data.session.user.id;start();return true}
 
 /* ---------- controls ---------- */
 let novo=false,rec=false;const mode=(n,q=false)=>{novo=n;rec=q;$('recF').hidden=!q;$('recC').required=q;$('fg').hidden=n||q;$('pwL').textContent=q?'Nova senha':'Senha';$('new').hidden=!n;$('stw').hidden=n||q;$('inv').required=$('nick0').required=n;$('pw').autocomplete=n||q?'new-password':'current-password';$('goB').textContent=n?'Criar minha conta':q?'Trocar senha e entrar':'Entrar';$('sw').textContent=n?'Já tenho conta':q?'Voltar':'Tenho um convite';$('err').textContent=''};
@@ -347,7 +350,7 @@ $('gdF').onsubmit=async e=>{e.preventDefault();const c=$('gd').dataset.g,n=$('gd
   await syncSoc();$('gd').close();if(!c)go('g:'+R.data);drawLog();paint()};
 $('oSai').onclick=()=>{pop();const c=cur();confirmar(`Sair do grupo ${who(c).nick}? Você deixa de receber as mensagens dele.`,'Sair',async()=>{const {error}=await sb.rpc('sair_do_grupo',{p_grupo:c.slice(2)});if(error)return say('Não consegui sair agora. Tente de novo.');shut(c);await syncSoc();paint()})};
 /* apertar e segurar (ou botao direito) em um contato */
-let segT,segurou=false,segXY=null;function menuC(c){if(!db||c===BOT)return;segurou=true;navigator.vibrate?.(25);rotulos(c);$('mcP').innerHTML=`<span class="pic ${stat(c)}">${pic(who(c))}</span><span><b class="cut">${N(who(c))}</b><small>${isG(c)?`${gente(c).length} pessoas`:c===ALL?'Conversa com a turma toda':LBL[stat(c)]}</small></span>`;
+let segT,segurou=false,segXY=null;function menuC(c){if(!db)return;segurou=true;navigator.vibrate?.(25);rotulos(c);$('mcP').innerHTML=`<span class="pic ${stat(c)}">${pic(who(c))}</span><span><b class="cut">${N(who(c))}</b><small>${isG(c)?`${gente(c).length} pessoas`:c===ALL?'Conversa com a turma toda':LBL[stat(c)]}</small></span>`;
   $('mcL').innerHTML='<button type="button" class="go" data-mc="">Abrir conversa</button>'+[...$('opts').children].filter(b=>!b.hidden).map(b=>`<button type="button" data-mc="${b.id}">${esc(b.textContent)}</button>`).join('');$('mc').dataset.c=c;mcAt=Date.now();if(open)rotulos(open);$('mc').showModal()}
 $('list').addEventListener('pointerdown',e=>{segurou=false;const b=e.target.closest('[data-c]');clearTimeout(segT);if(!b||e.button)return;segXY=[e.clientX,e.clientY];const c=b.dataset.c;segT=setTimeout(()=>menuC(c),480)});
 $('list').addEventListener('pointermove',e=>{if(segXY&&Math.hypot(e.clientX-segXY[0],e.clientY-segXY[1])>12)clearTimeout(segT)});
@@ -362,7 +365,7 @@ $('addB').onclick=openAdd;$('addX').onclick=()=>$('add').close();
 const RES={pedido:'Pedido enviado! Quando a pessoa aceitar, ela entra na sua lista.',aceita:'Pronto, vocês já são amigos!',ja:'Essa pessoa já está na sua lista.',voce:'Esse e-mail é o seu. :)',bloqueada:'Você bloqueou essa pessoa. Desbloqueie antes de adicionar.',nao_achei:'Não achei ninguém com esse e-mail no /bunny. Mande o link e o código de convite para ela.'};
 async function ask(b){const {data,error}=await sb.rpc('pedir_amizade',b);$('addM').textContent=error?'Não consegui enviar agora. Tente de novo.':RES[data]||'';await syncSoc();paint();return data}
 $('addF').onsubmit=async e=>{e.preventDefault();if(!db)return;const r=await ask({p_email:$('addE').value.trim()});if(r==='pedido'||r==='aceita')$('addE').value=''};
-async function tune(tipo,c,on){const S0=tipo==='bloquear'?blk:mut;on?S0.add(c):S0.delete(c);drawLog();paint();const {error}=await sb.rpc('ajustar',{p_tipo:tipo,p_alvo:c,p_ligado:on});if(error){on?S0.delete(c):S0.add(c);say('Não consegui salvar agora. Tente de novo.');drawLog();paint()}else if(tipo==='bloquear'){await sync();if(open===c)joinDm();drawLog();paint()}}
+async function tune(tipo,c,on){const S0=tipo==='bloquear'?blk:mut;on?S0.add(c):S0.delete(c);drawLog();paint();if(c===BOT){store.set('robo',{b:blk.has(BOT),m:mut.has(BOT)});return}const {error}=await sb.rpc('ajustar',{p_tipo:tipo,p_alvo:c,p_ligado:on});if(error){on?S0.delete(c):S0.add(c);say('Não consegui salvar agora. Tente de novo.');drawLog();paint()}else if(tipo==='bloquear'){await sync();if(open===c)joinDm();drawLog();paint()}}
 async function answer(c,ok){const {error}=await sb.rpc('responder_amizade',{p_id:c,p_aceitar:ok});if(error)return say('Não consegui responder agora. Tente de novo.');await syncSoc();paint()}
 const act=async e=>{const b=e.target.closest('[data-act]');if(!b)return false;b.disabled=true;const c=b.dataset.id,a=b.dataset.act;
   if(a==='sim'||a==='nao')await answer(c,a==='sim');else if(a==='mais')await ask({p_id:c});else await tune('bloquear',c,a==='bloq');return true};
@@ -525,5 +528,5 @@ let idle;const wake=()=>{clearTimeout(idle);if(auto){auto=false;st='on';setSt();
 document.addEventListener('visibilitychange',paint);
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&db){beat();if(await sync()){drawLog();paint()}}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-enter();
+enter().catch(()=>fimAbre(0));
 }
