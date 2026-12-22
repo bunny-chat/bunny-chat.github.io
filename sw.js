@@ -1,5 +1,5 @@
 // Guarda só os arquivos do app, nunca as conversas. Sempre tenta a versão nova primeiro.
-const C='app-v21',F=['./','index.html','app.js','supabase.js','manifest.webmanifest','cromo-192.png','coelha-cromo.jpg'];
+const C='app-v22',F=['./','index.html','app.js','supabase.js','manifest.webmanifest','cromo-192.png','coelha-cromo.jpg'];
 addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))));skipWaiting()});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('app-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
@@ -14,5 +14,7 @@ addEventListener('push',e=>{let d={};try{d=e.data.json()}catch{}
     await registration.showNotification(String(d.titulo||'/bunny'),{body:String(d.corpo||'Você tem uma mensagem nova'),icon:'cromo-192.png',badge:'selo.png',tag,renotify:!vendo,silent:vendo,vibrate:vendo?undefined:d.tipo==='n'?[80,40,80,40,80,40,200]:[120,60,120],data:{conversa:String(d.conversa||'')}});
     if(vendo)(await registration.getNotifications({tag})).forEach(n=>n.close());
   })())});
-addEventListener('notificationclick',e=>{e.notification.close();const c=e.notification.data?.conversa||'';
+addEventListener('notificationclick',e=>{e.notification.close();const x=e.notification.data||{};
+  if(e.action==='offline')return e.waitUntil(fetch(x.u,{method:'POST',headers:{'Content-Type':'application/json',apikey:x.k},body:JSON.stringify({p_aparelho:x.apar})}).catch(()=>{}));
+  const c=e.notification.data?.conversa||'';
   e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{if(l[0]){l[0].postMessage({abrir:c});return l[0].focus()}return clients.openWindow('./'+(c?'#c-'+encodeURIComponent(c):''))}))});

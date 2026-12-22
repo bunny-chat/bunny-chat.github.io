@@ -233,7 +233,16 @@ const okP=d=>({nick:String(d.nick||'Sem nome').slice(0,60),msg:String(d.msg||'')
 let saved='';async function saveP(){store.set('som',{snd:P.snd});if(!db)return;const b={apelido:P.nick,frase:P.msg,apelido_estilo:P.nr||'',frase_estilo:P.sr||'',musica:P.song,avatar:P.av,cor:P.col,foto:P.img},j=JSON.stringify(b);if(j===saved)return;const {error}=await sb.from('perfis').update(b).eq('id',me);if(error)say('Seu perfil não foi salvo. Tente de novo em instantes.');else saved=j}
 const fromP=d=>okP({nick:d.apelido,msg:d.frase,nr:d.apelido_estilo,sr:d.frase_estilo,song:d.musica,av:d.avatar,col:d.cor,img:d.foto});
 let ready=false,tok='';sb.auth.onAuthStateChange((_,x)=>{tok=x?.access_token||''});
-const beat=()=>db&&navigator.onLine!==false?sb.rpc('bater',{p_sessao:sess,p_status:st}).then(()=>{},()=>{}):null,setSt=()=>{const b=beat();spLoop(400);return b};
+/* no celular, minimizar não derruba: o servidor guarda a conexão e uma notificação fixa mostra que está ligada */
+const MOB=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),apar=(()=>{let k=store.get('aparelho','');if(!/^[0-9a-f-]{36}$/.test(k)){k=crypto.randomUUID();store.set('aparelho',k)}return k})();
+const API='https://htkodjpxxhhyaoqimdod.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_MFbqrsmMrb466YV31k3PXQ_e9v4-jEf';let mini0=false,indo=false;
+const jaVai=(f,b)=>{if(tok)try{fetch(API+f,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:CHAVE,Authorization:'Bearer '+tok},body:JSON.stringify(b)}).catch(()=>{})}catch{}};
+const ligada=async on=>{try{const g=await navigator.serviceWorker?.getRegistration();if(!g||!('Notification' in window)||Notification.permission!=='granted')return;
+  if(on&&document.hidden)await g.showNotification('/bunny',{body:`Você continua ${LBL[st].toLowerCase()}. Toque para voltar.`,icon:'cromo-192.png',badge:'selo.png',tag:'ligada',silent:true,requireInteraction:true,actions:[{action:'offline',title:'Ficar offline'}],data:{conversa:'',apar,u:API+'desligar_aparelho',k:CHAVE}});
+  if(!on||!document.hidden)(await g.getNotifications({tag:'ligada'})).forEach(n=>n.close())}catch{}};
+function minimiza(){if(!MOB||!db||indo||st==='off'||!store.get('minz',true)||!store.get('push',false))return;mini0=true;clearTimeout(idle);jaVai('minimizar',{p_aparelho:apar,p_sessao:sess,p_status:st});if(!iOS)ligada(true)}
+async function voltou(){mini0=false;ligada(false);await beat();if(MOB&&!document.hidden)await sb.rpc('minimizar',{p_aparelho:apar,p_sessao:sess,p_status:null}).then(()=>{},()=>{})}
+const beat=()=>mini0&&document.hidden?null:db&&navigator.onLine!==false?sb.rpc('bater',{p_sessao:sess,p_status:st}).then(()=>{},()=>{}):null,setSt=()=>{const b=beat();spLoop(400);return b};
 const setPres=(id,s)=>{if(LBL[s]&&s!=='off')live.set(id,{st:s});else live.delete(id)};
 const setAmz=d=>{const o=d.a===me?d.b:d.a;amz.set(o,{estado:d.estado,de:d.de});return o};
 async function syncPres(){const {data,error}=await sb.from('presenca').select('*').limit(500);if(!error){live.clear();data.forEach(d=>setPres(d.id,d.status));paint()}}
@@ -272,7 +281,7 @@ let trying;async function connect(){
    .on('postgres_changes',{event:'*',schema:'public',table:'sala'},({eventType,new:d})=>{if(eventType==='DELETE'||!d.pessoa||d.pessoa===me)return;d.ativo?sala.add(d.pessoa):sala.delete(d.pessoa);if(d.ativo&&!people.has(d.pessoa))sync().then(paint);paint()})
    .on('postgres_changes',{event:'*',schema:'public',table:'grupos'},()=>reGr())
    .on('postgres_changes',{event:'*',schema:'public',table:'grupo_membros'},()=>reGr())
-   .subscribe(async s=>{ready=s==='SUBSCRIBED';if(ready){say('');setSt();if(!first&&await sync()){drawLog();paint()}first=false}else if(s!=='CLOSED')say('Reconectando…')});
+   .subscribe(async s=>{ready=s==='SUBSCRIBED';if(ready){say('');if(first&&!document.hidden)voltou();setSt();if(!first&&await sync()){drawLog();paint()}first=false}else if(s!=='CLOSED')say('Reconectando…')});
   setInterval(()=>{beat();syncPres()},60000);
   joinDm();goPush();pushCheck();conta();spIni();fimAbre(1700)}
 /* ---------- Spotify ---------- */
@@ -335,6 +344,7 @@ async function pushCheck(){const want=store.get('push',null);
   else if(iOS&&!inst){$('pushT').textContent='Para receber avisos no iPhone, toque em Compartilhar, depois em Adicionar à Tela de Início, e abra pelo ícone.';$('pushB').hidden=true;$('push').hidden=false}}
 $('pushB').onclick=async()=>{$('pushB').disabled=true;const m=await pushOn();$('pushB').disabled=false;$('push').hidden=!m;if(m)$('pushT').textContent=m;else toast(BOT,'<b>Avisos ligados!</b><br>Agora dá para fechar o app tranquila.')};
 $('pushN').onclick=()=>{store.set('pushAdiado',Date.now());$('push').hidden=true};
+$('mz').onchange=e=>store.set('minz',e.target.value==='1');
 $('ntf').onchange=async e=>{const on=e.target.value==='1';$('ntfM').textContent=on?'Ativando…':'';if(on){const m=await pushOn();$('ntfM').textContent=m||'Avisos ligados neste aparelho.';if(m)e.target.value='0';else $('push').hidden=true}else await pushOff()};
 let goTo=location.hash.startsWith('#c-')?decodeURIComponent(location.hash.slice(3)):'';
 const goPush=()=>{if(goTo&&db&&(goTo===ALL&&naSala()||goTo===BOT||grs.has(goTo)||friend(goTo)))go(goTo);if(db)goTo=''};
@@ -363,7 +373,7 @@ $('enter').onsubmit=async e=>{e.preventDefault();const b=$('goB'),email=$('mail'
     if(!msg){st=$('st0').value;$('pw').value='';if(await enter())snd.in()}
   }catch{msg='Sem conexão. Confira sua internet.'}
   b.disabled=false;$('err').textContent=msg};
-$('out').onclick=async()=>{await spTira();await pushOff();store.set('push',null);store.set('abas',[]);try{await caches.delete('figurinhas-v1')}catch{}if(db)await sb.rpc('bater',{p_sessao:sess,p_status:'off'}).then(()=>{},()=>{});await sb.auth.signOut({scope:'local'});location.reload()};
+$('out').onclick=async()=>{await spTira();await pushOff();store.set('push',null);store.set('abas',[]);try{await caches.delete('figurinhas-v1')}catch{}if(db){await sb.rpc('minimizar',{p_aparelho:apar,p_sessao:sess,p_status:null}).then(()=>{},()=>{});await sb.rpc('bater',{p_sessao:sess,p_status:'off'}).then(()=>{},()=>{})}await sb.auth.signOut({scope:'local'});location.reload()};
 addEventListener('pointerdown',()=>{try{ac??=new (window.AudioContext||webkitAudioContext)();ac.state==='suspended'&&ac.resume()}catch{}});
 $('ord').onchange=e=>{org.modo=e.target.value;saveOrg()};
 $('bus').oninput=e=>{busca=e.target.value.trim();drawList()};
@@ -428,7 +438,7 @@ $('oSil').onclick=()=>{pop();const c=cur();tune('silenciar',c,!mut.has(c))};
 $('oBlo').onclick=()=>{pop();const c=cur();if(blk.has(c))return tune('bloquear',c,false);confirmar(`Bloquear ${who(c).nick}? Você vai aparecer offline e não vai receber mensagens dessa pessoa. Ela não é avisada.`,'Bloquear',()=>tune('bloquear',c,true))};
 $('oRem').onclick=()=>{pop();const c=cur();confirmar(`Remover ${who(c).nick} da sua lista? Vocês deixam de ser amigos e não conversam mais em particular.`,'Remover',async()=>{await answer(c,false);shut(c)})};
 $('tabs').onclick=e=>{const x=e.target.closest('[data-x]'),t=e.target.closest('[data-tab]');if(x)shut(x.dataset.x);else if(t)go(t.dataset.tab)};
-addEventListener('pagehide',()=>{if(!db||!tok)return;try{fetch('https://htkodjpxxhhyaoqimdod.supabase.co/rest/v1/rpc/bater',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:'sb_publishable_MFbqrsmMrb466YV31k3PXQ_e9v4-jEf',Authorization:'Bearer '+tok},body:JSON.stringify({p_sessao:sess,p_status:st,p_saindo:true})}).catch(()=>{})}catch{}});
+addEventListener('pagehide',e=>{if(!db)return;indo=true;if(mini0&&!e.persisted){jaVai('minimizar',{p_aparelho:apar,p_sessao:sess,p_status:null});ligada(false)}else if(!mini0)jaVai('bater',{p_sessao:sess,p_status:st,p_saindo:true})});addEventListener('pageshow',()=>{indo=false});
 addEventListener('pageshow',e=>{if(e.persisted)beat()});
 $('back').onclick=()=>{typing(false);open=null;joinDm();$('app').classList.remove('open');paint()};
 $('st').onchange=e=>{st=e.target.value;auto=false;setSt();drawMe()};
@@ -528,7 +538,7 @@ $('gifQ').oninput=()=>{clearTimeout(gT);gT=setTimeout(()=>gifs($('gifQ').value.t
 $('gifL').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||!open)return;pop();emit('t','https://giphy.com/gifs/'+b.dataset.g)};
 let nT=0;$('bNud').onclick=()=>{if(Date.now()-nT<5000)return;if(open!==BOT&&!db)return emit('n');nT=Date.now();$('bNud').disabled=true;setTimeout(()=>$('bNud').disabled=false,5000);shake();emit('n')};
 let ed;const drawEd=()=>{$('pics').innerHTML=(ed.img?`<button type="button" class="pic sel" aria-label="Sua foto">${pic(ed)}</button>`:'')+AV.map((a,i)=>`<button type="button" class="pic ${!ed.img&&ed.av===i?'sel':''}" data-n="${i}" aria-label="Imagem ${i+1}">${S(64,a)}</button>`).join('');$('cols').innerHTML=COL.map((c,i)=>`<button type="button" class="${ed.col===i?'sel':''}" style="background:${c}" data-n="${i}" aria-label="Cor ${i+1}"></button>`).join('')};
-$('mePic').onclick=()=>{ed={...P};$('pNick').value=P.nr||P.nick;$('pMsg').value=P.sr||P.msg;$('pE').textContent='';prevN();$('pSong').value=P.song;$('snd').value=P.snd?'1':'0';$('file').value='';$('ntfM').textContent='';$('ntf').value=store.get('push',null)&&canPush&&Notification.permission==='granted'?'1':'0';drawEd();$('prof').showModal()};
+$('mePic').onclick=()=>{ed={...P};$('pNick').value=P.nr||P.nick;$('pMsg').value=P.sr||P.msg;$('pE').textContent='';prevN();$('pSong').value=P.song;$('snd').value=P.snd?'1':'0';$('file').value='';$('ntfM').textContent='';$('mzW').hidden=!MOB;$('mz').value=store.get('minz',true)?'1':'0';$('ntf').value=store.get('push',null)&&canPush&&Notification.permission==='granted'?'1':'0';drawEd();$('prof').showModal()};
 $('pics').onclick=e=>{const b=e.target.closest('[data-n]');if(b){ed.av=+b.dataset.n;ed.img='';drawEd()}};
 $('cols').onclick=e=>{const b=e.target.closest('[data-n]');if(b){ed.col=+b.dataset.n;drawEd()}};
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=112;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,112,112);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,112,112);ed.img=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(im.src);drawEd()};im.src=URL.createObjectURL(f)};
@@ -574,10 +584,10 @@ $('pf').onsubmit=e=>{e.preventDefault();const nr=$('pNick').value.trim(),sr=$('p
 let atEnd=true;$('log').addEventListener('scroll',()=>{const L=$('log');atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<90},{passive:true});
 new ResizeObserver(()=>{if(atEnd)$('log').scrollTop=$('log').scrollHeight}).observe($('log'));
 if(window.visualViewport){const fit=()=>{const v=visualViewport;if(v.scale>1.05)return;document.body.style.height=v.height<innerHeight-60?v.height+'px':'';if(scrollY||v.offsetTop)scrollTo(0,0)};visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
-let idle;const wake=()=>{clearTimeout(idle);if(auto){auto=false;st='on';setSt();drawMe()}idle=setTimeout(()=>{if(started&&st==='on'){auto=true;st='aw';setSt();drawMe()}},300000)};
+let idle;const wake=()=>{clearTimeout(idle);if(auto){auto=false;st='on';setSt();drawMe()}idle=setTimeout(()=>{if(started&&st==='on'&&!(MOB&&document.hidden)){auto=true;st='aw';setSt();drawMe()}},300000)};
 ['pointerdown','keydown'].forEach(n=>addEventListener(n,wake,true));wake();
 document.addEventListener('visibilitychange',paint);
-document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&db){beat();if(await sync()){drawLog();paint()}}});
+document.addEventListener('visibilitychange',async()=>{if(document.hidden)minimiza();else if(db){wake();voltou();if(await sync()){drawLog();paint()}}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(cvL){mode(true);$('inv').value=cvL.toUpperCase()}
 enter().catch(()=>fimAbre(0));
