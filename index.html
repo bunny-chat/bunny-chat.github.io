@@ -135,6 +135,7 @@ label{display:block;font-size:14px;margin:12px 0 4px}
 #rep{display:flex;gap:10px;align-items:center;padding:7px 12px;background:var(--pale);border-top:1px solid var(--line);font-size:13px}#rep[hidden]{display:none}#repT{flex:1;min-width:0;border-left:3px solid var(--hot);padding-left:9px}#repT>b,#repT>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#repX{min-height:34px;font-size:13px;padding:0 11px}
 #mm{width:min(350px,calc(100vw - 32px))}#mmR{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:10px 0}#mmR[hidden],#mmE[hidden]{display:none}#mmR button,#mmE button{padding:0;min-height:42px;font-size:22px;background:none;border:0;box-shadow:none;border-radius:10px;color:var(--ink);display:grid;place-items:center}#mmR button[aria-pressed=true]{background:var(--hot)}#mmR svg,#mmE svg{width:26px;height:26px}#mmE{display:grid;grid-template-columns:repeat(7,1fr);max-height:210px;overflow:auto;border-block:1px solid var(--line)}#mmQ{margin:4px 0 10px;font-size:14px;color:var(--soft);overflow-wrap:anywhere}#mmQ:empty{display:none}#mmQ svg{width:18px;height:18px;vertical-align:middle}#mmL{display:grid;gap:7px}
 #ftP,#verI{display:block;max-width:100%;max-height:60vh;margin:10px auto;border-radius:10px}#ftE{min-height:20px;margin:0;font-size:14px;color:var(--hot);text-align:center}#ver{width:min(720px,calc(100vw - 20px))}#verI{max-height:70vh}#verS{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.gb{position:relative}.gb .m{touch-action:pan-y}.gb .m *{touch-action:pan-y}#log{overflow-x:hidden}.dzs{position:absolute;left:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--soft);opacity:0;pointer-events:none}.dzs svg{width:18px;height:18px}.dzs.ok{background:var(--hot);color:var(--p-2b0b1b)}
 .m.x{color:var(--hot);font-size:14px;border-block:1px dashed var(--p-8d4a63);padding:5px 0}
 .m button{min-height:32px;font-size:13px;margin-left:6px}
 [role=img] svg{width:1.4em;height:1.4em;vertical-align:-.35em}
@@ -210,12 +211,12 @@ label{display:block;font-size:14px;margin:12px 0 4px}
 .shake{animation:sh .09s linear 9 alternate}
 @keyframes sh{0%{transform:translate(-9px,5px)}50%{transform:translate(8px,-6px)}100%{transform:translate(-5px,-4px)}}
 #toasts{position:fixed;right:28px;bottom:152px;width:min(270px,82vw);z-index:9;display:flex;flex-direction:column}
-.pp{position:relative;margin-bottom:8px;border-radius:14px;border:1px solid var(--p-8d5a6c);background:linear-gradient(var(--pale),var(--panel));box-shadow:0 8px 26px #000a;overflow:hidden;animation:up .35s cubic-bezier(.2,.8,.3,1)}.pp.bye{transition:.25s;transform:translateY(30px);opacity:0}
+.pp{position:relative;margin-bottom:8px;border-radius:14px;border:1px solid var(--p-8d5a6c);background:linear-gradient(var(--pale),var(--panel));box-shadow:0 8px 26px #000a;overflow:hidden;animation:up .6s cubic-bezier(.16,.84,.34,1)}.pp.bye{transition:.26s ease-in;transform:translateY(90px);opacity:0}
 .ph{display:flex;align-items:center;gap:7px;padding:0 2px 0 9px;height:32px;background:linear-gradient(#fff,var(--p-dcb4c3) 52%,var(--p-fff7fa));color:var(--deep);font-size:13px;font-weight:700}.ph img{width:19px;height:19px;border-radius:5px}.ph span{flex:1}
 .px,.px:hover{background:none;border:0;box-shadow:none;min-height:32px;width:38px;padding:0}.px svg{width:11px;height:11px}
 .pb,.pb:hover{display:flex;gap:13px;align-items:center;text-align:left;width:100%;background:none;border:0;box-shadow:none;border-radius:0;color:var(--ink);padding:12px 12px 12px;font-size:14px;overflow-wrap:anywhere}.pb .pic{width:50px;height:50px;border-radius:11px}.pb>span:last-child{flex:1;max-height:84px;overflow:hidden}
 .po,.po:hover{position:absolute;right:4px;bottom:0;background:none;border:0;box-shadow:none;color:var(--hot);font-size:13px;min-height:30px;padding:0 8px;text-decoration:underline}.pp:has(.po) .pb{padding-bottom:30px}
-@keyframes up{from{transform:translateY(60px);opacity:0}}
+@keyframes up{from{transform:translateY(190px);opacity:.2}}
 dialog{border:0;padding:0;width:min(420px,calc(100vw - 24px));max-height:92%;color:var(--ink)}
 dialog:not([open]){display:none}dialog::backdrop{background:#000b}
 dialog .in{padding:4px 18px 18px;overflow:auto}
@@ -223,7 +224,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
 #pics button{padding:0;min-height:0;border:0;width:52px;height:52px}#pics .sel,#cols .sel{outline:3px solid var(--hot);outline-offset:3px}
 #cols button{width:44px;padding:0}
 .row{display:flex;gap:8px;margin-top:18px}.row button{flex:1}
-@media(max-width:719px){#app{display:block;padding:0}#app>.win{height:100%;border-radius:0;border-width:0}#app #chat{display:none}#app.open #chat{display:flex}#app.open #home{display:none}#back{display:block}#toasts{bottom:auto;top:calc(58px + env(safe-area-inset-top))}#toasts{right:14px}#app:not(.open)~#toasts{top:auto;bottom:6px}#log{padding:12px}}
+@media(max-width:719px){#app{display:block;padding:0}#app>.win{height:100%;border-radius:0;border-width:0}#app #chat{display:none}#app.open #chat{display:flex}#app.open #home{display:none}#back{display:block}#toasts{right:10px;bottom:136px}#app:not(.open)~#toasts{bottom:6px}#app:has(#rep:not([hidden]))~#toasts{bottom:188px}#log{padding:12px}}
 @media(max-width:400px){#tools>button{padding:0 9px}}
 </style>
 <div id="app" hidden>
@@ -313,6 +314,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
   <div id="spW" hidden><label>Spotify</label><p id="spI" role="status" style="font-size:13px;color:var(--soft);margin:0 0 7px"></p><button type="button" id="spB" style="width:100%">Conectar ao Spotify</button></div>
   <label>Cor do meu texto</label><div id="cols"></div>
   <label for="snd">Sons</label><select id="snd"><option value="1">Ligados</option><option value="0">Desligados</option></select>
+  <label for="jnl">Janelinhas subindo dentro do app</label><select id="jnl"><option value="1">Ligadas</option><option value="0">Desligadas</option></select>
   <label for="ntf">Avisos com o app fechado</label><select id="ntf"><option value="0">Desligados</option><option value="1">Ligados</option></select><p id="ntfM" style="font-size:13px;color:var(--soft);margin:6px 0 0"></p><button type="button" id="ntfT" style="width:100%;margin-top:6px">Testar com a tela bloqueada</button>
   <div id="mzW" hidden><label for="mz">Ao minimizar o app</label><select id="mz"><option value="1">Continuar online</option><option value="0">Ficar offline</option></select><p style="font-size:13px;color:var(--soft);margin:6px 0 0">Precisa dos avisos ligados. Vale por até 8 horas sem abrir o app.</p></div>
   <label>Código de recuperação da senha</label><p id="rcI" style="font-size:13px;color:var(--soft);margin:0 0 7px"></p><button type="button" id="rcB" style="width:100%">Criar código</button>
