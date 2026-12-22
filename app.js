@@ -387,7 +387,7 @@ if(location.hash)history.replaceState(null,'',location.pathname);
 
 /* abertura: a coelhinha no fundo cromado enquanto a lista carrega */
 /* coelhinha: aparece parada na hora e comeca a se mexer quando a animacao termina de chegar */
-if(!still){const q=new Image();q.src='coelhinha.webp';q.decode().then(()=>document.querySelectorAll('.toy img').forEach(x=>x.src=q.src)).catch(()=>{})}
+if(!still){const q=new Image();q.src='coelhinha-hd.webp';q.decode().then(()=>document.querySelectorAll('.toy img').forEach(x=>x.src=q.src)).catch(()=>{})}
 const t0=performance.now();let abriu=false;function fimAbre(min){if(abriu)return;abriu=true;setTimeout(()=>{const a=$('abre');a.classList.add('vai');setTimeout(()=>a.remove(),still?0:480)},Math.max(0,min-(performance.now()-t0)))}
 $('abre').onclick=()=>fimAbre(0);setTimeout(()=>fimAbre(0),5000);
 function start(){if(started)return;started=true;$('login').hidden=true;$('app').hidden=false;drawMe();if(innerWidth>719)go(tabs.at(-1)&&special(tabs.at(-1))?tabs.at(-1):BOT);drawList();connect()}
