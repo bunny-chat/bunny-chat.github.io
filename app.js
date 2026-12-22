@@ -313,7 +313,7 @@ let trying;async function connect(){
    .on('postgres_changes',{event:'*',schema:'public',table:'grupo_membros'},()=>reGr())
    .subscribe(async s=>{ready=s==='SUBSCRIBED';if(ready){say('');if(first&&!document.hidden)voltou();setSt();if(!first&&await sync()){drawLog();paint()}first=false}else if(s!=='CLOSED')say('Reconectando…')});
   setInterval(()=>{beat();syncPres()},60000);
-  joinDm();goPush();pushCheck();conta();spIni();fimAbre(1700)}
+  joinDm();goPush();pushCheck();conta();spIni();fimAbre(2200)}
 /* ---------- Spotify ---------- */
 // O Client ID é público. A autorização de cada pessoa fica só no aparelho dela.
 const SPID='78b9228365cd4d79b8f4b0a2315b2287',spR=location.origin+'/';
@@ -386,6 +386,8 @@ const cvL=location.hash.match(/^#convite-([A-Za-z0-9]{10})$/)?.[1]||'';
 if(location.hash)history.replaceState(null,'',location.pathname);
 
 /* abertura: a coelhinha no fundo cromado enquanto a lista carrega */
+/* coelhinha: aparece parada na hora e comeca a se mexer quando a animacao termina de chegar */
+if(!still){const q=new Image();q.src='coelhinha.webp';q.decode().then(()=>document.querySelectorAll('.toy img').forEach(x=>x.src=q.src)).catch(()=>{})}
 const t0=performance.now();let abriu=false;function fimAbre(min){if(abriu)return;abriu=true;setTimeout(()=>{const a=$('abre');a.classList.add('vai');setTimeout(()=>a.remove(),still?0:480)},Math.max(0,min-(performance.now()-t0)))}
 $('abre').onclick=()=>fimAbre(0);setTimeout(()=>fimAbre(0),5000);
 function start(){if(started)return;started=true;$('login').hidden=true;$('app').hidden=false;drawMe();if(innerWidth>719)go(tabs.at(-1)&&special(tabs.at(-1))?tabs.at(-1):BOT);drawList();connect()}
@@ -393,7 +395,7 @@ async function enter(){const {data}=await sb.auth.getSession();if(!data.session)
 
 /* ---------- controls ---------- */
 let novo=false,rec=false;const mode=(n,q=false)=>{novo=n;rec=q;$('recF').hidden=!q;$('recC').required=q;$('fg').hidden=n||q;$('pwL').textContent=q?'Nova senha':'Senha';$('new').hidden=!n;$('stw').hidden=n||q;$('inv').required=$('nick0').required=n;$('pw').autocomplete=n||q?'new-password':'current-password';$('goB').textContent=n?'Criar minha conta':q?'Trocar senha e entrar':'Entrar';$('sw').textContent=n?'Já tenho conta':q?'Voltar':'Tenho um convite';$('err').textContent=''};
-$('sw').onclick=()=>mode(!novo&&!rec);$('fg').onclick=()=>mode(false,true);
+$('sw').onclick=()=>{mode(!novo&&!rec);$('login').scrollTop=0};$('fg').onclick=()=>mode(false,true);
 const ERR={convite:'Esse convite não existe, já acabou ou venceu. Confira o código.',email:'Já existe uma conta com esse e-mail. Toque em "Já tenho conta".',senha:'Escolha uma senha mais forte, com pelo menos 8 caracteres.',dados:'Confira o e-mail e o apelido.',codigo:'E-mail ou código de recuperação não conferem. O código só vale uma vez.'};
 $('enter').onsubmit=async e=>{e.preventDefault();const b=$('goB'),email=$('mail').value.trim(),password=$('pw').value;
   try{ac=new (window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
