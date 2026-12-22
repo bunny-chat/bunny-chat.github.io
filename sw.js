@@ -1,5 +1,5 @@
 // Guarda só os arquivos do app, nunca as conversas. Sempre tenta a versão nova primeiro.
-const C='app-v46',F=['./','index.html','app.js','cenas.js','visual.css','supabase.js','manifest.webmanifest','cromo-192.png','coelha-cromo.jpg','coelhinha.webp','coelhinha-parada.webp','vidro-noite.jpg','vidro-dia.jpg','cromo-noite.jpg','cromo-dia.jpg'];
+const C='app-v47',F=['./','index.html','app.js','cenas.js','visual.css','supabase.js','manifest.webmanifest','toy-192.png','coelha-cromo.jpg','coelhinha.webp','coelhinha-parada.webp','vidro-noite.jpg','vidro-dia.jpg','cromo-noite.jpg','cromo-dia.jpg'];
 addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))));skipWaiting()});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('app-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/\.apk$|\/\.well-known\//.test(u.pathname))return;
@@ -11,7 +11,7 @@ addEventListener('push',e=>{let d={};try{d=e.data.json()}catch{}
     const abertas=await clients.matchAll({type:'window',includeUncontrolled:true}),vendo=abertas.some(c=>c.visibilityState==='visible');
     const apple=/iPhone|iPad|Macintosh.*Safari\/(?!.*Chrom)/.test(navigator.userAgent);
     if(vendo&&!apple)return; // com o app na tela, ele mesmo avisa
-    const tag='c-'+(d.conversa||'');let icon='cromo-192.png';
+    const tag='c-'+(d.conversa||'');let icon='toy-192.png';
     if(/^[0-9a-f-]{36}$/.test(d.conversa||''))try{const x=await (await caches.open('rostos-v1')).match('rosto/'+d.conversa);if(x){let b='';new Uint8Array(await x.arrayBuffer()).forEach(c=>b+=String.fromCharCode(c));icon='data:image/png;base64,'+btoa(b)}}catch{}
     await registration.showNotification(String(d.titulo||'/bunny'),{body:String(d.corpo||'Você tem uma mensagem nova'),icon,badge:'selo.png',tag,renotify:!vendo,silent:vendo,vibrate:vendo?undefined:d.tipo==='n'?[80,40,80,40,80,40,200]:[120,60,120],data:{conversa:String(d.conversa||'')}});
     if(vendo)(await registration.getNotifications({tag})).forEach(n=>n.close());

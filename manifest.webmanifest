@@ -11,19 +11,19 @@
  "theme_color": "#0a0608",
  "icons": [
   {
-   "src": "cromo-192.png",
+   "src": "toy-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "cromo-512.png",
+   "src": "toy-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "cromo-redondo-512.png",
+   "src": "toy-redondo-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
