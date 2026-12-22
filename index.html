@@ -243,7 +243,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
 </style>
 <link rel="stylesheet" href="visual.css">
 <div id="app" hidden>
-  <section class="win" id="home">
+  <section class="win" id="home"><div id="hcp" aria-hidden="true"></div>
     <div class="bar" id="topo"><span style="flex:1">/bunny</span><button type="button" id="buB" class="redondo" aria-label="Buscar" aria-expanded="false"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg></button><button type="button" id="mnB" class="redondo" aria-label="Mais opções" aria-haspopup="true" aria-expanded="false"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="12" cy="5.500" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="12" cy="18.500" r="1.500"/></g></svg></button>
       <nav id="mnP" aria-label="Menu" hidden><div class="mnV cap"><i class="lente"></i><button type="button" id="mnF" data-z aria-label="Fechar menu" data-n=""><svg viewBox="0 0 32 32" aria-hidden="true"><path class="a" d="M16 3c1.300 8.200 4.800 11.700 13 13-8.200 1.300-11.700 4.800-13 13-1.300-8.200-4.800-11.700-13-13 8.200-1.300 11.700-4.800 13-13Z"/></svg></button><button type="button" id="addB" data-z data-n="Adicionar amigo" aria-label="Adicionar amigo"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8.500" r="3.500"/><path d="M3.500 19c.5-3.500 3-5.500 6.500-5.500 1.600 0 3 .4 4.100 1.200M18 14v6M15 17h6"/></svg></button><button type="button" id="gruB" data-z data-n="Criar grupo" aria-label="Criar grupo"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 15.500V7A2.500 2.500 0 0 1 7 4.500h7A2.500 2.500 0 0 1 16.500 7v3.500A2.500 2.500 0 0 1 14 13H8.500Z"/><path d="M19.500 19.500v-8M10 16.500h5.500l4 3"/></svg></button><button type="button" id="cfgB" data-z data-n="Configurações" aria-label="Configurações"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div></nav></div>
     <div id="me">
@@ -257,7 +257,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
     <div id="push" hidden><span id="pushT"></span><button type="button" id="pushB">Ativar</button><button type="button" id="pushN" aria-label="Dispensar aviso">Agora não</button></div>
     <div id="ordW" hidden><input id="bus" type="search" placeholder="Buscar" aria-label="Buscar na lista" autocomplete="off"></div>
     <div id="filt" role="group" aria-label="Filtrar a lista" hidden></div>
-    <div id="list"></div>
+    <div id="list"></div><div id="rol" aria-hidden="true" hidden><i></i></div>
   </section>
   <section class="win" id="chat">
     <div class="bar"><span id="ttl" class="cut"></span></div>
@@ -314,6 +314,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
   <div class="row"><button type="button" id="wR">Voltar ao original</button></div></div></dialog>
 <dialog id="cfg" class="win"><div class="bar"><span style="flex:1">Configurações</span><button type="button" id="cfgX" style="min-height:36px">Fechar</button></div><div class="in">
   <label class="lig" for="lst"><span>Lista compacta<small>Um contato por linha, sem foto e detalhes</small></span><input type="checkbox" role="switch" id="lst"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label>
+  <label class="lig" for="cpl"><span>Minha capa no fundo da lista<small>A foto de fundo do seu perfil aparece no topo</small></span><input type="checkbox" role="switch" id="cpl"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label>
   <label class="lig" for="snd"><span>Sons<small>Mensagens, chegadas e chamar a atenção</small></span><input type="checkbox" role="switch" id="snd"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label>
   <label class="lig" for="jnl"><span>Janelinhas dentro do app<small>Sobem quando alguém escreve ou entra</small></span><input type="checkbox" role="switch" id="jnl"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label>
   <label class="lig" for="ntf"><span>Avisos com o app fechado<small>Notificação no celular quando chega mensagem</small></span><input type="checkbox" role="switch" id="ntf"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 12.500 3.500 3.500L17 9"/></svg></i></label>
