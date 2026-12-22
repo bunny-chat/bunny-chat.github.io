@@ -396,7 +396,8 @@ $('enter').onsubmit=async e=>{e.preventDefault();const b=$('goB'),email=$('mail'
     if(!msg){st=$('st0').value;$('pw').value='';if(await enter())snd.in()}
   }catch{msg='Sem conexão. Confira sua internet.'}
   b.disabled=false;$('err').textContent=msg};
-$('out').onclick=async()=>{await spTira();await pushOff();store.set('push',null);store.set('abas',[]);try{await caches.delete('figurinhas-v1');await caches.delete('fotos-v1');await caches.delete('rostos-v1')}catch{}if(db){await sb.rpc('minimizar',{p_aparelho:apar,p_sessao:sess,p_status:null}).then(()=>{},()=>{});await sb.rpc('bater',{p_sessao:sess,p_status:'off'}).then(()=>{},()=>{})}await sb.auth.signOut({scope:'local'});location.reload()};
+const sairConta=async()=>{await spTira();await pushOff();store.set('push',null);store.set('abas',[]);try{await caches.delete('figurinhas-v1');await caches.delete('fotos-v1');await caches.delete('rostos-v1')}catch{}if(db){await sb.rpc('minimizar',{p_aparelho:apar,p_sessao:sess,p_status:null}).then(()=>{},()=>{});await sb.rpc('bater',{p_sessao:sess,p_status:'off'}).then(()=>{},()=>{})}await sb.auth.signOut({scope:'local'});location.reload()};
+$('out').onclick=()=>confirmar('Sair da sua conta neste aparelho? Suas conversas continuam salvas. Para voltar, é só entrar com o seu e-mail e a sua senha.','Sair',sairConta);
 addEventListener('pointerdown',()=>{try{ac??=new (window.AudioContext||webkitAudioContext)();ac.state==='suspended'&&ac.resume()}catch{}});
 $('filt').onclick=e=>{const b=e.target.closest('[data-fl]');if(b){filtro=b.dataset.fl;drawList()}};
 $('buB').onclick=()=>{const on=$('ordW').hidden;$('ordW').hidden=!on;$('buB').setAttribute('aria-expanded',on);if(on)$('bus').focus();else{$('bus').value='';busca='';drawList()}};
