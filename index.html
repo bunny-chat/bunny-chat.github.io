@@ -296,7 +296,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
 <dialog id="ver" class="win"><div class="bar"><span style="flex:1">Foto</span><button type="button" id="verX" style="min-height:36px">Fechar</button></div><div class="in"><img id="verI" alt="Foto"><a id="verS" class="btn" download="foto-bunny.jpg">Salvar no aparelho</a></div></dialog>
 <dialog id="mc" class="win"><div class="bar"><span style="flex:1">Contato</span><button type="button" id="mcX" style="min-height:36px">Fechar</button></div><div class="in"><div id="mcP"></div><div id="mcL"></div></div></dialog>
 <dialog id="gt" class="win"><div class="bar"><span style="flex:1;min-width:0"><span id="gtT" class="cut" style="display:block"></span><small id="gtN"></small></span><button type="button" id="gtX" class="fx" aria-label="Fechar"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="in"><div id="gtL"></div><button type="button" id="gtE" style="width:100%;margin-top:10px" hidden>Editar grupo</button></div></dialog>
-<dialog id="pe" class="win"><div class="bar"><span style="flex:1">Perfil</span><button type="button" id="peX" class="fx" aria-label="Fechar"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="in"><div id="peP" class="pic"></div><b id="peN"></b><p id="peM"></p><p id="peS"></p><p id="peO"></p><div id="peB"></div><p id="peE" role="status"></p></div></dialog>
+<dialog id="pe" aria-label="Perfil"><div id="peF"></div><div id="peV"></div><div id="peA"><span id="peS"></span><button type="button" id="peX" class="fx" aria-label="Fechar"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="peT"></div><div id="peC"><div id="peP" class="pic"></div><b id="peN"></b><p id="peM"></p><p id="peR"></p></div><div id="peL"></div><div id="peB"></div><p id="peE" role="status"></p></dialog>
 <dialog id="cod" class="win"><div class="bar">Código de recuperação</div><div class="in"><p id="codT"></p><div id="codV"></div><p id="codM" role="status" style="font-size:14px;color:var(--hot);min-height:20px;margin:0"></p><div class="row"><button type="button" id="codC">Copiar</button><button type="button" id="codX" class="go">Já guardei</button></div></div></dialog>
 <dialog id="sure" class="win"><div class="bar">Tem certeza?</div><div class="in"><p id="sureT"></p><div class="row"><button type="button" id="sureN">Cancelar</button><button type="button" id="sureY" class="go">Sim</button></div></div></dialog>
 <dialog id="gd" class="win"><div class="bar"><span id="gdT" style="flex:1">Criar grupo</span><button type="button" id="gdX" style="min-height:36px">Fechar</button></div><form class="in" id="gdF">
@@ -324,6 +324,9 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
   <button type="button" id="out"><i class="des" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke-width="5.500" stroke-linecap="round" class="sb" transform="translate(0 1.800)"><circle cx="32" cy="32" r="14"/><path d="M32 25.500v13"/></g><g fill="none" stroke-width="5.500" stroke-linecap="round" class="sg"><circle cx="32" cy="32" r="14"/><path d="M32 25.500v13"/></g></svg></i><span>sair da conta</span></button>
 </div></dialog>
 <dialog id="prof" class="win"><div class="bar"><span style="flex:1">Meu perfil</span><button type="button" id="pX" class="fx" aria-label="Fechar sem salvar"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><form class="in" id="pf">
+  <div id="caV"><button type="button" id="caO">Ver perfil</button><button type="button" id="caT">Tirar</button><button type="button" id="caB">Escolher foto</button></div><input id="caI" type="file" accept="image/*" hidden aria-label="Foto de fundo"><p id="caE" role="alert"></p>
+  <label>Meu mood de hoje</label><p class="dica">Escolha até 3. Eles somem depois de 24 horas.</p><div id="moL"></div>
+  <label for="pBio">Sobre mim</label><div id="bioW"><textarea id="pBio" maxlength="160" rows="3" placeholder="Uma bio curtinha, se quiser"></textarea><small id="bioN"></small></div>
   <label>Imagem de exibição</label><div id="pics"></div>
   <label for="file">Ou use uma foto sua</label><input id="file" type="file" accept="image/*">
   <label for="pNick">Apelido (nick)</label><input id="pNick" maxlength="900" autocomplete="off">
@@ -338,7 +341,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
   <label>Cor do meu texto</label><div id="cols"></div>
   <label>Visual do app</label>
   <button type="button" id="per"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500c-4 1-8.500 5.500-10.500 9l2.500 2.500c3.500-2 8-6.500 9-10.500Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13.500c-2.500 0-4 1.500-4 4 0 1.500-1 2.500-2 3 4 1 8.500 0 8.500-4.500Z" fill="currentColor"/></svg><span>Temas, cores e fontes do app</span></button>
-  <div class="row"><button class="go">Salvar</button></div>
+  <div class="row" id="pfR"><button class="go" id="pfS">Salvar</button></div>
 </form></dialog>
 
 <script src="supabase.js"></script>
