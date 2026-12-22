@@ -296,3 +296,5 @@ button.gf,button.gf:hover{display:block;padding:0;min-height:0;background:none;f
 #rol{position:absolute;right:0;width:22px;z-index:3;touch-action:none;cursor:pointer}#rol::before{content:"";position:absolute;right:4px;top:0;bottom:0;width:4px;border-radius:2px;background:color-mix(in srgb,var(--fg) 16%,transparent)}
 #rol i{position:absolute;right:3px;width:6px;top:0;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--p-ff86b0) 40%,#fff),var(--p-ff86b0));box-shadow:0 0 0 1px #3a0a2055,0 0 8px color-mix(in srgb,var(--p-ff86b0) 45%,transparent)}#rol.pega i{width:9px;right:2px}#rol[hidden]{display:none}
 #home:has(#rol:not([hidden])) #list{padding-right:17px}
+/* bonequinhos no adicionar amigo */
+.mnV #addB svg{width:40px;height:35px;fill:none;stroke:none}
