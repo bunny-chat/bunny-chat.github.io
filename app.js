@@ -368,7 +368,7 @@ $('pushN').onclick=()=>{store.set('pushAdiado',Date.now());$('push').hidden=true
 $('ntfT').onclick=async()=>{const {data,error}=await sb.rpc('testar_aviso');$('ntfM').textContent=error?'Não consegui agora. Tente de novo.':data==='sem_avisos'?'Ligue os avisos primeiro.':data==='espere'?'Espere uns segundos e toque de novo.':'Bloqueie o celular agora. O aviso chega em 10 segundos. Se não aparecer, libere as notificações do /bunny na tela de bloqueio, nas configurações do celular.'};
 $('jnl').onchange=e=>store.set('janelinha',e.target.checked);
 $('mz').onchange=e=>store.set('minz',e.target.checked);
-$('ntf').onchange=async e=>{const on=e.target.checked;$('ntfT').hidden=!on;$('ntfM').textContent=on?'Ativando…':'';if(on){const m=await pushOn();$('ntfM').textContent=m||'Avisos ligados neste aparelho.';if(m){e.target.checked=false;$('ntfT').hidden=true}else $('push').hidden=true}else await pushOff()};
+$('ntf').onchange=async e=>{const on=e.target.checked;soMeu();$('ntfM').textContent=on?'Ativando…':'';if(on){const m=await pushOn();$('ntfM').textContent=m||'Avisos ligados neste aparelho.';if(m){e.target.checked=false;soMeu()}else $('push').hidden=true}else await pushOff()};
 let goTo=location.hash.startsWith('#c-')?decodeURIComponent(location.hash.slice(3)):'';
 const goPush=()=>{if(goTo&&db&&(goTo===ALL&&naSala()||goTo===BOT||grs.has(goTo)||friend(goTo)))go(goTo);if(db)goTo=''};
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.abrir==='string'){goTo=e.data.abrir;goPush()}});
@@ -692,13 +692,16 @@ function desliza(cx,eixoY,gat,abre,fecha){let g=null;const L=cx.querySelector('.
 const mnu=on=>{const era=!$('mnP').hidden;$('mnP').hidden=!on;$('mnB').setAttribute('aria-expanded',on);if(!on&&era&&$('mnP').contains(document.activeElement))$('mnB').focus({preventScroll:true})};$('mnB').onclick=()=>mnu($('mnP').hidden);$('mnF').onclick=()=>mnu(false);desliza($('mnP').querySelector('.mnV'),true,$('mnB'),()=>mnu(true),()=>mnu(false));desliza($('mais'),true,$('bMais'),()=>{pop();mais(true)},()=>mais(false));
 document.addEventListener('click',e=>{if(!$('mnP').hidden&&!e.target.closest('#mnB'))mnu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')mnu(false)});
 $('mnP').addEventListener('click',e=>{if(!e.isTrusted&&e.target.closest('[data-z]'))mnu(false)});
-$('cfgB').onclick=()=>{$('lst').checked=mini1;$('snd').checked=!!P.snd;$('ntfM').textContent='';$('mzW').hidden=!MOB;$('jnl').checked=store.get('janelinha',true);$('mz').checked=store.get('minz',true);$('ntf').checked=!!(store.get('push',null)&&canPush&&Notification.permission==='granted');$('ntfT').hidden=!$('ntf').checked;
-  const A=/Android/.test(navigator.userAgent);$('apkW').hidden=!A;if(A){$('apkI').textContent=TWA?'A janelinha rosa que sobe por cima dos outros apps.':'Tem a janelinha rosa que sobe por cima dos outros apps, como no MSN.';$('apkB').textContent=TWA?'Ajustar a janelinha':'Baixar o app Android';$('apkB').href=TWA?'intent://janelinha#Intent;scheme=bunnychat;package=io.github.bunnychat.app;end':'bunny.apk'}
+$('cfgB').onclick=()=>{$('lst').checked=mini1;$('snd').checked=!!P.snd;$('ntfM').textContent='';$('mzW').hidden=!MOB;$('jnl').checked=store.get('janelinha',true);$('mz').checked=store.get('minz',true);$('ntf').checked=!!(store.get('push',null)&&canPush&&Notification.permission==='granted');soMeu();
+  const A=/Android/.test(navigator.userAgent);if(A){$('apkI').textContent=TWA?'A janelinha rosa que sobe por cima dos outros apps.':'Tem a janelinha rosa que sobe por cima dos outros apps, como no MSN.';$('apkB').textContent=TWA?'Ajustar a janelinha':'Baixar o app Android';$('apkB').href=TWA?'intent://janelinha#Intent;scheme=bunnychat;package=io.github.bunnychat.app;end':'bunny.apk'}
   $('cfg').showModal()};
 $('cfgX').onclick=()=>$('cfg').close();$('snd').onchange=e=>{P.snd=e.target.checked;store.set('som',{snd:P.snd});if(P.snd)snd.msg()};
 $('per').onclick=()=>{drawW();$('jan').showModal()};
 /* codigo de recuperacao da senha */
-let cuida=false;async function conta(){const {data,error}=await sb.rpc('minha_conta');if(error||!data)return;cuida=!!data.cuida;$('rcB').textContent=data.recuperacao?'Gerar um código novo':'Criar código';$('rcI').textContent=data.recuperacao?'Você já tem um código. Se perdeu, gere outro: o antigo deixa de valer.':'Sem ele, não dá para trocar a senha se você esquecer.';
+let cuida=false;
+/* testes e ajuste da janelinha: so para quem cuida do app; no navegador, todos veem o link para baixar */
+function soMeu(){$('ntfT').hidden=!cuida||!$('ntf').checked;$('apkW').hidden=!/Android/.test(navigator.userAgent)||TWA&&!cuida}
+async function conta(){const {data,error}=await sb.rpc('minha_conta');if(error||!data)return;cuida=!!data.cuida;soMeu();$('rcB').textContent=data.recuperacao?'Gerar um código novo':'Criar código';$('rcI').textContent=data.recuperacao?'Você já tem um código. Se perdeu, gere outro: o antigo deixa de valer.':'Sem ele, não dá para trocar a senha se você esquecer.';
   $('recW').hidden=data.recuperacao||store.get('recAdiado',0)>Date.now()-2592e5}
 function mostraCod(t,c){$('codT').textContent=t;$('codV').textContent=c;$('codM').textContent='';$('cod').showModal()}
 async function criaCod(){const {data,error}=await sb.rpc('gerar_recuperacao');if(error)return say('Não consegui criar o código agora. Tente de novo.');$('recW').hidden=true;mostraCod('Guarde este código em um lugar seguro, fora do /bunny. Com ele e o seu e-mail, você cria uma senha nova se esquecer a atual. Ele só aparece agora e vale uma vez.',data);conta()}
