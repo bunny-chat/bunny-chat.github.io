@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>/bunny</title>
 <meta name="description" content="O messenger da nossa turma">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://media.giphy.com https://*.giphy.com; connect-src 'self' https://htkodjpxxhhyaoqimdod.supabase.co wss://htkodjpxxhhyaoqimdod.supabase.co https://api.giphy.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://i.scdn.co data: blob: https://media.giphy.com https://*.giphy.com; connect-src 'self' https://accounts.spotify.com https://api.spotify.com https://htkodjpxxhhyaoqimdod.supabase.co wss://htkodjpxxhhyaoqimdod.supabase.co https://api.giphy.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0a0608">
@@ -117,6 +117,7 @@ label{display:block;font-size:14px;margin:12px 0 4px}
 .ct.new b{color:var(--hot)}
 #invite{font-size:13px;color:var(--soft);padding:10px 14px;border-top:1px solid var(--line);margin:0;background:var(--pale)}
 #chat .bar span{flex:1}#back{display:none;min-height:36px;padding:0 10px}
+#np{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--pale);border-bottom:1px solid var(--line);font-size:13px}#np[hidden]{display:none}#np img{border-radius:4px;flex:none;display:block}#np .npt{flex:1;min-width:0;max-height:52px;overflow:auto;overflow-wrap:anywhere}#np .npt b,#np .npt span{display:block}#np .npt span{color:var(--soft)}#np a{flex:none;color:var(--ink);font-weight:700;padding:12px 0;font-size:13px}
 #who{display:flex;gap:12px;padding:12px;align-items:center;background:var(--pale);border-bottom:1px solid var(--line)}
 #who{position:relative}#who .pop{bottom:auto;top:100%;left:auto}#who .pop button{flex:1 1 100%}#opt{font-size:14px;min-height:38px;padding:0 13px}#who #wPic+div{flex:1;font-size:13px;color:var(--soft)}#who b{display:block;font-size:16px;color:var(--ink)}
 #log{flex:1;overflow:auto;padding:12px 16px;overscroll-behavior:contain}
@@ -127,7 +128,7 @@ label{display:block;font-size:14px;margin:12px 0 4px}
 [role=img] svg{width:1.4em;height:1.4em;vertical-align:-.35em}
 .gif{display:block;height:180px;max-width:100%;object-fit:contain;object-position:left;border-radius:12px;margin-top:4px}
 .fig{display:block;max-width:150px;max-height:150px;margin-top:4px}.fig.wait{width:110px;height:110px;border-radius:14px;background:var(--p-3b1826)}.m .figB,.m .figB:hover{background:none;border:0;box-shadow:none;padding:0;margin:0;min-height:0;border-radius:0;display:block}
-@media(max-width:719px) and (max-height:560px){#app.open #who{display:none}#tabs{padding-bottom:0;border-bottom:1px solid var(--line)}#txt{height:46px}}
+@media(max-width:719px) and (max-height:560px){#app.open #who,#np{display:none!important}#tabs{padding-bottom:0;border-bottom:1px solid var(--line)}#txt{height:46px}}
 #figsP{display:block;max-width:420px}.figT{display:flex;gap:8px;margin-bottom:6px;position:relative}.figT #fNew{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 .btn{flex:1;margin:0;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:22px;border:1px solid var(--p-7a2f4a);background:linear-gradient(var(--p-ffc0d5) 0%,var(--p-ff93b7) 48%,var(--p-f0709c) 52%,var(--p-ff9dbe) 100%);color:var(--p-2b0b1b);font-weight:700;font-size:15px;cursor:pointer}.figT #fNew:focus-visible~*{outline:0}.figT:has(#fNew:focus-visible) .btn{outline:3px solid var(--p-ffb3cc)}
 #figM{font-size:14px;color:var(--soft);margin:4px}#figM:empty{display:none}
@@ -234,6 +235,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
     <nav id="tabs" aria-label="Conversas abertas" hidden></nav>
     <div id="who"><div id="wPic" class="pic"></div><div><b id="wNick" class="cut"></b><span id="wMsg"></span></div><button type="button" id="opt" aria-expanded="false">Opções</button>
       <div class="pop" id="opts" hidden><button type="button" id="oFav">Favoritar</button><button type="button" id="oCat">Categoria</button><button type="button" id="oGru">Participantes</button><button type="button" id="oSil">Silenciar</button><button type="button" id="oBlo">Bloquear</button><button type="button" id="oRem">Remover amigo</button><button type="button" id="oSai">Sair do grupo</button><button type="button" id="oSen">Ajudar com a senha</button></div></div>
+    <div id="np" hidden></div>
     <div id="log" aria-live="polite"></div>
     <div id="ty"></div>
     <div id="tools">
@@ -289,6 +291,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
   <div id="fmtP"></div>
   <p style="font-size:13px;color:var(--soft);margin:6px 0 0">Selecione um pedaço para enfeitar só ele. Sem seleção, vale para o texto todo.</p>
   <label for="pSong">Ouvindo agora</label><input id="pSong" maxlength="100" placeholder="Artista e música">
+  <div id="spW" hidden><label>Spotify</label><p id="spI" role="status" style="font-size:13px;color:var(--soft);margin:0 0 7px"></p><button type="button" id="spB" style="width:100%">Conectar ao Spotify</button></div>
   <label>Cor do meu texto</label><div id="cols"></div>
   <label for="snd">Sons</label><select id="snd"><option value="1">Ligados</option><option value="0">Desligados</option></select>
   <label for="ntf">Avisos com o app fechado</label><select id="ntf"><option value="0">Desligados</option><option value="1">Ligados</option></select><p id="ntfM" style="font-size:13px;color:var(--soft);margin:6px 0 0"></p>

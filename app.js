@@ -107,6 +107,9 @@ const whoG=c=>{const g=grs.get(c);if(!g)return{nick:'Grupo',msg:'',g:0};return{n
 const who=c=>isG(c)?whoG(c):c===BOT?BP:c===ALL?{nick:'Todo mundo',msg:'Conversa com a turma toda',av:3}:c===me?P:people.get(c)||{nick:'Alguém',av:0};
 const friend=c=>amz.get(c)?.estado==='aceita',special=c=>c===ALL||c===BOT||grs.has(c),vis=(c,m)=>(c!==ALL&&!isG(c))||!blk.has(m.a),quiet=c=>st==='bz'||mut.has(c);
 const stat=c=>isG(c)?(gOn(c)?'on':'off'):c===BOT||c===ALL?'on':live.get(c)?.st||'off';
+/* música do Spotify: a de cada amigo só vale enquanto ele aparece online */
+const toca=new Map(),okT=d=>/^[A-Za-z0-9]{22}$/.test(d?.faixa||'')&&d.nome?{f:d.faixa,n:String(d.nome),a:String(d.artista||''),c:/^[0-9a-f]{20,64}$/.test(d.capa||'')?d.capa:''}:null,setT=d=>{const t=okT(d);t?toca.set(d.id,t):toca.delete(d.id)};
+const tocaDe=c=>c===BOT?toca.get(me):c===me||stat(c)!=='off'?toca.get(c):null,mus=c=>{const t=tocaDe(c);return t?t.n+(t.a?' – '+t.a:''):who(c).song||''};
 const LBL={on:'Online',aw:'Ausente',bz:'Ocupado',off:'Offline'};
 const unread=c=>{let n=0;for(const m of get(c).values())if(m.a!==me&&m.a!=='eu'&&vis(c,m)&&m.t>(read[c]||0))n++;return n};
 const mark=c=>{let t=read[c]||0;for(const m of get(c).values())t=Math.max(t,m.t);if(t!==read[c]){read[c]=t;store.set('lidas',read)}};
@@ -114,11 +117,11 @@ const mine=m=>m.a===me||m.a==='eu';
 const seen=c=>open===c&&!document.hidden;
 
 /* ---------- drawing the screen ---------- */
-function drawMe(){$('mePic').innerHTML=pic(P);$('mePic').className='pic '+st;$('meNick').innerHTML=N(P);$('meMsg').innerHTML=M(P)||'Toque aqui para pôr um subnick';$('meSong').textContent=P.song?'Ouvindo: '+P.song:'';$('st').value=st}
+function drawMe(){$('mePic').innerHTML=pic(P);$('mePic').className='pic '+st;$('meNick').innerHTML=N(P);$('meMsg').innerHTML=M(P)||'Toque aqui para pôr um subnick';{const q=mus(me);$('meSong').textContent=q?(toca.has(me)?'♫ ':'Ouvindo: ')+q:'';$('meSong').title=q};$('st').value=st}
 let mini1=store.get('compacta',false);
 const buddy=c=>`<svg class="bud ${stat(c)}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.200 11C5.500 8 5.500 2 7.300 1.800 9.200 1.600 10.500 6 10.700 9h2.600c.2-3 1.500-7.400 3.400-7.200C18.500 2 18.500 8 15.800 11c2 1.200 3.200 3 3.200 5.200 0 4-3.200 6-7 6s-7-2-7-6c0-2.200 1.200-4 3.200-5.200Z" fill="var(--c)" stroke="#0007" stroke-width="1.200"/><circle cx="9.500" cy="15.500" r="1.200" fill="#000b"/><circle cx="14.500" cy="15.500" r="1.200" fill="#000b"/>${stat(c)==='bz'?'<circle cx="18" cy="18" r="5" fill="#c11" stroke="#fff" stroke-width="1"/><path d="M15.500 18h5" stroke="#fff" stroke-width="2"/>':stat(c)==='aw'?'<circle cx="18" cy="18" r="5" fill="#fff" stroke="#555" stroke-width="1"/><path d="M18 15.200V18l2 1.200" fill="none" stroke="#333" stroke-width="1.400"/>':''}</svg>`;
 const eFav=c=>org.fav.includes(c),estrela='<svg class="fv" viewBox="0 0 24 24" aria-label="Favorito"><path d="m12 2 3 6.700 7.300.7-5.500 4.900 1.600 7.200L12 17.700l-6.400 3.800 1.600-7.200L1.700 9.400l7.300-.7Z" fill="#ffc21a" stroke="#0007"/></svg>';
-const row=c=>{const p=who(c),n=unread(c),s=stat(c),g=isG(c),x=blk.has(c)?'Bloqueado':mut.has(c)?'Silenciado':'',sub=g?esc(p.msg):M(p),song=p.song?`♪ ${esc(p.song)}`:'',bad=n?`<i>${n>99?'99+':n}</i>`:'',k=`${n?'new ':''}${open===c?'sel ':''}${s==='off'&&!g?'fora':''}`,cat=org.cats.find(q=>q.id===org.cat[c]),fv=eFav(c)?estrela:'';
+const row=c=>{const p=who(c),n=unread(c),s=stat(c),g=isG(c),x=blk.has(c)?'Bloqueado':mut.has(c)?'Silenciado':'',sub=g?esc(p.msg):M(p),mu=mus(c),song=mu?`♫ ${esc(mu)}`:'',bad=n?`<i>${n>99?'99+':n}</i>`:'',k=`${n?'new ':''}${open===c?'sel ':''}${s==='off'&&!g?'fora':''}`,cat=org.cats.find(q=>q.id===org.cat[c]),fv=eFav(c)?estrela:'';
   const lab=g?`${gOn(c)} online`:LBL[s];
   if(mini1)return `<button class="ct li ${k}" data-c="${esc(c)}">${g?`<span class="pic mp">${pic(p)}</span>`:buddy(c)}<span class="cut"><b>${N(p)}</b>${fv}${sub?` <small>- ${sub}</small>`:''}${song?` <small>${song}</small>`:''}${x?` <small>(${x})</small>`:''}</span><em class="vh">${lab}</em>${bad}</button>`;
   const chip=c===ALL||c===BOT?'':`<em class="chip ${s}">${lab}</em>`,ct=cat&&org.modo!=='categoria'?`<em class="cat" style="--g:${GCOR[cat.cor]}">${esc(cat.n)}</em>`:'';
@@ -154,7 +157,8 @@ function rotulos(c){const g=isG(c),t=c===ALL;$('oBlo').hidden=$('oCat').hidden=t
   $('oFav').textContent=eFav(c)?'Tirar dos favoritos':'Favoritar';$('oSil').textContent=mut.has(c)?'Reativar avisos':'Silenciar';$('oBlo').textContent=blk.has(c)?'Desbloquear':'Bloquear'}
 function drawHead(){if(!open)return;const p=who(open),s=stat(open);$('ttl').innerHTML=rich(p.nick);$('wNick').innerHTML=N(p);$('wPic').innerHTML=pic(p);$('wPic').className='pic '+s;
   $('opt').hidden=!db;const g=isG(open);rotulos(open);
-  $('wMsg').innerHTML=(blk.has(open)?'Bloqueado · ':mut.has(open)?'Silenciado · ':'')+(open===ALL?'':(g?`${gente(open).length} pessoas, ${gOn(open)} online`:LBL[s])+(p.msg?' · ':''))+M(p)+(p.song?`<br>Ouvindo: ${esc(p.song)}`:'')}
+  $('wMsg').innerHTML=(blk.has(open)?'Bloqueado · ':mut.has(open)?'Silenciado · ':'')+(open===ALL?'':(g?`${gente(open).length} pessoas, ${gOn(open)} online`:LBL[s])+(p.msg?' · ':''))+M(p)+(!tocaDe(open)&&p.song?`<br>Ouvindo: ${esc(p.song)}`:'');
+  const t=tocaDe(open),k=t?t.f+open:'';if($('np').dataset.k!==k){$('np').dataset.k=k;$('np').hidden=!t;$('np').innerHTML=t?`${t.c?`<img src="https://i.scdn.co/image/${t.c}" alt="" width="48" height="48">`:''}<span class="npt"><b>${esc(t.n)}</b><span>${esc(t.a)}</span></span><a href="https://open.spotify.com/track/${t.f}" target="_blank" rel="noopener noreferrer">Ouvir no Spotify</a>`:''}}
 const FX={coracoes:'Chuva de corações',confete:'Confete',ovni:'Disco voador',beijos:'Beijos',coelhos:'Coelhinhas',borboletas:'Borboletas',flores:'Chuva de flores',estrelas:'Estrelas cadentes',fogos:'Fogos de artifício',bolhas:'Bolhas',neve:'Neve',notas:'Notas musicais',globo:'Globo de luz',risada:'Risada',partido:'Coração partido',fantasma:'Fantasminha',foguete:'Foguete',emojis:'Chuva de emojis'};
 const hm=t=>new Date(t).toLocaleString('pt-BR',new Date(t).toDateString()===new Date().toDateString()?{hour:'2-digit',minute:'2-digit'}:{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 function drawLog(stick){const L=$('log');if(!open)return;const end=stick||L.scrollHeight-L.scrollTop-L.clientHeight<90;
@@ -228,16 +232,17 @@ const okP=d=>({nick:String(d.nick||'Sem nome').slice(0,60),msg:String(d.msg||'')
 let saved='';async function saveP(){store.set('som',{snd:P.snd});if(!db)return;const b={apelido:P.nick,frase:P.msg,apelido_estilo:P.nr||'',frase_estilo:P.sr||'',musica:P.song,avatar:P.av,cor:P.col,foto:P.img},j=JSON.stringify(b);if(j===saved)return;const {error}=await sb.from('perfis').update(b).eq('id',me);if(error)say('Seu perfil não foi salvo. Tente de novo em instantes.');else saved=j}
 const fromP=d=>okP({nick:d.apelido,msg:d.frase,nr:d.apelido_estilo,sr:d.frase_estilo,song:d.musica,av:d.avatar,col:d.cor,img:d.foto});
 let ready=false,tok='';sb.auth.onAuthStateChange((_,x)=>{tok=x?.access_token||''});
-const beat=()=>db&&navigator.onLine!==false?sb.rpc('bater',{p_sessao:sess,p_status:st}).then(()=>{},()=>{}):null,setSt=()=>beat();
+const beat=()=>db&&navigator.onLine!==false?sb.rpc('bater',{p_sessao:sess,p_status:st}).then(()=>{},()=>{}):null,setSt=()=>{const b=beat();spLoop(400);return b};
 const setPres=(id,s)=>{if(LBL[s]&&s!=='off')live.set(id,{st:s});else live.delete(id)};
 const setAmz=d=>{const o=d.a===me?d.b:d.a;amz.set(o,{estado:d.estado,de:d.de});return o};
 async function syncPres(){const {data,error}=await sb.from('presenca').select('*').limit(500);if(!error){live.clear();data.forEach(d=>setPres(d.id,d.status));paint()}}
+async function syncT(id){const {data}=await sb.from('tocando').select('*').limit(500);const d=data?.find(x=>x.id===id);if(d){setT(d);paint()}}
 let grT;const reGr=()=>{clearTimeout(grT);grT=setTimeout(async()=>{const tinha=new Set(grs.keys());if(!await syncSoc())return;let novo=false;for(const c of grs.keys())if(!tinha.has(c)){novo=true;if(grs.get(c).dona!==me&&!quiet(c)){snd.in();toast(c,`<b>${N(who(c))}</b><br>você entrou neste grupo`)}}
   if(novo||[...grs.values()].some(g=>[...g.m].some(i=>!people.has(i))))await sync();[...tinha].forEach(c=>{if(!grs.has(c)&&tabs.includes(c))shut(c)});if($('gd').open)$('gd').dataset.g&&!grs.has($('gd').dataset.g)?$('gd').close():0;drawLog();paint()},250)};
 let orgT;const saveOrg=()=>{store.set('org',org);paint();if(!db)return;clearTimeout(orgT);orgT=setTimeout(async()=>{const {error}=await sb.from('organizacao').upsert({quem:me,dados:org});if(error)say('A organização da lista não foi salva. Tente de novo.')},500)};
 const okOrg=d=>({fav:Array.isArray(d?.fav)?d.fav.filter(x=>typeof x==='string').slice(0,300):[],cats:Array.isArray(d?.cats)?d.cats.filter(k=>k&&typeof k.id==='string'&&typeof k.n==='string').map(k=>({id:k.id,n:k.n.slice(0,24),cor:(k.cor|0)%12})).slice(0,20):[],cat:d?.cat&&typeof d.cat==='object'?Object.fromEntries(Object.entries(d.cat).filter(([,v])=>typeof v==='string')):{},modo:d?.modo==='categoria'?'categoria':'status',fech:Array.isArray(d?.fech)?d.fech.filter(x=>typeof x==='string').slice(0,40):[]});
-async function syncSoc(){const R=await Promise.all(['amizades','bloqueios','silenciados','presenca','grupos','grupo_membros','organizacao'].map(t=>sb.from(t).select('*').limit(1000)));if(R.some(x=>x.error))return false;
-  amz.clear();R[0].data.forEach(setAmz);blk.clear();R[1].data.forEach(d=>blk.add(d.alvo));mut.clear();R[2].data.forEach(d=>mut.add(d.alvo));{const q=store.get('robo',{});if(q.b)blk.add(BOT);if(q.m)mut.add(BOT)}live.clear();R[3].data.forEach(d=>setPres(d.id,d.status));grs.clear();R[4].data.forEach(g=>grs.set('g:'+g.id,{nome:String(g.nome),cor:g.cor|0,dona:g.dona,m:new Set()}));R[5].data.forEach(x=>{if(x.ativo)grs.get('g:'+x.grupo)?.m.add(x.pessoa)});if(R[6].data[0]&&!orgT){org=okOrg(R[6].data[0].dados);$('ord').value=org.modo}return true}
+async function syncSoc(){const R=await Promise.all(['amizades','bloqueios','silenciados','presenca','grupos','grupo_membros','organizacao','tocando'].map(t=>sb.from(t).select('*').limit(1000)));if(R.some(x=>x.error))return false;
+  amz.clear();R[0].data.forEach(setAmz);blk.clear();R[1].data.forEach(d=>blk.add(d.alvo));mut.clear();R[2].data.forEach(d=>mut.add(d.alvo));{const q=store.get('robo',{});if(q.b)blk.add(BOT);if(q.m)mut.add(BOT)}live.clear();R[3].data.forEach(d=>setPres(d.id,d.status));toca.clear();R[7].data.forEach(setT);grs.clear();R[4].data.forEach(g=>grs.set('g:'+g.id,{nome:String(g.nome),cor:g.cor|0,dona:g.dona,m:new Set()}));R[5].data.forEach(x=>{if(x.ativo)grs.get('g:'+x.grupo)?.m.add(x.pessoa)});if(R[6].data[0]&&!orgT){org=okOrg(R[6].data[0].dados);$('ord').value=org.modo}return true}
 const place=d=>d.grupo?'g:'+d.grupo:d.para===null?ALL:d.de===me?d.para:d.de;
 const toM=d=>({i:d.id,t:Date.parse(d.criado_em)||Date.now(),k:String(d.tipo),x:String(d.texto),a:d.de});
 async function sync(){
@@ -255,19 +260,56 @@ let trying;async function connect(){
   room=sb.channel('turma',{config:{private:true}});
   room.on('postgres_changes',{event:'INSERT',schema:'public',table:'mensagens'},({new:d})=>{const c=place(d),m=toM(d),had=get(c).has(m.i);get(c).set(m.i,m);if(!had)arrive(c,m);drawLog();paint()})
    .on('postgres_changes',{event:'*',schema:'public',table:'perfis'},({eventType,new:d,old})=>{if(eventType==='DELETE')people.delete(old.id);else people.set(d.id,fromP(d));drawLog();paint()})
-   .on('postgres_changes',{event:'*',schema:'public',table:'presenca'},({eventType,new:d})=>{if(eventType==='DELETE'||!d.id||d.id===me)return;const was=live.has(d.id);setPres(d.id,d.status);
+   .on('postgres_changes',{event:'*',schema:'public',table:'presenca'},({eventType,new:d})=>{if(eventType==='DELETE'||!d.id||d.id===me)return;const was=live.has(d.id);setPres(d.id,d.status);if(!was&&live.has(d.id))syncT(d.id);
      if(!was&&(d.status==='on'||d.status==='aw')&&friend(d.id)&&!blk.has(d.id)&&!quiet(d.id)){snd.in();toast(d.id,`<b>${N(who(d.id))}</b><br>acabou de entrar`)}paint()})
    .on('postgres_changes',{event:'*',schema:'public',table:'amizades'},async({eventType,new:d})=>{if(eventType==='DELETE'||!d.a)return;const o=d.a===me?d.b:d.a,was=amz.get(o)?.estado;setAmz(d);
      if(!people.has(o))await sync();
      if(d.estado==='pedido'&&d.de!==me&&!blk.has(o)&&was!=='pedido'&&st!=='bz'){snd.msg();toast(o,`<b>${N(who(o))}</b><br>quer ser seu contato`)}
      if(d.estado==='aceita'&&was!=='aceita'){if(d.de===me&&st!=='bz'){snd.in();toast(o,`<b>${N(who(o))}</b><br>agora está na sua lista`)}syncPres();if(open===o)joinDm()}
      if(d.estado==='nenhuma'){live.delete(o);if(tabs.includes(o))shut(o)}paint()})
+   .on('postgres_changes',{event:'*',schema:'public',table:'tocando'},({eventType,new:d})=>{if(eventType==='DELETE'||!d.id||d.id===me)return;setT(d);paint()})
    .on('broadcast',{event:'ty'},({payload})=>dita(ALL,payload))
    .on('postgres_changes',{event:'*',schema:'public',table:'grupos'},()=>reGr())
    .on('postgres_changes',{event:'*',schema:'public',table:'grupo_membros'},()=>reGr())
    .subscribe(async s=>{ready=s==='SUBSCRIBED';if(ready){say('');setSt();if(!first&&await sync()){drawLog();paint()}first=false}else if(s!=='CLOSED')say('Reconectando…')});
   setInterval(()=>{beat();syncPres()},60000);
-  joinDm();goPush();pushCheck();conta();fimAbre(1700)}
+  joinDm();goPush();pushCheck();conta();spIni();fimAbre(1700)}
+/* ---------- Spotify ---------- */
+// O Client ID é público. A autorização de cada pessoa fica só no aparelho dela.
+const SPID='',spR=location.origin+'/';
+let spT,spBusy=false,spUlt='',spMsg='',spVem=null;
+{const q=new URLSearchParams(location.search);if(q.has('state')&&(q.has('code')||q.has('error'))){spVem={c:q.get('code'),s:q.get('state')};history.replaceState(null,'',location.pathname)}}
+const spK=()=>{const k=store.get('spotify',null);return k&&k.u===me&&k.r?k:null};
+const spTxt=()=>{const on=!!spK();$('spW').hidden=!SPID;$('spB').textContent=on?'Desconectar do Spotify':'Conectar ao Spotify';$('spI').textContent=spMsg||(on?'Conectado. Seus amigos veem a música enquanto você aparece online. No invisível, ela some.':'Mostre sozinho a música que está tocando no seu Spotify.')};
+const spPost=async b=>{const x=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:SPID,...b})});const d=await x.json().catch(()=>({}));if(!x.ok)throw Object.assign(new Error('spotify'),{fim:d.error==='invalid_grant'});return d};
+const spGuarda=(d,r)=>store.set('spotify',{u:me,a:d.access_token,r:d.refresh_token||r,e:Date.now()+(d.expires_in||3600)*1000-60000});
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function spLiga(){const v=b64u(crypto.getRandomValues(new Uint8Array(48))),s=b64u(crypto.getRandomValues(new Uint8Array(16)));store.set('spotifyIda',{v,s,u:me});
+  const h=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));location.assign('https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:SPID,response_type:'code',redirect_uri:spR,scope:'user-read-currently-playing',state:s,code_challenge_method:'S256',code_challenge:h}))}
+async function spToca(t){const k=t?t.f:'';if(k===spUlt&&!t)return;const {error}=await sb.rpc('tocar',t?{p_faixa:t.f,p_nome:t.n,p_artista:t.a,p_capa:t.c||null}:{p_faixa:null});if(!error)spUlt=k;t?toca.set(me,t):toca.delete(me);drawMe();paint()}
+async function spTira(){clearTimeout(spT);store.set('spotify',null);store.set('spotifyIda',null);spUlt='x';if(db)try{await spToca(null)}catch{}}
+const spTok=()=>{const f=async()=>{const k=spK();if(!k)return'';if(k.e>Date.now())return k.a;try{const d=await spPost({grant_type:'refresh_token',refresh_token:k.r});if(!spK())return'';spGuarda(d,k.r);return d.access_token}catch(e){if(e.fim){await spTira();spMsg='A conexão com o Spotify venceu. Conecte de novo.';say(spMsg);setTimeout(()=>say(''),6000);spTxt()}throw e}};return navigator.locks?navigator.locks.request('bunny-spotify',f):f()};
+function spLoop(ms){clearTimeout(spT);if(SPID&&db&&spK())spT=setTimeout(spOlha,ms)}
+async function spOlha(){if(spBusy)return spLoop(3000);spBusy=true;let ms=30000;
+  try{if(st==='off')await spToca(null);
+    else{const a=await spTok();if(a){const x=await fetch('https://api.spotify.com/v1/me/player/currently-playing',{headers:{Authorization:'Bearer '+a}});
+      if(x.status===429)ms=Math.max(60000,(+x.headers.get('Retry-After')||60)*1000);
+      else if(x.status===401){const k=spK();if(k)store.set('spotify',{...k,e:0});ms=5000}
+      else if(x.status===403){spMsg='O Spotify ainda não liberou a sua conta neste app. Peça para a dona do /bunny liberar o e-mail do seu Spotify.';spTxt();ms=300000}
+      else if(x.status===204){spMsg='';await spToca(null)}
+      else if(x.ok){spMsg='';const d=await x.json(),i=d.item;
+        if(st!=='off'&&spK()&&d.is_playing&&i?.type==='track'&&/^[A-Za-z0-9]{22}$/.test(i.id||'')){await spToca({f:i.id,n:String(i.name).slice(0,200),a:(i.artists||[]).map(z=>z.name).join(', ').slice(0,200),c:([...(i.album?.images||[])].sort((p,q)=>p.width-q.width).find(z=>z.width>=200)?.url||'').match(/\/image\/([0-9a-f]{20,64})$/)?.[1]||''});
+          const f=i.duration_ms-d.progress_ms+1500;if(f>0)ms=Math.min(ms,Math.max(3000,f))}
+        else await spToca(null)}}}}catch{}
+  spBusy=false;spLoop(ms)}
+async function spIni(){spTxt();const v=spVem,i=store.get('spotifyIda',null);spVem=null;if(v){store.set('spotifyIda',null);
+    if(v.c&&i&&i.s===v.s&&i.u===me)try{spGuarda(await spPost({grant_type:'authorization_code',code:v.c,redirect_uri:spR,code_verifier:i.v}));spMsg='';say('Spotify conectado!')}catch{say('Não consegui conectar ao Spotify. Tente de novo.')}
+    else say('O Spotify não foi conectado.');
+    setTimeout(()=>say(''),5000);spTxt()}
+  spLoop(300)}
+$('spB').onclick=async()=>{if(spK()){spMsg='';await spTira();spTxt()}else spLiga()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)spLoop(500)});
+
 /* ---------- avisos com o app fechado ---------- */
 const canPush='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),inst=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
@@ -319,7 +361,7 @@ $('enter').onsubmit=async e=>{e.preventDefault();const b=$('goB'),email=$('mail'
     if(!msg){st=$('st0').value;$('pw').value='';if(await enter())snd.in()}
   }catch{msg='Sem conexão. Confira sua internet.'}
   b.disabled=false;$('err').textContent=msg};
-$('out').onclick=async()=>{await pushOff();store.set('push',null);store.set('abas',[]);try{await caches.delete('figurinhas-v1')}catch{}if(db)await sb.rpc('bater',{p_sessao:sess,p_status:'off'}).then(()=>{},()=>{});await sb.auth.signOut({scope:'local'});location.reload()};
+$('out').onclick=async()=>{await spTira();await pushOff();store.set('push',null);store.set('abas',[]);try{await caches.delete('figurinhas-v1')}catch{}if(db)await sb.rpc('bater',{p_sessao:sess,p_status:'off'}).then(()=>{},()=>{});await sb.auth.signOut({scope:'local'});location.reload()};
 addEventListener('pointerdown',()=>{try{ac??=new (window.AudioContext||webkitAudioContext)();ac.state==='suspended'&&ac.resume()}catch{}});
 $('ord').onchange=e=>{org.modo=e.target.value;saveOrg()};
 $('bus').oninput=e=>{busca=e.target.value.trim();drawList()};
