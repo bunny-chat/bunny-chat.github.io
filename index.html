@@ -260,7 +260,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
   </section>
   <section class="win" id="chat">
     <div class="bar"><span id="ttl" class="cut"></span></div>
-    <div id="who"><button id="back" class="redondo" type="button" aria-label="Voltar"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><div id="wPic" class="pic"></div><div><b id="wNick" class="cut"></b><span id="wMsg"></span></div><button type="button" id="opt" class="redondo" aria-label="Opções" aria-expanded="false"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="12" cy="5.500" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="12" cy="18.500" r="1.500"/></g></svg></button>
+    <div id="who"><button id="back" class="redondo" type="button" aria-label="Voltar"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><div id="wPic" class="pic"></div><div><b id="wNick" class="cut"></b><span id="wMsg"></span></div><button type="button" id="wAb" aria-label="Ver quem está aqui"></button><button type="button" id="opt" class="redondo" aria-label="Opções" aria-expanded="false"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="12" cy="5.500" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="12" cy="18.500" r="1.500"/></g></svg></button>
       <div class="pop" id="opts" hidden><button type="button" id="oFav">Favoritar</button><button type="button" id="oCat">Categoria</button><button type="button" id="oGru">Participantes</button><button type="button" id="oSil">Silenciar</button><button type="button" id="oBlo">Bloquear</button><button type="button" id="oRem">Remover amigo</button><button type="button" id="oSai">Sair do grupo</button><button type="button" id="oSen">Ajudar com a senha</button></div></div>
     <nav id="tabs" aria-label="Conversas abertas" hidden></nav>
     <div id="np" hidden></div>
@@ -294,6 +294,8 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
 <dialog id="ftD" class="win"><div class="bar"><span style="flex:1">Enviar foto</span></div><div class="in"><img id="ftP" alt="Prévia da foto"><p id="ftE" role="status"></p><div class="row"><button type="button" id="ftX">Cancelar</button><button type="button" class="go" id="ftS">Enviar</button></div></div></dialog>
 <dialog id="ver" class="win"><div class="bar"><span style="flex:1">Foto</span><button type="button" id="verX" style="min-height:36px">Fechar</button></div><div class="in"><img id="verI" alt="Foto"><a id="verS" class="btn" download="foto-bunny.jpg">Salvar no aparelho</a></div></dialog>
 <dialog id="mc" class="win"><div class="bar"><span style="flex:1">Contato</span><button type="button" id="mcX" style="min-height:36px">Fechar</button></div><div class="in"><div id="mcP"></div><div id="mcL"></div></div></dialog>
+<dialog id="gt" class="win"><div class="bar"><span style="flex:1;min-width:0"><span id="gtT" class="cut" style="display:block"></span><small id="gtN"></small></span><button type="button" id="gtX" class="fx" aria-label="Fechar"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="in"><div id="gtL"></div><button type="button" id="gtE" style="width:100%;margin-top:10px" hidden>Editar grupo</button></div></dialog>
+<dialog id="pe" class="win"><div class="bar"><span style="flex:1">Perfil</span><button type="button" id="peX" class="fx" aria-label="Fechar"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="in"><div id="peP" class="pic"></div><b id="peN"></b><p id="peM"></p><p id="peS"></p><p id="peO"></p><div id="peB"></div><p id="peE" role="status"></p></div></dialog>
 <dialog id="cod" class="win"><div class="bar">Código de recuperação</div><div class="in"><p id="codT"></p><div id="codV"></div><p id="codM" role="status" style="font-size:14px;color:var(--hot);min-height:20px;margin:0"></p><div class="row"><button type="button" id="codC">Copiar</button><button type="button" id="codX" class="go">Já guardei</button></div></div></dialog>
 <dialog id="sure" class="win"><div class="bar">Tem certeza?</div><div class="in"><p id="sureT"></p><div class="row"><button type="button" id="sureN">Cancelar</button><button type="button" id="sureY" class="go">Sim</button></div></div></dialog>
 <dialog id="gd" class="win"><div class="bar"><span id="gdT" style="flex:1">Criar grupo</span><button type="button" id="gdX" style="min-height:36px">Fechar</button></div><form class="in" id="gdF">
@@ -319,7 +321,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
   <div id="apkW" hidden><label>App Android</label><p id="apkI" style="font-size:13px;color:var(--soft);margin:0 0 7px"></p><a id="apkB" class="btn"></a></div>
   <div class="row"><button type="button" id="out">Sair da conta</button></div>
 </div></dialog>
-<dialog id="prof" class="win"><div class="bar">Meu perfil</div><form class="in" id="pf">
+<dialog id="prof" class="win"><div class="bar"><span style="flex:1">Meu perfil</span><button type="button" id="pX" class="fx" aria-label="Fechar sem salvar"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><form class="in" id="pf">
   <label>Imagem de exibição</label><div id="pics"></div>
   <label for="file">Ou use uma foto sua</label><input id="file" type="file" accept="image/*">
   <label for="pNick">Apelido (nick)</label><input id="pNick" maxlength="900" autocomplete="off">
@@ -334,7 +336,7 @@ dialog .in{padding:4px 18px 18px;overflow:auto}
   <label>Cor do meu texto</label><div id="cols"></div>
   <label>Visual do app</label>
   <button type="button" id="per"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500c-4 1-8.500 5.500-10.500 9l2.500 2.500c3.500-2 8-6.500 9-10.500Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13.500c-2.500 0-4 1.500-4 4 0 1.500-1 2.500-2 3 4 1 8.500 0 8.500-4.500Z" fill="currentColor"/></svg><span>Temas, cores e fontes do app</span></button>
-  <div class="row"><button type="button" id="pX">Cancelar</button><button class="go">Salvar</button></div>
+  <div class="row"><button class="go">Salvar</button></div>
 </form></dialog>
 
 <script src="supabase.js"></script>

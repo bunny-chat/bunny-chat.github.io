@@ -180,7 +180,7 @@ function drawLog(stick){const L=$('log');if(!open)return;const end=stick||L.scro
   for(const m of ms){const eu=mine(m),w=eu?P:who(m.a),n=N(w),u=eu?'':` style="--u:${tom(m.a)}"`,bad=m.bad?` Não enviada.<button data-r="${esc(m.i)}">Tentar de novo</button>`:'';
     if(m.t-ult>9e5||new Date(m.t).toDateString()!==new Date(ult).toDateString()){fecha();h+=`<div class="dia">${dia(m.t)}</div>`}ult=m.t;
     if(m.k==='n'||m.k==='w'){fecha();h+=m.k==='n'?`<p class="m x">${eu?'Você chamou a atenção.':`<b class="qm"${u}>${n}</b> chamou a sua atenção!`}${bad}</p>`:`<p class="m x">${eu?'Você':`<b class="qm"${u}>${n}</b>`} mandou: ${esc(FX[m.x]||'uma cena')}${FX[m.x]?`<button data-w="${esc(m.x)}">Ver</button>`:''}${bad}</p>`;continue}
-    if(!ant||ant.a!==(eu?'eu':m.a)||m.t-ant.t>180000){fecha();h+=`<div class="gm${eu?' eu':''}"${u}>${eu||!grp?'':`<span class="gf">${picL(w)}</span>`}<div class="gb">${eu||!grp?'':`<small><b class="qm">${n}</b></small>`}`;ant={a:eu?'eu':m.a,t:m.t}}
+    if(!ant||ant.a!==(eu?'eu':m.a)||m.t-ant.t>180000){fecha();h+=`<div class="gm${eu?' eu':''}"${u}>${eu||!grp?'':`<button type="button" class="gf" data-pe="${esc(m.a)}" aria-label="Ver perfil de ${esc(bare(w.nick))}">${picL(w)}</button>`}<div class="gb">${eu||!grp?'':`<small><button type="button" class="qm" data-pe="${esc(m.a)}">${n}</button></small>`}`;ant={a:eu?'eu':m.a,t:m.t}}
     h+=m.d?'<p class="m apg">Mensagem apagada</p>':`<p class="m${!m.r&&(gid(m.x)||fid(m.x)||foto(m.x))?' so':''}" data-m="${esc(m.i)}" style="color:${COL[w.col]||COL[0]}">${m.r?cita(m.r):''}${gid(m.x)?gimg(gid(m.x)):fid(m.x)?fimg(fid(m.x)):foto(m.x)?fotoH(foto(m.x)):rich(m.x)}${bad}${rePil(m)}</p>`}
   fecha();if(!ms.length)h='<p class="m"><small>Nenhuma mensagem ainda. Diga oi!</small></p>';
   if(L._h!==h||L._c!==open){L.innerHTML=h;L._h=h;L._c=open}if(end)L.scrollTop=L.scrollHeight}
@@ -192,7 +192,7 @@ function go(c){if(open!==c){typing(false);$('txt').value=drafts[c]||'';open=c;cr
 const drafts={};
 
 /* ---------- effects ---------- */
-function shake(){snd.nud();const w=$('chat');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');navigator.vibrate?.([80,40,80,40,80])}
+let shT;function shake(){snd.nud();const w=$('chat');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');clearTimeout(shT);shT=setTimeout(()=>w.classList.remove('shake'),900);navigator.vibrate?.([80,40,80,40,80])}
 const FNOTE={beijos:[[880,0,.1],[1320,.08,.12],[880,.35,.1],[1320,.43,.12]],coelhos:[[523,0,.09],[784,.14,.09],[523,.28,.09],[784,.42,.09],[1047,.56,.2]],estrelas:[[1568,0,.3],[1319,.12,.3],[1047,.24,.3],[784,.36,.5]],fogos:[[180,0,.3],[120,.5,.35],[160,1,.4]],bolhas:[[400,0,.08],[600,.1,.08],[500,.25,.08],[800,.35,.1]],neve:[[1047,0,.5],[1319,.25,.5],[1568,.5,.8]],notas:[[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.15],[784,.6,.15],[1047,.75,.3]],globo:[[220,0,.12],[220,.25,.12],[330,.5,.12],[220,.75,.12],[440,1,.2]],risada:[[660,0,.09],[560,.13,.09],[660,.26,.09],[560,.39,.09],[660,.52,.09],[440,.65,.25]],partido:[[392,0,.35],[349,.35,.35],[311,.7,.35],[262,1.050,.8]],fantasma:[[300,0,.5],[420,.3,.5],[280,.7,.8]],foguete:[[120,0,.5],[240,.4,.5],[480,.8,.6]]};
 const CH={beijo:'<path d="M2 11C5 7 8 5 10 6.500q2 1.200 4 0C16 5 19 7 22 11c-3 6-7 8-10 8S5 17 2 11Z" fill="#e8264f"/><path d="M4 11.200q8 2.600 16 0-8 .200-16 0Z" fill="#7a0f28"/>',neve:'<g stroke="#e8f6ff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9 4l3 3 3-3M9 20l3-3 3 3"/></g>',bolha:'<circle cx="12" cy="12" r="11" fill="#bfe8ff" opacity=".28"/><circle cx="12" cy="12" r="10.500" fill="none" stroke="#e9f8ff" stroke-width="1"/><path d="M5 10a7 7 0 0 1 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',borb:'<path d="M12 12C8 2 1 3 2 9c.500 3.500 4 5 7 4-3 1-5 5-3 7.500C8 23 11.500 18 12 14c.500 4 4 9 6 6.500 2-2.500 0-6.500-3-7.500 3 1 6.500-.500 7-4 1-6-6-7-10 3Z"/><path d="M12 9v11" stroke="#222" stroke-width="1.600" stroke-linecap="round"/>',fant:'<path d="M12 1.500C6 1.500 4 6 4 11v11l2.700-2.500L9.300 22 12 19.500 14.700 22l2.600-2.500L20 22V11c0-5-2-9.500-8-9.500Z" fill="#fff" opacity=".94"/><circle cx="9.300" cy="10" r="1.600"/><circle cx="14.700" cy="10" r="1.600"/><ellipse cx="12" cy="14" rx="1.600" ry="2.200"/>',fog:'<path d="M8.500 16 5 21l4.500-1.500M15.500 16l3.500 5-4.500-1.500" fill="#e2530b"/><path d="M12 1c4.500 4 5 10 2.500 16h-5C7 11 7.500 5 12 1Z" fill="#f3f3f3" stroke="#888" stroke-width=".6"/><circle cx="12" cy="8.500" r="2.200" fill="#39b6d0"/><path d="M10 17.500h4L12 23Z" fill="#ffc23a"/>'};
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -429,6 +429,24 @@ $('gdF').onsubmit=async e=>{e.preventDefault();const c=$('gd').dataset.g,n=$('gd
 async function salaVai(on){const {error}=await sb.rpc('participar_sala',{p_entrar:on});if(error)return say('Não consegui agora. Tente de novo.');if(!on){shut(ALL);get(ALL).clear()}await sync();if(on)go(ALL);drawLog();paint()}
 const salaP=on=>confirmar(on?'Entrar na sala Todo mundo? Quem está nela vê você e o que você escrever ali. Você vê as mensagens a partir de agora.':'Sair da sala Todo mundo? Você deixa de ver as mensagens e de receber os avisos dela. Pode voltar quando quiser.',on?'Entrar':'Sair',()=>salaVai(on));
 $('oSai').onclick=()=>{pop();const c=cur();if(c===ALL)return salaP(!naSala());confirmar(`Sair do grupo ${who(c).nick}? Você deixa de receber as mensagens dele.`,'Sair',async()=>{const {error}=await sb.rpc('sair_do_grupo',{p_grupo:c.slice(2)});if(error)return say('Não consegui sair agora. Tente de novo.');shut(c);await syncSoc();paint()})};
+/* pessoas do grupo e perfil de cada uma */
+const euId=i=>i===me||i==='eu',stE=i=>euId(i)?LBL[st]:friend(i)||i===BOT||live.has(i)?LBL[stat(i)]:'';
+let gtC='';function drawGt(){const c=gtC,g=grs.get(c),l=(c===ALL?[...sala].filter(i=>i===me||people.has(i)):gente(c)).sort((x,y)=>(y===me)-(x===me)||live.has(y)-live.has(x)||byNick(x,y));
+  $('gtT').textContent=bare(who(c).nick);$('gtN').textContent=l.length===1?'1 pessoa':l.length+' pessoas';
+  $('gtL').innerHTML=l.map(i=>{const p=who(i),s=M(p),e=i===me?'você':i===g?.dona?'criou o grupo':stE(i).toLowerCase();return `<button type="button" class="ct" data-pe="${esc(i)}"><span class="pic ${i===me?st:stat(i)}">${pic(p)}</span><span><b class="cut">${N(p)}</b>${s?`<small class="cut">${s}</small>`:''}</span><em class="hr">${esc(e)}</em></button>`}).join('');
+  $('gtE').hidden=g?.dona!==me}
+function abreGt(c){gtC=c;drawGt();$('gt').showModal()}
+$('gtX').onclick=()=>$('gt').close();$('gt').onclick=e=>{if(e.target===$('gt'))return $('gt').close();const b=e.target.closest('[data-pe]');if(b)abrePe(b.dataset.pe)};$('gtE').onclick=()=>{const c=gtC;$('gt').close();abreGd(c)};
+let peI='';function drawPe(){const i=peI,eu=euId(i),p=who(eu?me||'eu':i),x=eu?P:p,s=M(x),z=amz.get(i),t=tocaDe(i),so=t?`${t.n} · ${t.a}`:x.song||'',e=stE(i);
+  $('peP').className='pic '+(eu?st:stat(i));$('peP').innerHTML=pic(x);$('peN').innerHTML=N(x);$('peM').innerHTML=s;$('peM').hidden=!s;$('peS').textContent=e;$('peS').hidden=!e;$('peO').textContent=so?'♫ '+so:'';$('peO').hidden=!so;
+  const b=(k,n,g)=>`<button type="button" data-pa="${k}" class="${g?'go':''}">${n}</button>`;
+  $('peB').innerHTML=eu?b('eu','Editar meu perfil',1):blk.has(i)?b('des','Desbloquear',1):i===BOT||friend(i)?(open===i?'':b('fala','Conversar',1))+b('mais','Mais opções'):z?.estado==='pedido'?(z.de===me?'<p class="tip">Pedido de amizade enviado.</p>':b('sim','Aceitar amizade',1)):b('add','Adicionar aos amigos',1)}
+function abrePe(i){if(i!==BOT&&!euId(i)&&!people.has(i))return say('Essa pessoa não está mais por aqui.');peI=i;$('peE').textContent='';drawPe();if(!$('pe').open)$('pe').showModal()}
+$('peX').onclick=()=>$('pe').close();$('pe').onclick=async e=>{if(e.target===$('pe'))return $('pe').close();const b=e.target.closest('[data-pa]');if(!b)return;const k=b.dataset.pa,i=peI,sai=()=>{$('pe').close();if($('gt').open)$('gt').close()};
+  if(k==='eu'){sai();return $('mePic').click()}if(k==='fala'){sai();return go(i)}if(k==='mais'){sai();return menuC(i)}
+  b.disabled=true;if(k==='des')await tune('bloquear',i,false);else if(k==='sim')await answer(i,true);else if(k==='add'){const q=await ask({p_id:i});$('peE').textContent=q?RES[q]||'':'Não consegui enviar agora. Tente de novo.'}
+  if(peI===i)drawPe();if($('gt').open)drawGt()};
+$('wAb').onclick=()=>{if(!open)return;pop();isG(open)||open===ALL?abreGt(open):abrePe(open)};
 /* apertar e segurar (ou botao direito) em um contato */
 let segT,segurou=false,segXY=null;function menuC(c){if(!db)return;segurou=true;navigator.vibrate?.(25);rotulos(c);$('mcP').innerHTML=`<span class="pic ${stat(c)}">${pic(who(c))}</span><span><b class="cut">${N(who(c))}</b><small>${isG(c)?`${gente(c).length} pessoas`:c===ALL?(naSala()?`${sala.size} ${sala.size===1?'pessoa':'pessoas'} na sala`:'Você não está nesta sala'):LBL[stat(c)]}</small></span>`;
   $('mcL').innerHTML='<button type="button" class="go" data-mc="">Abrir conversa</button>'+[...$('opts').children].filter(b=>!b.hidden).map(b=>`<button type="button" data-mc="${b.id}">${esc(b.textContent)}</button>`).join('');$('mc').dataset.c=c;mcAt=Date.now();if(open)rotulos(open);$('mc').showModal()}
@@ -522,6 +540,7 @@ $('ftS').onclick=async()=>{const f=ftB,c=ftConv;if(!f)return;if(c!==BOT&&!db)ret
 $('verX').onclick=()=>$('ver').close();$('ver').onclick=e=>{if(e.target===$('ver'))$('ver').close()};
 
 $('log').onclick=e=>{if(mmSeg){mmSeg=false;return}
+  const pe=e.target.closest('[data-pe]');if(pe)return abrePe(pe.dataset.pe);
   const x=e.target.closest('[data-rx]');if(x)return reage(x.dataset.rm,x.dataset.rx);
   const q=e.target.closest('[data-ir]');if(q){const a=[...$('log').querySelectorAll('[data-m]')].find(z=>z.dataset.m===q.dataset.ir);if(a){a.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});a.classList.remove('acha');void a.offsetWidth;a.classList.add('acha')}return}
   const g=e.target.closest('[data-ft]');if(g){const p=g.dataset.ft,u=fts.get(p);if(u){$('verI').src=u;$('verS').href=u;$('ver').showModal()}else if(u===null){fts.delete(p);drawLog()}return}
@@ -654,7 +673,7 @@ const painel=k=>{$('fmtT').querySelectorAll('[data-p]').forEach(b=>b.setAttribut
 painel('cor');
 function encolhe(v){$('me').classList.toggle('rec',v);$('jMin').setAttribute('aria-expanded',!v);$('jMin').setAttribute('aria-label',v?'Mostrar meu cartão':'Recolher meu cartão')}encolhe(store.get('cartao',false));
 $('jMin').onclick=()=>{const v=!$('me').classList.contains('rec');store.set('cartao',v);encolhe(v)};$('jMax').onclick=()=>$('mePic').click();
-$('jX').onclick=()=>{const m=$('me');m.classList.remove('nao');void m.offsetWidth;m.classList.add('nao')};
+$('jX').onclick=()=>{const m=$('me');m.classList.remove('nao');void m.offsetWidth;m.classList.add('nao');setTimeout(()=>m.classList.remove('nao'),450)};
 $('meNick').onclick=$('meMsg').onclick=()=>{$('mePic').click();$('pMsg').scrollIntoView({block:'center'})};
 $('lst').onchange=e=>{mini1=e.target.value==='1';store.set('compacta',mini1);drawList()};
 /* menu dos tres pontinhos e configuracoes */
