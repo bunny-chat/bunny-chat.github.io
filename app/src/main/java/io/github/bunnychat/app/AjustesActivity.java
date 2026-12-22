@@ -111,7 +111,7 @@ public class AjustesActivity extends Activity {
     }
 
     private void bunny() {
-        Intent i = new Intent(this, MainActivity.class).setAction(Intent.ACTION_VIEW);
+        Intent i = new Intent(this, MainActivity.class).setAction(Intent.ACTION_VIEW).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         if (link != null) i.setData(Uri.parse(link));
         startActivity(i);
         finish();

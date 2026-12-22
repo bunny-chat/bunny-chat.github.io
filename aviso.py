@@ -2,7 +2,8 @@
 import json, sys, time, urllib.request
 import websocket
 
-for _ in range(20):
+abas = []
+for _ in range(6):
     try:
         abas = json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=5))
         a = [x for x in abas if 'bunny-chat' in x.get('url', '')]

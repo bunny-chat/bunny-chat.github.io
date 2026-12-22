@@ -23,14 +23,15 @@ adb shell appops set $P SYSTEM_ALERT_WINDOW allow
 sleep 2
 toca "Testar a janelinha"
 adb shell input keyevent HOME
-sleep 5; foto 1-teste
-sleep 9
+sleep 3; for i in 1 2 3 4; do foto 1-teste$i; sleep 1; done
+adb logcat -d | grep -E ' bunny ' | tail -5 | tee -a /tmp/t/saida.txt
+sleep 6
 adb shell am start -W -n $P/.MainActivity
-sleep 12; foto 2-site
+sleep 15; foto 2-site; adb shell dumpsys activity activities | grep -E 'topResumed' | tee -a /tmp/t/saida.txt; adb shell cat /proc/net/unix | grep devtools | tee -a /tmp/t/saida.txt
 adb forward tcp:9222 localabstract:chrome_devtools_remote
 python3 aviso.py c-1 "oiee, tá aí? bora marcar o cinema de sábado" 4000 2>&1 | tee -a /tmp/t/saida.txt
 adb shell input keyevent HOME
-sleep 6; foto 3-de-verdade
+sleep 3; for i in 1 2 3; do foto 3-de-verdade$i; sleep 1; done
 adb shell dumpsys notification --noredact | grep -E "pkg=(io.github|com.android.chrome)|channel=" | head -8 | tee -a /tmp/t/saida.txt
 adb shell input tap 800 2150
 sleep 4; foto 4-tocou

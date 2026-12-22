@@ -26,7 +26,7 @@
                 <data android:scheme="https" android:host="bunny-chat.github.io" />
             </intent-filter>
         </activity>
-        <activity android:name=".AjustesActivity" android:exported="true" android:label="@string/janelinha" android:launchMode="singleTask">
+        <activity android:name=".AjustesActivity" android:exported="true" android:label="@string/janelinha" android:launchMode="singleTask" android:taskAffinity="">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

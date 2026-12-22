@@ -11,7 +11,7 @@ public class MainActivity extends LauncherActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         if (primeira() && !isFinishing()) {
-            startActivity(new Intent(this, AjustesActivity.class).putExtra("primeira", true).setData(null)
+            startActivity(new Intent(this, AjustesActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     .putExtra("link", getIntent().getDataString()));
             finish();
         }
