@@ -94,7 +94,7 @@ let ac;const beep=(notes,type='sine')=>{if(!ac||!P.snd)return;notes.forEach(([f,
 const snd={msg:()=>beep([[880,0,.16],[1175,.09,.3]]),in:()=>beep([[523,0,.2],[784,.12,.2],[1047,.24,.4]],'triangle'),nud:()=>beep([0,.09,.18,.27,.36].map(t=>[t%.18<.01?150:210,t,.1]),'square'),fx:()=>beep([[659,0,.2],[831,.1,.2],[988,.2,.2],[1319,.3,.5]],'triangle')};
 
 /* ---------- state ---------- */
-const ALL='*',BOT='teste';
+const ALL='*',BOT='teste';let cuida=store.get('cuida',false)===true;
 const BP={nick:'Robô de teste',nr:'[c=azul]Robô[/c] [b]de teste[/b]',msg:'Só você me vê. Teste tudo comigo!',sr:'★ [c=lima]Só você me vê.[/c] [a=roxo][c=branco] Teste tudo comigo! [/c][/a]',av:2,col:3,song:''};
 let P={nick:'',msg:'',song:'',av:1,col:0,img:'',snd:true,...store.get('som',{})};
 const sb=supabase.createClient('https://htkodjpxxhhyaoqimdod.supabase.co','sb_publishable_MFbqrsmMrb466YV31k3PXQ_e9v4-jEf');
@@ -106,7 +106,7 @@ const grs=new Map(),isG=c=>typeof c==='string'&&c.startsWith('g:'),GCOR=Object.v
 const gente=c=>[...(grs.get(c)?.m||[])],gOn=c=>gente(c).filter(i=>i!==me&&live.has(i)).length;
 const whoG=c=>{const g=grs.get(c);if(!g)return{nick:'Grupo',msg:'',g:0};return{nick:g.nome,msg:gente(c).filter(i=>i!==me).map(i=>who(i).nick).join(', ')||'Só você por enquanto',g:g.cor,grupo:true}};
 const who=c=>isG(c)?whoG(c):c===BOT?BP:c===ALL?{nick:'Todo mundo',msg:naSala()?'Conversa com a turma toda':'Sala aberta. Toque para entrar, se quiser',av:3}:c===me?P:people.get(c)||{nick:'Alguém',av:0};
-const friend=c=>amz.get(c)?.estado==='aceita',special=c=>c===ALL&&(naSala()||!db)||c===BOT||grs.has(c),vis=(c,m)=>(c!==ALL&&!isG(c))||!blk.has(m.a),quiet=c=>st==='bz'||mut.has(c);
+const friend=c=>amz.get(c)?.estado==='aceita',special=c=>c===ALL&&(naSala()||!db)||c===BOT&&cuida||grs.has(c),vis=(c,m)=>(c!==ALL&&!isG(c))||!blk.has(m.a),quiet=c=>st==='bz'||mut.has(c);
 const stat=c=>isG(c)?(gOn(c)?'on':'off'):c===BOT?'on':c===ALL?(naSala()?'on':'off'):live.get(c)?.st||'off';
 /* música do Spotify: a de cada amigo só vale enquanto ele aparece online */
 const sala=new Set(),naSala=()=>sala.has(me);
@@ -140,7 +140,7 @@ const asks=()=>[...amz].filter(([i,z])=>z.estado==='pedido'&&z.de!==me&&!blk.has
 const RK={on:0,aw:1,bz:2,off:3},norm=t=>bare(t).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();let busca='';
 const porSt=(a,b)=>(unread(b)>0)-(unread(a)>0)||RK[stat(a)]-RK[stat(b)]||byNick(a,b);
 function drawList(){
-  const am=[...people.keys()].filter(friend),ids=[...am,BOT],q=asks(),gs=[...grs.keys()].sort((a,b)=>(unread(b)>0)-(unread(a)>0)||byNick(a,b));let h='';
+  const am=[...people.keys()].filter(friend),ids=cuida?[...am,BOT]:am,q=asks(),gs=[...grs.keys()].sort((a,b)=>(unread(b)>0)-(unread(a)>0)||byNick(a,b));let h='';
   if(busca){const b=norm(busca),l=[...(db?[ALL]:[]),...gs,...ids].filter(c=>norm(who(c).nick+' '+(isG(c)?'':who(c).msg||'')+' '+(org.cats.find(k=>k.id===org.cat[c])?.n||'')).includes(b)).sort(porSt);h=l.map(row).join('')||'<p class="tip">Ninguém com esse nome na sua lista.</p>'}
   else{
     h=(q.length?`<h2>Querem ser seus amigos (${q.length})</h2>`+q.map(i=>mini(i,[['sim','Aceitar',1],['nao','Recusar']])).join(''):'');
@@ -292,7 +292,7 @@ let grT;const reGr=()=>{clearTimeout(grT);grT=setTimeout(async()=>{const tinha=n
 let orgT;const saveOrg=()=>{store.set('org',org);paint();if(!db)return;clearTimeout(orgT);orgT=setTimeout(async()=>{const {error}=await sb.from('organizacao').upsert({quem:me,dados:org});if(error)say('A organização da lista não foi salva. Tente de novo.')},500)};
 const okOrg=d=>({gol:d?.gol!==false,cob:d?.cob!==false,pal:Array.isArray(d?.pal)?d.pal.filter(x=>typeof x==='string').map(x=>x.slice(0,40)).slice(0,100):[],fav:Array.isArray(d?.fav)?d.fav.filter(x=>typeof x==='string').slice(0,300):[],cats:Array.isArray(d?.cats)?d.cats.filter(k=>k&&typeof k.id==='string'&&typeof k.n==='string').map(k=>({id:k.id,n:k.n.slice(0,24),cor:(k.cor|0)%12})).slice(0,20):[],cat:d?.cat&&typeof d.cat==='object'?Object.fromEntries(Object.entries(d.cat).filter(([,v])=>typeof v==='string')):{},modo:d?.modo==='categoria'?'categoria':'status',fech:Array.isArray(d?.fech)?d.fech.filter(x=>typeof x==='string').slice(0,40):[]});
 async function syncSoc(){const R=await Promise.all(['amizades','bloqueios','silenciados','presenca','grupos','grupo_membros','organizacao','tocando','sala'].map(t=>sb.from(t).select('*').limit(1000)));if(R.some(x=>x.error))return false;
-  amz.clear();R[0].data.forEach(setAmz);blk.clear();R[1].data.forEach(d=>blk.add(d.alvo));mut.clear();R[2].data.forEach(d=>mut.add(d.alvo));{const q=store.get('robo',{});if(q.b)blk.add(BOT);if(q.m)mut.add(BOT)}live.clear();R[3].data.forEach(d=>setPres(d.id,d.status));sala.clear();R[8].data.forEach(d=>d.ativo&&sala.add(d.pessoa));if(db&&!naSala()&&tabs.includes(ALL))setTimeout(()=>shut(ALL));toca.clear();R[7].data.forEach(setT);grs.clear();R[4].data.forEach(g=>grs.set('g:'+g.id,{nome:String(g.nome),cor:g.cor|0,dona:g.dona,m:new Set()}));R[5].data.forEach(x=>{if(x.ativo)grs.get('g:'+x.grupo)?.m.add(x.pessoa)});if(R[6].data[0]&&!orgT){org=okOrg(R[6].data[0].dados);guardaPal()}return true}
+  amz.clear();R[0].data.forEach(setAmz);blk.clear();R[1].data.forEach(d=>blk.add(d.alvo));mut.clear();R[2].data.forEach(d=>mut.add(d.alvo));{const q=store.get('robo',{});if(cuida&&q.b)blk.add(BOT);if(cuida&&q.m)mut.add(BOT)}live.clear();R[3].data.forEach(d=>setPres(d.id,d.status));sala.clear();R[8].data.forEach(d=>d.ativo&&sala.add(d.pessoa));if(db&&!naSala()&&tabs.includes(ALL))setTimeout(()=>shut(ALL));toca.clear();R[7].data.forEach(setT);grs.clear();R[4].data.forEach(g=>grs.set('g:'+g.id,{nome:String(g.nome),cor:g.cor|0,dona:g.dona,m:new Set()}));R[5].data.forEach(x=>{if(x.ativo)grs.get('g:'+x.grupo)?.m.add(x.pessoa)});if(R[6].data[0]&&!orgT){org=okOrg(R[6].data[0].dados);guardaPal()}return true}
 const place=d=>d.grupo?'g:'+d.grupo:d.para===null?ALL:d.de===me?d.para:d.de;
 const toM=d=>({i:d.id,t:Date.parse(d.criado_em)||Date.now(),k:String(d.tipo),x:String(d.texto),a:d.de,r:d.resposta||'',d:!!d.apagada});
 async function sync(){
@@ -388,7 +388,7 @@ async function pushCheck(){const want=store.get('push',null);
   if(want!==null||store.get('pushAdiado',0)>Date.now()-6048e5)return;
   if(canPush&&Notification.permission!=='denied'){$('pushT').textContent='Quer receber as mensagens mesmo com o /bunny fechado?';$('push').hidden=false}
   else if(iOS&&!inst){$('pushT').textContent='Para receber avisos no iPhone, toque em Compartilhar, depois em Adicionar à Tela de Início, e abra pelo ícone.';$('pushB').hidden=true;$('push').hidden=false}}
-$('pushB').onclick=async()=>{$('pushB').disabled=true;const m=await pushOn();$('pushB').disabled=false;$('push').hidden=!m;if(m)$('pushT').textContent=m;else toast(BOT,'<b>Avisos ligados!</b><br>Agora dá para fechar o app tranquila.')};
+$('pushB').onclick=async()=>{$('pushB').disabled=true;const m=await pushOn();$('pushB').disabled=false;$('push').hidden=!m;if(m)$('pushT').textContent=m;else if(cuida)toast(BOT,'<b>Avisos ligados!</b><br>Agora dá para fechar o app sem perder nada.');else say('Avisos ligados! Agora dá para fechar o app sem perder nada.')};
 $('pushN').onclick=()=>{store.set('pushAdiado',Date.now());$('push').hidden=true};
 $('ntfT').onclick=async()=>{const {data,error}=await sb.rpc('testar_aviso');$('ntfM').textContent=error?'Não consegui agora. Tente de novo.':data==='sem_avisos'?'Ligue os avisos primeiro.':data==='espere'?'Espere uns segundos e toque de novo.':'Bloqueie o celular agora. O aviso chega em 10 segundos. Se não aparecer, libere as notificações do /bunny na tela de bloqueio, nas configurações do celular.'};
 $('cpl').onchange=e=>{store.set('capaLista',e.target.checked);drawCp()};
@@ -396,7 +396,7 @@ $('jnl').onchange=e=>store.set('janelinha',e.target.checked);
 $('mz').onchange=e=>store.set('minz',e.target.checked);
 $('ntf').onchange=async e=>{const on=e.target.checked;soMeu();$('ntfM').textContent=on?'Ativando…':'';if(on){const m=await pushOn();$('ntfM').textContent=m||'Avisos ligados neste aparelho.';if(m){e.target.checked=false;soMeu()}else $('push').hidden=true}else await pushOff()};
 let goTo=location.hash.startsWith('#c-')?decodeURIComponent(location.hash.slice(3)):'';
-const goPush=()=>{if(goTo&&db&&(goTo===ALL&&naSala()||goTo===BOT||grs.has(goTo)||friend(goTo)))go(goTo);if(db)goTo=''};
+const goPush=()=>{if(goTo&&db&&(goTo===ALL&&naSala()||goTo===BOT&&cuida||grs.has(goTo)||friend(goTo)))go(goTo);if(db)goTo=''};
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.abrir==='string'){goTo=e.data.abrir;goPush()}});
 const cvL=location.hash.match(/^#convite-([A-Za-z0-9]{10})$/)?.[1]||'';
 if(location.hash)history.replaceState(null,'',location.pathname);
@@ -406,7 +406,7 @@ if(location.hash)history.replaceState(null,'',location.pathname);
 if(!still){const q=new Image();q.src='coelhinha-hd.webp';q.decode().then(()=>document.querySelectorAll('.toy img').forEach(x=>x.src=q.src)).catch(()=>{})}
 const t0=performance.now();let abriu=false;function fimAbre(min){if(abriu)return;abriu=true;setTimeout(()=>{const a=$('abre');a.classList.add('vai');setTimeout(()=>a.remove(),still?0:480)},Math.max(0,min-(performance.now()-t0)))}
 $('abre').onclick=()=>fimAbre(0);setTimeout(()=>fimAbre(0),5000);
-function start(){if(started)return;started=true;$('login').hidden=true;$('app').hidden=false;drawMe();if(innerWidth>719)go(tabs.at(-1)&&special(tabs.at(-1))?tabs.at(-1):BOT);drawList();connect()}
+function start(){if(started)return;started=true;$('login').hidden=true;$('app').hidden=false;drawMe();if(innerWidth>719){const t=tabs.at(-1);if(t&&special(t))go(t);else if(cuida)go(BOT)}drawList();connect()}
 async function enter(){const {data}=await sb.auth.getSession();if(!data.session){fimAbre(1100);return false}me=data.session.user.id;start();return true}
 
 /* ---------- controls ---------- */
@@ -424,7 +424,7 @@ $('enter').onsubmit=async e=>{e.preventDefault();const b=$('goB'),email=$('mail'
     if(!msg){st=$('st0').value;$('pw').value='';if(await enter())snd.in()}
   }catch{msg='Sem conexão. Confira sua internet.'}
   b.disabled=false;$('err').textContent=msg};
-const sairConta=async()=>{await spTira();await pushOff();store.set('push',null);store.set('abas',[]);try{await caches.delete('figurinhas-v1');await caches.delete('fotos-v1');await caches.delete('rostos-v1');await caches.delete('protecao-v1')}catch{}if(db){await sb.rpc('minimizar',{p_aparelho:apar,p_sessao:sess,p_status:null}).then(()=>{},()=>{});await sb.rpc('bater',{p_sessao:sess,p_status:'off'}).then(()=>{},()=>{})}await sb.auth.signOut({scope:'local'});location.reload()};
+const sairConta=async()=>{await spTira();await pushOff();store.set('push',null);store.set('abas',[]);store.set('cuida',false);try{await caches.delete('figurinhas-v1');await caches.delete('fotos-v1');await caches.delete('rostos-v1');await caches.delete('protecao-v1')}catch{}if(db){await sb.rpc('minimizar',{p_aparelho:apar,p_sessao:sess,p_status:null}).then(()=>{},()=>{});await sb.rpc('bater',{p_sessao:sess,p_status:'off'}).then(()=>{},()=>{})}await sb.auth.signOut({scope:'local'});location.reload()};
 $('out').onclick=()=>confirmar('Sair da sua conta neste aparelho? Suas conversas continuam salvas. Para voltar, é só entrar com o seu e-mail e a sua senha.','Sair',sairConta);
 addEventListener('pointerdown',()=>{try{ac??=new (window.AudioContext||webkitAudioContext)();ac.state==='suspended'&&ac.resume()}catch{}});
 $('filt').onclick=e=>{const b=e.target.closest('[data-fl]');if(b){filtro=b.dataset.fl;drawList()}};
@@ -746,10 +746,10 @@ $('cfgB').onclick=()=>{$('lst').checked=mini1;$('snd').checked=!!P.snd;$('cpl').
 $('cfgX').onclick=()=>$('cfg').close();$('snd').onchange=e=>{P.snd=e.target.checked;store.set('som',{snd:P.snd});if(P.snd)snd.msg()};
 $('per').onclick=()=>{drawW();$('jan').showModal()};
 /* codigo de recuperacao da senha */
-let cuida=false;
+
 /* testes e ajuste da janelinha: so para quem cuida do app; no navegador, todos veem o link para baixar */
 function soMeu(){$('ntfT').hidden=!cuida||!$('ntf').checked;$('apkW').hidden=!/Android/.test(navigator.userAgent)||TWA&&!cuida}
-async function conta(){const {data,error}=await sb.rpc('minha_conta');if(error||!data)return;cuida=!!data.cuida;nDen=data.denuncias|0;soMeu();soConta();if(data.suspensa)return suspende(data.suspensa);if(data.existe===false){await sb.auth.signOut({scope:'local'});return location.reload()}if(data.regras===false)depois(pedeRegras);else if(data.recado)depois(()=>recado(data.recado));$('rcB').textContent=data.recuperacao?'Gerar um código novo':'Criar código';$('rcI').textContent=data.recuperacao?'Você já tem um código. Se perdeu, gere outro: o antigo deixa de valer.':'Sem ele, não dá para trocar a senha se você esquecer.';
+async function conta(){const {data,error}=await sb.rpc('minha_conta');if(error||!data)return;{const v=cuida;cuida=!!data.cuida;store.set('cuida',cuida);if(!cuida)shut(BOT);if(v!==cuida)paint()}nDen=data.denuncias|0;soMeu();soConta();if(data.suspensa)return suspende(data.suspensa);if(data.existe===false){await sb.auth.signOut({scope:'local'});return location.reload()}if(data.regras===false)depois(pedeRegras);else if(data.recado)depois(()=>recado(data.recado));$('rcB').textContent=data.recuperacao?'Gerar um código novo':'Criar código';$('rcI').textContent=data.recuperacao?'Você já tem um código. Se perdeu, gere outro: o antigo deixa de valer.':'Sem ele, não dá para trocar a senha se você esquecer.';
   $('recW').hidden=data.recuperacao||store.get('recAdiado',0)>Date.now()-2592e5}
 function mostraCod(t,c){$('codT').textContent=t;$('codV').textContent=c;$('codM').textContent='';$('cod').showModal()}
 async function criaCod(){const {data,error}=await sb.rpc('gerar_recuperacao');if(error)return say('Não consegui criar o código agora. Tente de novo.');$('recW').hidden=true;mostraCod('Guarde este código em um lugar seguro, fora do /bunny. Com ele e o seu e-mail, você cria uma senha nova se esquecer a atual. Ele só aparece agora e vale uma vez.',data);conta()}
