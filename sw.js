@@ -1,5 +1,5 @@
 // Guarda só os arquivos do app, nunca as conversas. Sempre tenta a versão nova primeiro.
-const C='app-v49',F=['./','index.html','app.js','cenas.js','visual.css','supabase.js','manifest.webmanifest','toy-192.png','coelha-cromo.jpg','coelhinha-hd.webp','coelhinha-hd-parada.webp','vidro-noite.jpg','vidro-dia.jpg','cromo-noite.jpg','cromo-dia.jpg'];
+const C='app-v50',F=['./','index.html','app.js','cenas.js','visual.css','supabase.js','manifest.webmanifest','toy-192.png','coelha-cromo.jpg','coelhinha-hd.webp','coelhinha-hd-parada.webp','vidro-noite.jpg','vidro-dia.jpg','cromo-noite.jpg','cromo-dia.jpg'];
 addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))));skipWaiting()});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('app-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/\.apk$|\/\.well-known\//.test(u.pathname))return;
