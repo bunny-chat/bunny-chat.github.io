@@ -783,7 +783,7 @@ $('reg').addEventListener('cancel',e=>{if(regOb)e.preventDefault()});$('reg').ad
 $('regY').onclick=async()=>{if(!regOb)return $('reg').close();if(!$('rg18').checked||!$('rgRe').checked){$('regE').textContent='Marque as duas opções para continuar.';return}
   $('regY').disabled=true;const {error}=await sb.rpc('aceitar_regras').then(r=>r,()=>({error:1}));$('regY').disabled=false;if(error){$('regE').textContent='Não consegui salvar agora. Tente de novo.';return}regOb=false;$('reg').close();conta()};
 $('regN').onclick=()=>confirmar('Sair da sua conta neste aparelho? As regras aparecem de novo quando você voltar.','Sair',sairConta);
-$('acL').onclick=e=>{e.preventDefault();regras(false)};$('cRe').onclick=()=>regras(false);
+$('acL').onclick=e=>{e.preventDefault();regras(false)};$('cRg').onclick=()=>regras(false);
 /* recados de quem cuida, e conta suspensa */
 let rcdF=null;function recado(r){if($('rcd').open)return;$('rcdT').textContent='Recado do /bunny';$('rcdP').textContent=r.texto;$('rcdY').textContent='Entendi';rcdF=async()=>{$('rcd').close();const {error}=await sb.rpc('recado_visto',{p_id:r.id});if(!error)conta()};abreD('rcd')}
 let presa=false;function suspende(ate){if(presa)return;presa=true;clearTimeout(trying);document.querySelectorAll('dialog[open]').forEach(d=>{if(d.id==='reg')regOb=false;d.close()});db=null;if(room){sb.removeChannel(room);room=null}
