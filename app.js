@@ -271,7 +271,7 @@ function scene(k){const nt=FNOTE[k];nt?beep(nt,'triangle'):snd.fx();if(still||!F
 function toast(c,html){if(!store.get('janelinha',true))return;const b=document.createElement('div'),f=()=>{clearTimeout(t);b.classList.add('bye');setTimeout(()=>b.remove(),still?0:260)},abre=()=>{f();if(special(c)||friend(c)){go(c);return true}openAdd()};b.className='pp';b.setAttribute('role','status');
   b.innerHTML=`<div class="ph"><img src="toy-192.png" alt=""><span>/bunny</span><button type="button" class="px" aria-label="Fechar aviso">${S(12,'<path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')}</button></div><button type="button" class="pb"><span class="pic ${stat(c)}">${pic(who(c))}</span><span>${html}</span></button>${c===BOT||!friend(c)&&c!==ALL&&!isG(c)?'':'<button type="button" class="po">Opções</button>'}`;
   b.querySelector('.px').onclick=f;b.querySelector('.pb').onclick=abre;const o=b.querySelector('.po');if(o)o.onclick=()=>{if(abre()&&$('opts').hidden)setTimeout(()=>pop('opts'),60)};
-  $('toasts').append(b);const l=[...$('toasts').children].filter(x=>!x.classList.contains('bye'));if(l.length>(innerWidth>719?5:2))l[0].remove();let t=setTimeout(f,innerWidth>719?7000:4500);b.onpointerenter=()=>clearTimeout(t);b.onpointerleave=()=>{clearTimeout(t);t=setTimeout(f,3000)}}
+  $('toasts').append(b);const l=[...$('toasts').children].filter(x=>!x.id&&!x.classList.contains('bye'));if(l.length>(innerWidth>719?5:2))l[0].remove();let t=setTimeout(f,innerWidth>719?7000:4500);b.onpointerenter=()=>clearTimeout(t);b.onpointerleave=()=>{clearTimeout(t);t=setTimeout(f,3000)}}
 function arrive(c,m){if(mine(m)||!vis(c,m)||quiet(c))return;const n=N(who(m.a));
   if(m.k==='n'){if(!seen(c)&&c!==open)go(c);shake()}
   else if(m.k==='w'){if(open===c)scene(m.x);else{snd.msg();toast(c,`${n} mandou uma cena`)}}
@@ -428,6 +428,7 @@ $('ntf').onchange=async e=>{const on=e.target.checked;soMeu();$('ntfM').textCont
 let goTo=location.hash.startsWith('#c-')?decodeURIComponent(location.hash.slice(3)):'';
 const goPush=()=>{if(goTo&&db&&(goTo===ALL&&naSala()||goTo===BOT&&cuida||grs.has(goTo)||friend(goTo)))go(goTo);if(db)goTo=''};
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.abrir==='string'){goTo=e.data.abrir;goPush()}});
+try{const r=JSON.parse(sessionStorage.getItem('volta'));sessionStorage.removeItem('volta');if(r){Object.assign(drafts,r.d);goTo||=r.o||''}}catch{}
 const cvL=location.hash.match(/^#convite-([A-Za-z0-9]{10})$/)?.[1]||'';
 if(location.hash)history.replaceState(null,'',location.pathname);
 
@@ -945,6 +946,19 @@ $('excF').onsubmit=async e=>{e.preventDefault();$('excE').textContent='';$('excY
   if(error){let q='';try{q=(await error.context.json()).erro}catch{}$('excE').textContent={senha:'A senha não confere.',espere:'Muitas tentativas. Espere um pouco.',cuida:'Você cuida do /bunny. Passe esse cuidado para outra pessoa antes.'}[q]||'Não consegui agora. Tente de novo.';return}
   const f=()=>{try{localStorage.clear()}catch{}};addEventListener('pagehide',f);await sairConta()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- versao nova: compara com a que esta no site e oferece atualizar ---------- */
+const VER=57;let novaT=0,novaX=0,novaN=0;
+function atualiza(){store.set('atualizou',{v:novaN,t:Date.now()});try{sessionStorage.setItem('volta',JSON.stringify({d:drafts,o:open||''}))}catch{}location.reload()}
+function mostraNova(){if(document.getElementById('nova')||novaX>Date.now())return;const b=document.createElement('div');b.className='pp';b.id='nova';b.setAttribute('role','status');
+  b.innerHTML=`<div class="ph"><img src="toy-192.png" alt=""><span>/bunny</span><button type="button" class="px" aria-label="Agora não">${S(12,'<path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')}</button></div><div class="nv"><b>Chegou uma versão nova!</b><p>Toque em Atualizar, ou feche o app e abra de novo.</p><button type="button" class="go">Atualizar</button></div>`;
+  b.querySelector('.px').onclick=()=>{novaX=Date.now()+36e5;b.remove()};b.querySelector('.go').onclick=e=>{e.target.disabled=true;e.target.textContent='Atualizando…';atualiza()};$('toasts').prepend(b)}
+async function procuraNova(){if(Date.now()-novaT<45000)return;novaT=Date.now();try{
+  const r=await fetch('sw.js?v='+novaT,{cache:'no-store'});if(!r.ok)return;const v=+(/app-v(\d+)/.exec(await r.text())||[])[1]||0;if(v<=VER)return;
+  const a=store.get('atualizou',{});if(a.v===v&&Date.now()-a.t<6e5)return;const outra=v!==novaN;novaN=v;navigator.serviceWorker?.getRegistration().then(g=>g?.update()).catch(()=>{});
+  mostraNova();
+  if(outra&&document.hidden&&store.get('avisouV',0)<v&&await curSub()&&Notification.permission==='granted'){store.set('avisouV',v);(await navigator.serviceWorker.getRegistration())?.showNotification('Chegou uma versão nova do /bunny',{body:'Toque para atualizar, ou feche o app e abra de novo.',icon:'toy-192.png',badge:'selo.png',tag:'versao',silent:true,data:{conversa:''}})}
+}catch{}}
+setTimeout(procuraNova,20000);setInterval(procuraNova,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)procuraNova()});addEventListener('online',procuraNova);
 if(cvL){mode(true);$('inv').value=cvL.toUpperCase()}
 enter().catch(()=>fimAbre(0));
 }
