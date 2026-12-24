@@ -1001,7 +1001,7 @@ $('excF').onsubmit=async e=>{e.preventDefault();$('excE').textContent='';$('excY
   const f=()=>{try{localStorage.clear()}catch{}};addEventListener('pagehide',f);await sairConta()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- versao nova: compara com a que esta no site e oferece atualizar ---------- */
-const VER=60;let novaT=0,novaX=0,novaN=0;
+const VER=61;let novaT=0,novaX=0,novaN=0;
 function atualiza(){store.set('atualizou',{v:novaN,t:Date.now()});try{sessionStorage.setItem('volta',JSON.stringify({d:drafts,o:open||''}))}catch{}location.reload()}
 function mostraNova(){if(document.getElementById('nova')||novaX>Date.now())return;const b=document.createElement('div');b.className='pp';b.id='nova';b.setAttribute('role','status');
   b.innerHTML=`<div class="ph"><img src="toy-192.png" alt=""><span>/bunny</span><button type="button" class="px" aria-label="Agora não">${S(12,'<path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')}</button></div><div class="nv"><b>Chegou uma versão nova!</b><p>Toque em Atualizar, ou feche o app e abra de novo.</p><button type="button" class="go">Atualizar</button></div>`;
