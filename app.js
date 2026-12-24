@@ -60,7 +60,34 @@ Object.assign(EM,{
  '(cd)':S(24,'<circle cx="12" cy="12" r="10.500" fill="#d5dbe8" stroke="#6d7690"/><path d="M12 12 4 5a10.500 10.500 0 0 1 6-3.300Z" fill="#ff9dd0"/><path d="m12 12 8 7a10.500 10.500 0 0 1-6 3.300Z" fill="#8fe0ff"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="#6d7690"/>'),
  '(cafe)':S(24,'<path d="M4 9h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff" stroke="#555"/><path d="M17 11h2a2.500 2.500 0 0 1 0 5h-2" fill="none" stroke="#555" stroke-width="1.600"/><path d="M5 10h11v2H5Z" fill="#7a4a24"/><path d="M8 6q-1-2 0-4M12 6q-1-2 0-4" fill="none" stroke="#c9a88c" stroke-width="1.400"/>'),
  '</3':S(24,'<path d="M11 20C3 14 2 9 3 6c1.500-4 6-4 8-1l-2 4 3 3-2 3Z" fill="#8d2745"/><path d="M13.500 20C21 14 22 9 21 6c-1.500-4-6-4-8-1l-1.500 4 3 3-2 3Z" fill="#c23a62"/>')});
-const EK=Object.keys(EM),ERE=new RegExp('('+[...EK].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[()*+?.\\^$|]/g,'\\$&')).join('|')+')','g');
+/* atalhos iguais aos do MSN Messenger; os antigos do /bunny (EV) continuam valendo nas mensagens e reações já enviadas */
+const EV=Object.keys(EM),em=x=>`<span class="eu">${x}</span>`;
+const MSN={':)':EM[':)'],':D':EM[':D'],':O':EM[':O'],':P':EM[':P'],';)':EM[';)'],':(':EM[':('],':S':EM[':S'],':|':EM[':|'],":'(":EM[":'("],':$':EM[':$'],'(H)':EM['8)'],':@':EM[':@'],'(A)':EM['(anjo)'],'(6)':EM['(diabo)'],
+ ':-#':face(eye+'<path d="M7 15.500h10" stroke="#222" stroke-width="1.700"/><path d="M8.500 13.300v4.400M11 13.300v4.400M13.500 13.300v4.400M16 13.300v4.400" stroke="#222" stroke-width="1.200"/>'),
+ '8o|':face(eye+ln('M5 7l5 1.500M19 7l-5 1.500')+'<rect x="6" y="13" width="12" height="5.500" rx="1.500" fill="#fff" stroke="#222" stroke-width="1.300"/><path d="M6 15.700h12M9 13v5.500M12 13v5.500M15 13v5.500" stroke="#222"/>'),
+ '8-|':face('<circle cx="8" cy="10" r="1.400"/><circle cx="16" cy="10" r="1.400"/><g fill="#fff" fill-opacity=".5" stroke="#222" stroke-width="1.400"><circle cx="7.800" cy="10" r="3.500"/><circle cx="16.200" cy="10" r="3.500"/></g>'+ln('M11 10h2M9 16.500h6')),
+ '^o)':face(eye+ln('M5 7q2.500-3 5.500-.5M14 8.500h5M8 17q5 0 8-2.500')),
+ ':-*':face(eye+ln('M10 16h4')+'<path d="M15 22c-1-3 0-6 1.500-7.500l4-1.500 1 2.500-3 1.500 3 1-1 3Z" fill="#ffe59a" stroke="#a96f00"/>'),
+ '+o(':face(ln('M5.500 9l4 1.500M18.500 9l-4 1.500M7 17q2-3 4-1t4 0 2-.5')+'<path d="M15 14.500q4 0 3.500 5l-4-1Z" fill="#7bbf3a"/>','#b9dc5a'),
+ ':^)':face(eye+ln('M5.500 6.500q2.500-2 5 0M13.500 6.500q2.500-2 5 0M9 17q3-2 6 0M12 11l-1.500 3H12')),
+ '*-)':face(ln('M5.500 7q2.500-2 5 0M14 7.500h5M9 16.500q3-1.500 6 .5')+'<circle cx="9" cy="9.700" r="1.600"/><circle cx="17" cy="9.700" r="1.600"/><path d="M7 23c-1.500-2-1-4 .5-5l3.500.5v2.500l3 .5v1.500Z" fill="#ffe59a" stroke="#a96f00"/>'),
+ '<:o)':face('<path d="M7 5.500 14.500-.2l2 6.700Z" fill="#ff4f9a" stroke="#8d1748"/><path d="m10 3.300 4 3" stroke="#fff" stroke-width="1.300"/><circle cx="8" cy="11" r="1.600"/><circle cx="16" cy="11" r="1.600"/><path d="M7 14h10q-1 6-5 6t-5-6Z" fill="#7a1f1f"/>'),
+ '8-)':face('<g fill="#fff" stroke="#222" stroke-width="1.200"><circle cx="8" cy="10" r="3"/><circle cx="16" cy="10" r="3"/></g><circle cx="8.600" cy="8.300" r="1.300"/><circle cx="16.600" cy="8.300" r="1.300"/>'+ln('M8 17h8')),
+ '|-)':EM['|-)'],'(L)':EM['<3'],'(U)':EM['</3'],'(K)':em('💋'),'(F)':em('🌹'),'(W)':em('🥀'),'(G)':em('🎁'),'(Y)':em('👍'),'(N)':em('👎'),'(h5)':em('🙌'),'(yn)':em('🤞'),'({)':em('🤗'),'(})':em('🤗'),'(X)':em('👩'),'(Z)':em('👨'),
+ "('.')":EM['(coelha)'],'(@)':EM['(gato)'],'(&)':em('🐶'),':-[':em('🦇'),'(sn)':em('🐌'),'(tu)':em('🐢'),'(bah)':em('🐑'),'(nah)':em('🐐'),
+ '(*)':EM['(estrela)'],'(S)':EM['(lua)'],'(#)':em('☀️'),'(R)':EM['(arco)'],'(st)':em('⛈️'),'(li)':em('⚡'),'(um)':em('☂️'),'(ip)':em('🏝️'),
+ '(C)':EM['(cafe)'],'(B)':em('🍺'),'(D)':em('🍸'),'(^)':em('🎂'),'(pi)':em('🍕'),'(pl)':em('🍽️'),'(||)':em('🥣'),
+ '(8)':EM['(nota)'],'(~)':em('🎞️'),'(P)':em('📷'),'(T)':em('☎️'),'(mp)':em('📱'),'(co)':em('💻'),'(E)':em('✉️'),'(I)':em('💡'),'(O)':em('🕒'),'(mo)':em('💰'),'(so)':em('⚽'),'(au)':em('🚗'),'(ap)':em('✈️'),'(xx)':em('🎮'),'(ci)':em('🚬'),
+ '(%)':S(24,'<g fill="none" stroke="#8a93a8" stroke-width="2.600"><circle cx="6.500" cy="15" r="4.800"/><circle cx="17.500" cy="15" r="4.800"/><path d="M8 10q4-6 8 0" stroke-width="1.800" stroke-dasharray="2 1.200"/></g>'),
+ '(brb)':S(24,'<rect x="1" y="6" width="22" height="12" rx="3" fill="#ff4f9a" stroke="#8d1748"/><path d="M4 9v6h1.800q1.400 0 1.400-1.500T5.800 12H4h1.500q1.300 0 1.300-1.500T5.500 9ZM10 15V9h1.800q1.500 0 1.500 1.700t-1.500 1.700H10M12 12.400l1.500 2.600M16.500 9v6h1.800q1.400 0 1.400-1.500T18.300 12h-1.800H18q1.300 0 1.300-1.500T18 9Z" fill="none" stroke="#fff" stroke-width="1.200"/>'),
+ '(M)':S(24,'<rect x="2" y="3" width="20" height="16" rx="5" fill="#ff7eb0" stroke="#8d1748"/><path d="M7 18v5l6-4Z" fill="#ff7eb0" stroke="#8d1748"/><path d="M12 15.500c-4-3-4.500-4.800-4-6.200.8-1.800 3-1.500 4 .3 1-1.800 3.200-2.100 4-.3.500 1.400 0 3.200-4 6.200Z" fill="#fff"/>')};
+Object.assign(EM,MSN);
+/* o MSN aceitava com nariz, sem nariz, maiúscula e minúscula */
+const EN={};for(const k in EM)EN[k.toLowerCase()]=k;for(const k of[':)',':D',':O',':P',';)',':(',':S',':|',':$',':@'])EN[(k[0]+'-'+k.slice(1)).toLowerCase()]=k;EN[':[']=':-[';EN[':’(']=EN[':‘(']=":'(";EN['(’.’)']=EN['(‘.’)']="('.')";
+const EK=[...Object.keys(MSN),'(coelha)','(cd)','(caveira)','(flor)','^_^','x_x',':*'].filter(k=>k!=='(coelha)');
+const ERE=new RegExp('('+Object.keys(EN).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[()*+?.\\^$|[\]{}]/g,'\\$&')).join('|')+')','gi');
+/* não troca hora, link, "amigo(a)", "aluno(s)" nem ":Dia" */
+const ePula=(t,k,i)=>{const a=t[i-1]||'',d=t[i+k.length]||'',u=k[k.length-1];return/^[8:;x|]/i.test(k)&&/[\w/]/.test(a)||/^\([aoseranmx]\)$/.test(k)&&/[A-Za-zÀ-ÿ]/.test(a)||/[a-z]/i.test(u)&&/[A-Za-zÀ-ÿ]/.test(d)&&d.toLowerCase()!==u.toLowerCase()};
 const EMJ={Carinhas:'😀 😃 😄 😁 😆 😅 😂 🤣 🥹 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😚 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🫢 🤫 🤔 🫡 🤐 🤨 😐 😶 🫥 😏 😒 🙄 😬 🤥 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 🥸 😎 🤓 🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 🤬 😈 👿 💀 💩 🤡 👹 👻 👽 👾 🤖',
  Amor:'💗 💖 💘 💝 💓 💞 💕 💌 ❣️ 💔 ❤️ 🧡 💛 💚 💙 💜 🤎 🖤 🤍 🩷 🩵 🩶 ❤️‍🔥 ❤️‍🩹 💋 💍 💐 🌹 🫶 😻 👩‍❤️‍👩 👩‍❤️‍💋‍👩 👨‍❤️‍👨 💑 💏 🏳️‍🌈 🏳️‍⚧️',
  Gestos:'👋 🤚 ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 👍 👎 ✊ 👊 👏 🙌 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 👀 👁️ 👅 👄 🧠 🙈 🙉 🙊 💃 🕺 👯‍♀️ 🧚‍♀️ 🧜‍♀️ 🧛‍♀️ 🧟‍♀️ 🤷‍♀️ 🤦‍♀️',
@@ -70,7 +97,7 @@ const EMJ={Carinhas:'😀 😃 😄 😁 😆 😅 😂 🤣 🥹 😊 😇 🙂
  Rolê:'🎵 🎶 🎧 🎤 🎸 🎹 🥁 🎬 🎮 🕹️ 🎲 🎯 🎨 🎭 🎪 🎟️ 🎉 🎊 🎈 🎁 🎀 🎄 🎃 🎆 🪩 🏆 🥇 ⚽ 🏀 🏐 🏋️‍♀️ 🚗 🏍️ 🚌 ✈️ 🚀 🛸 🏖️ 🏝️ 🎡 🌃 🏠 💒',
  Coisas:'📱 📞 ☎️ 💻 🖥️ 💾 💿 📼 📷 📸 📹 📺 📻 🔋 💡 🕯️ 💸 💰 💎 👑 💄 👠 👗 👙 👛 👜 🕶️ 🧸 🔮 🪄 🧿 🗝️ 🔒 🔪 💣 💊 🚬 🧻 📚 ✏️ 📌 ✂️ ⏰ ⏳ 💤 💢 💥 💦 💨 💬 💭 ✅ ❌ ❓ ❗ 💯 🔞 🆘 ♻️ ⚠️ 🚫 🇧🇷'};
 Object.keys(EMJ).forEach(k=>EMJ[k]=EMJ[k].split(' '));
-const rich=t=>{t=String(t);let o='',l=0;for(const m of t.matchAll(ERE)){const k=m[0],a=t[m.index-1]||'';if(/^[8:;x|]/.test(k)&&/[\w/]/.test(a))continue;o+=esc(t.slice(l,m.index))+`<span role="img" aria-label="${esc(k)}">${EM[k]}</span>`;l=m.index+k.length}return o+esc(t.slice(l))};
+const rich=t=>{t=String(t);let o='',l=0;for(const m of t.matchAll(ERE)){const k=m[0];if(ePula(t,k,m.index))continue;o+=esc(t.slice(l,m.index))+`<span role="img" aria-label="${esc(k)}" title="${esc(k)}">${EM[EN[k.toLowerCase()]]}</span>`;l=m.index+k.length}return o+esc(t.slice(l))};
 const gid=t=>(/^https:\/\/(?:www\.)?giphy\.com\/gifs\/(?:[\w-]*-)?([A-Za-z0-9]{6,40})\/?$/.exec(t)||/^https:\/\/media\d*\.giphy\.com\/media\/([A-Za-z0-9]{6,40})\/[\w.-]+$/.exec(t)||[])[1];
 const gimg=i=>`<img class="gif" alt="GIF" loading="lazy" src="https://media.giphy.com/media/${i}/${still?'200_s':'200'}.gif">`;
 const foto=t=>{const m=/^foto:([0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg):(\d{1,4})x(\d{1,4})$/.exec(t);return m&&+m[2]&&+m[3]?{p:m[1],w:+m[2],h:+m[3]}:null};
@@ -171,7 +198,7 @@ const hm=t=>new Date(t).toLocaleString('pt-BR',new Date(t).toDateString()===new 
 const TOM=[205,48,140,275,18,174,236,312,84,350];let tons=store.get('tons',{});if(!tons||typeof tons!=='object'||Array.isArray(tons))tons={};
 const tom=i=>{if(!Number.isInteger(tons[i]))tons={...tons,...store.get('tons',{})};if(!Number.isInteger(tons[i])){const u=new Set(Object.values(tons)),l0=TOM.map((_,k)=>k).filter(k=>!u.has(k)),l=l0.some(k=>k<6)?l0.filter(k=>k<6):l0;let k;if(l.length)k=l[Math.random()*l.length|0];else for(k=TOM.length;u.has(k);)k++;tons[i]=k;store.set('tons',tons)}const k=tons[i];return TOM[k]??Math.round(k*137.5)%360};
 const fotos=new Map(),picL=p=>{const d=p.img||'';if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d))return pic(p);if(!fotos.has(d))try{fotos.set(d,URL.createObjectURL(new Blob([Uint8Array.from(atob(d.slice(23)),c=>c.charCodeAt(0))],{type:'image/jpeg'})))}catch{return pic(p)}return `<img alt="" src="${fotos.get(d)}">`};
-const RAP=['❤️','😂','😮','😢','👍','🔥','(coelha)'],RSET=new Set([...RAP,...Object.values(EMJ).flat(),...EK]),rea=new Map(),setR=d=>{let m=rea.get(d.mensagem);if(RSET.has(d.emoji)){if(!m)rea.set(d.mensagem,m=new Map());m.set(d.pessoa,d.emoji)}else m?.delete(d.pessoa)};
+const RAP=['❤️','😂','😮','😢','👍','🔥','(coelha)'],RSET=new Set([...RAP,...Object.values(EMJ).flat(),...EV]),rea=new Map(),setR=d=>{let m=rea.get(d.mensagem);if(RSET.has(d.emoji)){if(!m)rea.set(d.mensagem,m=new Map());m.set(d.pessoa,d.emoji)}else m?.delete(d.pessoa)};
 const eMeu=()=>open===BOT?'eu':me,emo=k=>EM[k]||esc(k),nomeDe=i=>i===me||i==='eu'?'Você':who(i).nick;
 const resumo=m=>!m?'Mensagem antiga':m.d?'Mensagem apagada':jogoDe(m.x)?JN[jogoDe(m.x)]:coberta(m)?'Mensagem coberta':gid(m.x)?'GIF':fid(m.x)?'Figurinha':foto(m.x)?'Foto':rich(cutN(m.x,90));
 const jogoDe=x=>/^jogo:(velha|baloes)$/.exec(x)?.[1]||'',JN={velha:'Jogo da velha',baloes:'Jogo dos balões'},jg=new Map(),pets=new Map();
@@ -257,7 +284,7 @@ async function push(c,m){delete m.bad;
   if(error?.message==='palavra'){get(c).delete(m.i);if(open===c&&!$('txt').value){$('txt').value=m.x;cresce()}$('nao').hidden=false;drawLog();paint()}else if(error?.message==='rapido'){m.bad=true;say('Calma! Foram muitas mensagens em pouco tempo. Espere um minuto e tente de novo.')}else if(error?.code==='42501'){m.bad=true;conta();say(c===ALL?'Você não está mais nesta sala.':isG(c)?'Você não faz mais parte desse grupo.':'Vocês precisam ser amigos para conversar. Mande um pedido de amizade.')}else if(error&&error.code!=='23505'){m.bad=true;say('Sem conexão com a turma. Sua mensagem ficou guardada para tentar de novo.')}else say('');drawLog()}
 function emit(k,x=''){if(!open)return;if(open!==BOT&&!db)return say('Ainda sem conexão com a turma. Tente em instantes.');
   put(open,{i:uid(),t:Date.now(),k,x,a:eMeu(),r:k==='t'&&resp||''});if(k==='t'&&resp){resp='';drawRep()}typing(false);drawLog(true);paint()}
-function botReply(m){if(blk.has(BOT))return;const r=m.k==='n'?['n','']:m.k==='w'?['w',Object.keys(FX)[Math.random()*Object.keys(FX).length|0]]:['t',/oi|olá|ola/i.test(m.x)?'Oi! Tenta me chamar a atenção :P':`Recebi "${m.x.slice(0,120)}" ;) Agora me manda uma cena!`];if(gid(m.x))r[1]='Adorei esse GIF :D';if(fid(m.x))r[1]='Que figurinha linda! <3';if(foto(m.x))r[1]='Que foto linda! (coelha)';
+function botReply(m){if(blk.has(BOT))return;const r=m.k==='n'?['n','']:m.k==='w'?['w',Object.keys(FX)[Math.random()*Object.keys(FX).length|0]]:['t',/oi|olá|ola/i.test(m.x)?'Oi! Tenta me chamar a atenção :P':`Recebi "${m.x.slice(0,120)}" ;) Agora me manda uma cena!`];if(gid(m.x))r[1]='Adorei esse GIF :D';if(fid(m.x))r[1]='Que figurinha linda! (L)';if(foto(m.x))r[1]='Que foto linda! (\'.\')';
   botTy=true;paint();setTimeout(()=>{botTy=false;const g={i:'b'+Date.now(),t:Date.now(),k:r[0],x:r[1],a:BOT};get(BOT).set(g.i,g);arrive(BOT,g);drawLog();paint()},1300)}
 let tt,isTy=false;function typing(on){clearTimeout(tt);const w=!!on&&st!=='off'&&!!open&&open!==BOT;if(w!==isTy){isTy=w;dm?.send({type:'broadcast',event:'ty',payload:{id:me,on:w}})}if(w)tt=setTimeout(()=>typing(false),3500)}
 let dT;const dita=(c,x)=>{if(typeof x?.id!=='string')return;clearTimeout(grpTy.get(x.id)?.t);if(x.on===true)grpTy.set(x.id,{c,t:setTimeout(()=>{grpTy.delete(x.id);drawTy()},5000)});else grpTy.delete(x.id);drawTy()};
@@ -603,7 +630,7 @@ const cresce=()=>{const t=$('txt');t.style.height='46px';if(t.scrollHeight>48)t.
 let ricos=store.get('recentes',[]),eAba=Array.isArray(ricos)&&ricos.length?'Recentes':'/bunny';if(!Array.isArray(ricos))ricos=[];
 function drawEmo(){const T=['Recentes','/bunny',...Object.keys(EMJ)],l=eAba==='Recentes'?ricos:eAba==='/bunny'?EK:EMJ[eAba];
   $('emT').innerHTML=T.map(k=>`<button type="button" data-ab="${k}" aria-pressed="${k===eAba}">${k==='/bunny'?EM['(coelha)']:k==='Recentes'?'🕘':EMJ[k][k==='Amor'?1:0]}<span class="vh">${k}</span></button>`).join('');
-  $('emL').innerHTML=l.map(k=>`<button type="button" data-e="${esc(k)}" aria-label="${esc(k)}" title="${esc(k)}">${EM[k]||esc(k)}</button>`).join('')||'<p class="tip">Os que você usar aparecem aqui.</p>';$('emL').scrollTop=0}
+  $('emL').className=eAba==='/bunny'?'cod':'';$('emL').innerHTML=l.map(k=>`<button type="button" data-e="${esc(k)}" aria-label="${esc(k)}" title="${esc(k)}">${EM[k]||esc(k)}${eAba==='/bunny'?`<small>${esc(k)}</small>`:''}</button>`).join('')||'<p class="tip">Os que você usar aparecem aqui.</p>';$('emL').scrollTop=0}
 drawEmo();
 $('emos').onclick=e=>{const a=e.target.closest('[data-ab]');if(a){eAba=a.dataset.ab;return drawEmo()}const b=e.target.closest('[data-e]');if(!b)return;const t=$('txt'),x=b.dataset.e;t.setRangeText(x+(EM[x]?' ':''),t.selectionStart,t.selectionEnd,'end');drafts[open]=t.value;ricos=[x,...ricos.filter(y=>y!==x)].slice(0,32);store.set('recentes',ricos);typing(true);if(innerWidth>719)t.focus()};
 $('fxs').innerHTML='<div class="fxl">'+Object.entries(FX).map(([k,n])=>`<button type="button" data-f="${k}">${n}</button>`).join('')+'</div>';
