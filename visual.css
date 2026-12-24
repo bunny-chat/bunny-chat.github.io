@@ -388,6 +388,6 @@ button.gf,button.gf:hover{display:block;padding:0;min-height:0;background:none;f
 @media(prefers-reduced-motion:no-preference){#jvT img{animation:jcai .34s cubic-bezier(.3,1.600,.5,1)}#jbG>g{transform-origin:200px 160px;animation:jboia 3.400s ease-in-out infinite alternate}.bal.foi{animation:jpof .3s}#ptG.vai{animation:jsobe 1.600s}}@media(prefers-reduced-motion:reduce){#ptG.vai{opacity:1}}
 @keyframes jcai{from{transform:translateY(-40%) scale(.5);opacity:0}}@keyframes jboia{from{transform:translateY(-4px) rotate(-1.200deg)}to{transform:translateY(5px) rotate(1.200deg)}}@keyframes jpof{0%{opacity:1}100%{transform:scale(1.800);opacity:0}}@keyframes jsobe{0%{opacity:0;transform:translateY(14px)}20%,65%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
 
-.eu{display:inline-block;font-size:1.15em;line-height:1;vertical-align:-.1em}#emL .eu{font-size:1em;vertical-align:middle}
+.emsn{display:inline-block;font-size:1.15em;line-height:1;vertical-align:-.1em}#emL .emsn{font-size:1em;vertical-align:middle}
 #emL.cod{grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:4px 2px}#emL.cod button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;min-height:52px;padding:4px 0 3px}#emL small{font:500 11.5px/1.2 inherit;font-size:11.5px;line-height:1.2;color:var(--ink);opacity:.78;white-space:nowrap}
 #nova{order:99}.nv{padding:4px 14px 14px;font-size:14px;line-height:1.4;color:var(--ink)}.nv b{font-size:15px}.nv p{margin:3px 0 11px;font-size:13px}.nv .go{width:100%}

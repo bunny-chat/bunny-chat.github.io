@@ -61,7 +61,7 @@ Object.assign(EM,{
  '(cafe)':S(24,'<path d="M4 9h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff" stroke="#555"/><path d="M17 11h2a2.500 2.500 0 0 1 0 5h-2" fill="none" stroke="#555" stroke-width="1.600"/><path d="M5 10h11v2H5Z" fill="#7a4a24"/><path d="M8 6q-1-2 0-4M12 6q-1-2 0-4" fill="none" stroke="#c9a88c" stroke-width="1.400"/>'),
  '</3':S(24,'<path d="M11 20C3 14 2 9 3 6c1.500-4 6-4 8-1l-2 4 3 3-2 3Z" fill="#8d2745"/><path d="M13.500 20C21 14 22 9 21 6c-1.500-4-6-4-8-1l-1.500 4 3 3-2 3Z" fill="#c23a62"/>')});
 /* atalhos iguais aos do MSN Messenger; os antigos do /bunny (EV) continuam valendo nas mensagens e reações já enviadas */
-const EV=Object.keys(EM),em=x=>`<span class="eu">${x}</span>`;
+const EV=Object.keys(EM),em=x=>`<span class="emsn">${x}</span>`;
 const MSN={':)':EM[':)'],':D':EM[':D'],':O':EM[':O'],':P':EM[':P'],';)':EM[';)'],':(':EM[':('],':S':EM[':S'],':|':EM[':|'],":'(":EM[":'("],':$':EM[':$'],'(H)':EM['8)'],':@':EM[':@'],'(A)':EM['(anjo)'],'(6)':EM['(diabo)'],
  ':-#':face(eye+'<path d="M7 15.500h10" stroke="#222" stroke-width="1.700"/><path d="M8.500 13.300v4.400M11 13.300v4.400M13.500 13.300v4.400M16 13.300v4.400" stroke="#222" stroke-width="1.200"/>'),
  '8o|':face(eye+ln('M5 7l5 1.500M19 7l-5 1.500')+'<rect x="6" y="13" width="12" height="5.500" rx="1.500" fill="#fff" stroke="#222" stroke-width="1.300"/><path d="M6 15.700h12M9 13v5.500M12 13v5.500M15 13v5.500" stroke="#222"/>'),
@@ -947,7 +947,7 @@ $('excF').onsubmit=async e=>{e.preventDefault();$('excE').textContent='';$('excY
   const f=()=>{try{localStorage.clear()}catch{}};addEventListener('pagehide',f);await sairConta()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- versao nova: compara com a que esta no site e oferece atualizar ---------- */
-const VER=57;let novaT=0,novaX=0,novaN=0;
+const VER=58;let novaT=0,novaX=0,novaN=0;
 function atualiza(){store.set('atualizou',{v:novaN,t:Date.now()});try{sessionStorage.setItem('volta',JSON.stringify({d:drafts,o:open||''}))}catch{}location.reload()}
 function mostraNova(){if(document.getElementById('nova')||novaX>Date.now())return;const b=document.createElement('div');b.className='pp';b.id='nova';b.setAttribute('role','status');
   b.innerHTML=`<div class="ph"><img src="toy-192.png" alt=""><span>/bunny</span><button type="button" class="px" aria-label="Agora não">${S(12,'<path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')}</button></div><div class="nv"><b>Chegou uma versão nova!</b><p>Toque em Atualizar, ou feche o app e abra de novo.</p><button type="button" class="go">Atualizar</button></div>`;
