@@ -662,7 +662,7 @@ pops.slice(0,2).forEach(([b,p])=>$(b).onclick=()=>pop(p));
 const maisA=()=>!$('mais').hidden||['fxs','gifs','figsP'].some(p=>!$(p).hidden),maisX=()=>$('bMais').setAttribute('aria-expanded',maisA()),mais=on=>{$('mais').hidden=!on;maisX()};
 $('bMais').onclick=()=>{if(maisA()){mais(false);pop()}else{pop();mais(true)}maisX()};$('mais').addEventListener('click',e=>{if(e.target.closest('[data-z]'))setTimeout(()=>mais(false))});$('bEmo').addEventListener('click',()=>mais(false));
 $('log').addEventListener('pointerdown',()=>{if(maisA()||!$('emos').hidden||!$('opts').hidden){pop();mais(false)}});
-const cresce=()=>{const t=$('txt');t.style.height='46px';if(t.scrollHeight>48)t.style.height=Math.min(118,t.scrollHeight)+'px'};
+let creN=0;const cresce=()=>{const t=$('txt'),n=t.value.length,mais=n>=creN;creN=n;if(mais&&t.scrollHeight<=t.clientHeight+2)return;if(!mais&&t.clientHeight<=48&&t.scrollHeight<=48)return;t.style.height='46px';if(t.scrollHeight>48)t.style.height=Math.min(118,t.scrollHeight)+'px'};
 let ricos=store.get('recentes',[]),eAba=Array.isArray(ricos)&&ricos.length?'Recentes':'/bunny';if(!Array.isArray(ricos))ricos=[];
 function drawEmo(){const T=['Recentes','/bunny',...Object.keys(EMJ)],l=eAba==='Recentes'?ricos:eAba==='/bunny'?EK:EMJ[eAba];
   $('emT').innerHTML=T.map(k=>`<button type="button" data-ab="${k}" aria-pressed="${k===eAba}">${k==='/bunny'?EM['(coelha)']:k==='Recentes'?'🕘':EMJ[k][k==='Amor'?1:0]}<span class="vh">${k}</span></button>`).join('');
@@ -833,7 +833,16 @@ $('pf').onsubmit=async e=>{e.preventDefault();if($('pfS').disabled)return;const 
 /* teclado do celular: a conversa encolhe junto, sem perder o topo nem a ultima mensagem */
 let atEnd=true;$('log').addEventListener('scroll',()=>{const L=$('log');atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<90},{passive:true});
 new ResizeObserver(()=>{if(atEnd)$('log').scrollTop=$('log').scrollHeight}).observe($('log'));
-if(window.visualViewport){const fit=()=>{const v=visualViewport;if(v.scale>1.05)return;document.body.style.height=v.height<innerHeight-60?v.height+'px':'';if(scrollY||v.offsetTop)scrollTo(0,0)};visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
+/* teclado do celular: no iPhone ele cobre a pagina sem encolher nada; o app se ajusta ao pedaco que sobra */
+if(window.visualViewport){const V=visualViewport,B=document.body,D=document.documentElement;let tec=false;
+ const fit=()=>{if(V.scale>1.05)return;
+  const a=document.activeElement,dig=!!a&&(a.isContentEditable||/^(TEXTAREA|INPUT)$/.test(a.tagName)&&!/^(checkbox|radio|color|file|button|range)$/.test(a.type)),alt=D.clientHeight,on=dig&&alt-V.height>100;
+  const st=B.style;
+  if(on){const h=Math.round(V.height)+'px',t=Math.max(0,Math.round(V.offsetTop))+'px';if(st.height!==h)st.height=h;if(st.top!==t)st.top=t;D.style.setProperty('--vh',h);D.style.setProperty('--vt',t)}
+  else if(tec){st.height=st.top='';D.style.removeProperty('--vh');D.style.removeProperty('--vt');if(scrollY||V.offsetTop)scrollTo(0,0)}
+  if(on!==tec){tec=on;B.classList.toggle('tec',on);if(atEnd)$('log').scrollTop=$('log').scrollHeight}};
+ const ja=()=>{for(const t of[0,60,160,320,520,900])setTimeout(fit,t)};
+ V.addEventListener('resize',fit);V.addEventListener('scroll',fit);addEventListener('focusin',ja);addEventListener('focusout',ja);addEventListener('orientationchange',ja)}
 let idle;const wake=()=>{clearTimeout(idle);if(auto){auto=false;st='on';setSt();drawMe()}idle=setTimeout(()=>{if(started&&st==='on'&&!(MOB&&document.hidden)){auto=true;st='aw';setSt();drawMe()}},300000)};
 ['pointerdown','keydown'].forEach(n=>addEventListener(n,wake,true));wake();
 document.addEventListener('visibilitychange',paint);
@@ -1001,7 +1010,7 @@ $('excF').onsubmit=async e=>{e.preventDefault();$('excE').textContent='';$('excY
   const f=()=>{try{localStorage.clear()}catch{}};addEventListener('pagehide',f);await sairConta()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- versao nova: compara com a que esta no site e oferece atualizar ---------- */
-const VER=61;let novaT=0,novaX=0,novaN=0;
+const VER=62;let novaT=0,novaX=0,novaN=0;
 function atualiza(){store.set('atualizou',{v:novaN,t:Date.now()});try{sessionStorage.setItem('volta',JSON.stringify({d:drafts,o:open||''}))}catch{}location.reload()}
 function mostraNova(){if(document.getElementById('nova')||novaX>Date.now())return;const b=document.createElement('div');b.className='pp';b.id='nova';b.setAttribute('role','status');
   b.innerHTML=`<div class="ph"><img src="toy-192.png" alt=""><span>/bunny</span><button type="button" class="px" aria-label="Agora não">${S(12,'<path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')}</button></div><div class="nv"><b>Chegou uma versão nova!</b><p>Toque em Atualizar, ou feche o app e abra de novo.</p><button type="button" class="go">Atualizar</button></div>`;
